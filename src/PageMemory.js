@@ -1,4 +1,5 @@
 import {createContext,useContext,useState,useLayoutEffect} from 'react'
+import {randomId} from './identifier'
 // Only low-risk filter selections live in JS memory for this login, never form
 // contents, salary rows, access tokens or inquiry results. History gets a random handle.
 export const PageMemory=createContext(null)
@@ -12,7 +13,7 @@ export function routeStore(){
  const recent=new Map()
  return {
    save(view,push=false){
-    const id=!push&&history.state?.qh&&recent.has(history.state.qh)?history.state.qh:crypto.randomUUID()
+    const id=!push&&history.state?.qh&&recent.has(history.state.qh)?history.state.qh:randomId()
     const hash=encodeURIComponent(view.page)
     const url=location.pathname+(view.page==='工作台'?'':'#'+hash)
     const write=push?'pushState':'replaceState'

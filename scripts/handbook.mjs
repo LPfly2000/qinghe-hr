@@ -27,7 +27,7 @@ export function handbook(out) {
           const dest = resolve(dirname(source), decodeURIComponent(raw.split('#')[0]))
           if (names.has(dest))
             return '<a href="#' + encodeURIComponent(names.get(dest)) + '">' + label + '</a>'
-          if (dirname(dest) === resolve('docs/预览') && dest.endsWith('.png') && existsSync(dest)) {
+          if ([resolve('docs/预览'),resolve('docs/手机预览'),resolve('docs/安卓预览')].includes(dirname(dest)) && dest.endsWith('.png') && existsSync(dest)) {
             screenshots.add(dest)
             return (
               '<a class="shot" href="images/' +

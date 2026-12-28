@@ -1,6 +1,6 @@
 import {ensure,day} from './db.js'
 import {term,scope,pageBounds} from './access.js'
-import {flowSql} from './flows.js'
+import {flowSql,noticeProjection} from './flows.js'
 import {defaultRoutes} from '../shared/workflow.js'
 const valid=(v,list)=>{const text=term(v,32);ensure(!text||list.includes(text),'筛选分类无效');return text}
 function dateValue(v){
@@ -35,7 +35,20 @@ export function requestList(db,user,params){
    constrain(where,args,`r.status='待审批' AND r.employeeId<>? AND COALESCE(f.submitterId,'')<>? AND COALESCE(f.firstReviewerId,'')<>?
      AND COALESCE(f.stage,CASE WHEN r.type IN ('请假','加班','补卡') THEN 'either' ELSE 'hr' END) IN (SELECT value FROM json_each(?))`,
      user.employeeId,user.employeeId,user.employeeId,JSON.stringify(stages))
- }else if(queue==='我发起的')constrain(where,args,'COALESCE(f.submitterId,r.employeeId)=?',user.employeeId)
+ }else if(queue==='我发起的'&&user.role==='staff'){
+   // Staff scope already uses requests_owner for this employee alone.
+   constrain(where,args,'COALESCE(f.submitterId,r.employeeId)=?',user.employeeId)
+ }else if(queue==='我发起的'){
+   // The submitter can file on behalf of another employee. Only legacy requests
+   // without an identified submitter fall back to the subject. Keep scope in
+   // the outer query so a transfer cannot restore access via the submitter.
+   constrain(where,args,`r.id IN (
+     SELECT id FROM request_flow WHERE submitterId=?
+     UNION ALL
+     SELECT old.id FROM requests old LEFT JOIN request_flow flow ON flow.id=old.id
+     WHERE old.employeeId=? AND flow.submitterId IS NULL
+   )`,user.employeeId,user.employeeId)
+ }
  else if(queue==='与我相关')constrain(where,args,'r.employeeId=? OR f.submitterId=? OR f.firstReviewerId=? OR r.id IN (SELECT requestId FROM request_events WHERE actorId=?)',user.employeeId,user.employeeId,user.employeeId,user.employeeId)
  else if(queue)constrain(where,args,'f.effect=?',queue)
  if(q)constrain(where,args,`instr(lower(e.code||' '||e.name||' '||e.department||' '||r.type||' '||r.startDate||' '||r.reason||' '||COALESCE(r.comment,'')||' '||COALESCE(f.leaveKind,'')||' '||COALESCE(f.submitterName,'')),lower(?))>0`,q)
@@ -55,9 +68,9 @@ export function logsList(db,user,params){
  return pageResult(db,'FROM logs','SELECT * FROM logs',where,args,'createdAt DESC,rowid DESC',params)
 }
 export function noticeList(db,user,params){
- const where=['employeeId=?'],args=[user.employeeId]
+ const {from,select,args}=noticeProjection(db,user),where=['1']
  const q=term(params.q)
  if(params.unread==='1')where.push('seenAt IS NULL')
  if(q)constrain(where,args,"instr(lower(title||' '||body),lower(?))>0",q)
- return pageResult(db,'FROM notices','SELECT * FROM notices',where,args,'createdAt DESC,rowid DESC',params)
+ return pageResult(db,from,select,where,args,'createdAt DESC,ordinal DESC',params)
 }

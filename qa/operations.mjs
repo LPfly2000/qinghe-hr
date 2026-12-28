@@ -442,7 +442,7 @@ test('O04 交付清单、依赖锁定、Mac 入口语法和本地安装说明引
   const lock = JSON.parse(readFileSync(join(root, 'package-lock.json'), 'utf8')).packages['']
   for (const key of ['name', 'version', 'dependencies', 'devDependencies'])
     assert.deepEqual(lock[key], pkg[key])
-  for (const file of ['启动青禾演示.command', '初始化企业库.command']) {
+  for (const file of ['启动青禾演示.command', '初始化企业库.command', '启动手机联动演示.command', '启动企业手机服务.command']) {
     const path = join(root, file)
     assert.ok(statSync(path).isFile())
     if (process.platform === 'darwin') {
@@ -514,7 +514,7 @@ test('O05 企业首次启用的只读预检与空文件恢复，密码校验失�
 
 test('O06 发布清单应能发现缺包、缺页与源码更新，仅在临时副本内生成清单', (t) => {
   const { project, defaults } = provision(t)
-  for (const f of ['src', 'public', 'sdk', 'index.html', 'vite.config.js', 'docs'])
+  for (const f of ['src', 'public', 'mobile', 'sdk', 'index.html', 'vite.config.js', 'docs'])
     cpSync(join(root, f), join(project, f), { recursive: true, filter: (p) => !p.endsWith('/node_modules') })
   const dist = join(project, 'dist')
   cpSync(join(root, '.sandbox/stage'), dist, { recursive: true })
@@ -537,6 +537,9 @@ test('O06 发布清单应能发现缺包、缺页与源码更新，仅在临时�
   check(true, true)
   for (const asset of [
     'index.html',
+    'mobile/index.html',
+    'mobile/worker.js',
+    'mobile/manifest.webmanifest',
     'erp.py',
     'qinghe-sdk.tgz',
     'handbook/index.html',

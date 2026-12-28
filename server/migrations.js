@@ -1,3 +1,6 @@
+import {conversationSchema} from './conversations.js'
+import {mobileSchema} from './mobile.js'
+import {dispatchSchema} from './dispatch.js'
 import {assistantSchema} from './assistants.js'
 import {accountReviewSchema} from './accountReview.js'
 import {attributeRequestSchema} from './attributeRequests.js'
@@ -132,6 +135,12 @@ const migrations = [
  [43,'资料读取与导出核查',accessAuditSchema],
  [44,'扩展档案本人更正与独立核对',attributeRequestSchema],
  [45,'账号范围清单及授权复核',accountReviewSchema],
+ [46,'移动端业务提交回执',mobileSchema],
+ [47,'考勤异常核对及提醒回执',dispatchSchema],
+ [48,'按发起人查询个人与代办申请',(_db,exec)=>{
+   exec('CREATE INDEX IF NOT EXISTS flow_submitter ON request_flow(submitterId,id)')
+ }],
+ [49,'个人助手会话与重试回执',conversationSchema],
 ]
 export function migrate(db,exec){
   exec(`CREATE TABLE IF NOT EXISTS schema_migrations(version INTEGER PRIMARY KEY,name TEXT NOT NULL,appliedAt TEXT NOT NULL)`)

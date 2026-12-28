@@ -19,6 +19,7 @@ export function mountLogin(app,db,{digest,ttl,cookieName,cookie}){
  }
  app.post('/api/login',async(req,res)=>{
   const {username,password}=req.body
+  if(req.trial)ensure(['manager','staff'].includes(username)&&db.one('SELECT role FROM accounts WHERE username=?',username)?.role===username,'同网演示仅限员工和主管演示账号',403)
   ensure(typeof username==='string'&&username.trim()&&username.length<=32,'请填写正确的账号')
   const key=req.ip+':'+username.trim().toLowerCase()
   const stamp=Date.now()
@@ -43,6 +44,8 @@ export function mountLogin(app,db,{digest,ttl,cookieName,cookie}){
    }
    if(res.destroyed)return
    const secret=randomBytes(32).toString('hex')
+   const token=digest((req.trial?.prefix||'')+secret)
+   if(req.trial)ensure(req.trial.isLive(),'临时演示已结束',403)
    const context=randomBytes(16).toString('hex')
    const policy=db.transaction(()=>{
     const current=db.one(available,account.username,now().slice(0,10))
@@ -53,16 +56,18 @@ export function mountLogin(app,db,{digest,ttl,cookieName,cookie}){
     purgeSessions(db,issued,policy)
     db.run('DELETE FROM sessions WHERE token=?',req.token)
     db.run('INSERT INTO sessions(token,username,expires,context,sid,issued,device,lastActivity) VALUES(?,?,?,?,?,?,?,?)',
-      digest(secret),account.username,issued+ttl,context,randomBytes(16).toString('hex'),now(),clientDevice(req),issued)
+      token,account.username,Math.min(issued+ttl,req.trial?.expiresAt??Infinity),context,randomBytes(16).toString('hex'),now(),clientDevice(req),issued)
     limitDevices(db,account.username,policy.maxDevices)
     db.log(account.username,'登录','密码登录')
     return policy
    })
    attempt.count=0
+   if(req.trial)req.trial.sessions.add(token)
    res.set('X-QH-Context',context)
-   res.set('X-QH-TTL',String(ttl/1000))
+   const lifetime=Math.max(1,Math.min(ttl,(req.trial?.expiresAt??Infinity)-Date.now()))
+   res.set('X-QH-TTL',String(Math.ceil(lifetime/1000)))
    res.set('X-QH-Idle',String(policy.idleMinutes*60))
-   res.cookie(cookieName,secret,{...cookie,maxAge:ttl}).json({ok:true})
+   res.cookie(cookieName,secret,{...cookie,maxAge:lifetime}).json({ok:true})
   }finally{
     attempt.pending--
     if(!attempt.pending&&!attempt.count)attempts.delete(key)

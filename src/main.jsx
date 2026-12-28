@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import './base.css'
 import Shell, { Logo } from './Shell'
@@ -7,14 +7,16 @@ import Workspace,{preparePage} from './Workspace'
 import Editor,{prepareEditor} from './Editor'
 import Login from './Login'
 import SessionWarning from './SessionWarning'
-import {api} from './client'
+import {api,timedApi} from './client'
+import {useLive} from './live'
 import {PageMemory,routeStore} from './PageMemory'
+const AgentPage=lazy(()=>import('./dispatch/AgentPanel'))
 const currentMonth=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'}).slice(0,7)
 const home=()=>({page:'工作台',month:currentMonth(),range:'',filter:'',memory:new Map()})
 function fromLocation(){
   let page=''
   try{page=decodeURIComponent(location.hash.slice(1))}catch{}
-  return {...home(),page:page||'工作台'}
+  return {...home(),page:page==='chat'?'工作台':page||'工作台'}
 }
 function unpack(result){
   const cols=result.attendanceColumns
@@ -37,6 +39,21 @@ function App() {
     [viewId, bump] = useState(0)
   const route=useRef(fromLocation()), target=useRef(route.current)
   const [historyViews]=useState(routeStore)
+  const [chat,setChat]=useState(()=>location.hash==='#chat'?{message:''}:null)
+  const chatView=useRef(chat),chatBack=useRef()
+  function startChat(message=''){
+    chatView.current={message}
+    setChat(chatView.current)
+    history.pushState({chat:true},'',location.pathname+'#chat')
+  }
+  function exitChat(){
+    chatBack.current=null
+    chatView.current=null
+    setChat(null)
+    historyViews.save(route.current)
+    document.title=route.current.page+' · '+data.settings.company+' · 青禾人事'
+    requestAnimationFrame(()=>document.querySelector('.qda-name,.qh-ask-chat')?.focus({preventScroll:true}))
+  }
   const timer = useRef(),version=useRef(0),modalVersion=useRef(0),pending=useRef(false)
   function notify(msg) {
     setToast(msg)
@@ -60,6 +77,7 @@ function App() {
       if (id !== version.current)return
       const identity=data?.user
       if(identity&&['department','role','employeeId'].some(k=>identity[k]!==state.user[k])){
+        chatView.current=null;setChat(null)
         historyViews.clear()
         close()
         if(next.page!=='工作台')return load(home(),true)
@@ -67,13 +85,13 @@ function App() {
         navigate=true
       }
       route.current=target.current={...next,range:state.range||''}
-      historyViews.save(route.current,push)
+      if(!chatView.current)historyViews.save(route.current,push)
       if (navigate){
         close()
         bump(i=>i+1)
         window.scrollTo(0,0)
       }
-      document.title=(state.drill?'[恢复演练] ':'')+next.page+' · '+state.settings.company+' · 青禾人事'
+      document.title=(state.drill?'[恢复演练] ':'')+(chatView.current?'问青禾':next.page)+' · '+state.settings.company+' · 青禾人事'
       setData(state)
       setOffline(false)
       return state
@@ -125,6 +143,7 @@ function App() {
   useEffect(() => {
     function reset() {
       close()
+      chatView.current=null;setChat(null);chatBack.current=null
       setOffline(false)
       setToast('')
       version.current++
@@ -137,7 +156,15 @@ function App() {
       route.current=target.current=home()
       history.replaceState(null,'',location.pathname)
     }
-    function pop(){load(historyViews.restore(fromLocation()),true).catch(e=>notify(e.message))}
+    function pop(){
+      if(chatView.current&&chatBack.current?.()){
+        history.pushState({chat:true},'',location.pathname+'#chat')
+        return
+      }
+      chatView.current=location.hash==='#chat'?{message:''}:null
+      setChat(chatView.current)
+      load(historyViews.restore(fromLocation()),true).catch(e=>notify(e.message))
+    }
     window.addEventListener('signedout', reset)
     window.addEventListener('popstate',pop)
     refresh().catch(async err=>{
@@ -150,27 +177,30 @@ function App() {
     })
     return () => {window.removeEventListener('signedout', reset);window.removeEventListener('popstate',pop)}
   }, [])
-  useEffect(() => {
+  const deferredUpdate=useRef(false)
+  useLive(Boolean(data), async()=>{
     if(!data)return
-    let active=true
-    async function check(){
-      if(document.hidden||pending.current)return
-      try{
-        const {revision,date,identity}=await api('check?page='+encodeURIComponent(data.page))
-        if(!active||pending.current)return
-        const changed=identity.department!==data.user.department||identity.role!==data.user.role||identity.employeeId!==data.user.employeeId
-        if(changed){historyViews.clear();close();await load(home(),true)}
-        else if(!modal&&(revision!==data.revision||date!==data.today||offline))await refresh()
-        setOffline(false)
-      }catch(err){if(active&&err.status!==401)setOffline(true)}
+    if(pending.current){deferredUpdate.current=true;return}
+    const at=version.current,dialog=modalVersion.current
+    try{
+      const {revision,date,identity}=await api('check?page='+encodeURIComponent(data.page))
+      if(at!==version.current||pending.current){if(pending.current)deferredUpdate.current=true;return}
+      const changed=identity.department!==data.user.department||identity.role!==data.user.role||identity.employeeId!==data.user.employeeId
+      if(changed){historyViews.clear();close();await load(home(),true)}
+      else if(revision!==data.revision||date!==data.today||offline){
+        if(modal||dialog!==modalVersion.current)deferredUpdate.current=true
+        else await refresh()
+      }
+      setOffline(false)
+    }catch(err){if(at===version.current&&err.status!==401)setOffline(true)}
+  })
+  useEffect(()=>{
+    if(!data)deferredUpdate.current=false
+    if(!modal&&data&&deferredUpdate.current&&!pending.current){
+      deferredUpdate.current=false
+      refresh().catch(e=>notify(e.message))
     }
-    const interval=window.setInterval(check,30000)
-    window.addEventListener('focus',check)
-    window.addEventListener('pageshow',check)
-    window.addEventListener('online',check)
-    document.addEventListener('visibilitychange',check)
-    return ()=>{active=false;window.clearInterval(interval);window.removeEventListener('focus',check);window.removeEventListener('pageshow',check);window.removeEventListener('online',check);document.removeEventListener('visibilitychange',check)}
-  }, [data,modal,offline])
+  },[modal,data,loading])
   async function logout() {
     try {
       await api('logout', {})
@@ -183,13 +213,15 @@ function App() {
   const page=data.page
   return <>
     {loading&&<div className="loading-line" role="progressbar" aria-label="正在加载"/>}
-    <Shell {...{data,page,go,open,logout,destination}}>
-      {destination?<div className="switching-page" role="status" aria-live="polite">正在打开{destination}…</div>:page!=='工作台'&&<ViewBoundary key={page+viewId}><PageMemory.Provider value={route.current.memory}><Workspace {...{data,page,notify,refresh,go,open,api}}
+    {chat?<ViewBoundary close={exitChat}><Suspense fallback={<div role="status" className="boot">正在打开对话…</div>}>
+      <AgentPage backLabel={page==='智能助手'?'返回智能助手':'返回工作台'} key={JSON.stringify([data.user.employeeId,data.user.role,data.user.department])} initial={chat.message} close={exitChat} setBackHandler={fn=>{chatBack.current=fn}} {...{data,api:timedApi,go,open,refresh,offline}}/>
+    </Suspense></ViewBoundary>:<Shell {...{data,page,go,open,logout,destination,refresh,startChat}}>
+      {destination?<div className="switching-page" role="status" aria-live="polite">正在打开{destination}…</div>:page!=='工作台'&&<ViewBoundary key={page+viewId}><PageMemory.Provider value={route.current.memory}><Workspace {...{data,page,notify,refresh,go,open,api,startChat}}
          initialFilter={route.current.filter}
          selectMonth={month=>change({month})}
          selectRange={range=>change({range})}
         /></PageMemory.Provider></ViewBoundary>}
-    </Shell>
+    </Shell>}
     {modal&&<ViewBoundary key={modal.id} close={close}><Editor {...{modal,go,open,notify,refresh,api,close}}
        data={modal.extra.employee?{...data,requests:modal.extra.requests,reviews:modal.extra.reviews}:modal.extra.openings?{...data,openings:modal.extra.openings}:data}/></ViewBoundary>}
     <SessionWarning/>

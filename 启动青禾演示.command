@@ -8,10 +8,14 @@ if ! node -e 'process.exit(Number(process.versions.node.split(".")[0])>=24?0:1)'
   exit 1
 fi
 export QH_DEMO=1
-unset QH_DB QH_ADMIN_PASSWORD QH_SECURE_COOKIE QH_STAGE QH_DRILL
+unset QH_DB QH_ADMIN_PASSWORD QH_SECURE_COOKIE QH_STAGE QH_DRILL QH_SITE_ORIGIN QH_LINKED_DEMO
 export PORT=4173
 url="http://127.0.0.1:$PORT"
 if curl -sf "$url/api/info" | grep -q '"demo":true' && curl -sf "$url/" | grep -q '青禾人事'; then
+  if ! curl -sf "$url/mobile/manifest.webmanifest" | grep -q 'start_url'; then
+    echo '4173 上已有旧版演示。保留原演示可使用“启动手机联动演示.command”，升级前请先关闭旧版并备份。'
+    exit 1
+  fi
   open "$url/"
   exit 0
 fi

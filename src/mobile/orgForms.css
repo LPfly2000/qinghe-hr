@@ -1,0 +1,105 @@
+.of-screen,
+.of-screen .md-clock-head > div,
+.of-screen .of-control,
+.of-screen .md-label :is(input, select, textarea) {
+  min-width: 0;
+}
+.of-screen .of-search,
+.of-screen .of-refresh,
+.of-screen .of-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.of-screen .of-search {
+  min-height: 46px;
+  background: white;
+  border: 1px solid var(--m-line);
+  border-radius: 14px;
+  color: var(--m-muted);
+  padding: 0 14px;
+}
+.of-search:focus-within {
+  outline: 2px solid var(--m-brand);
+}
+.of-search input {
+  min-width: 0;
+  flex: 1;
+  background: transparent;
+  border: 0;
+  outline: none;
+  font-size: 16px;
+  color: var(--m-ink);
+  height: 43px;
+}
+.of-screen .of-refresh {
+  font-size: 14px;
+  color: var(--m-brand);
+  padding: 5px;
+  gap: 5px;
+  min-height: 42px;
+}
+.of-screen .md-label {
+  grid-template-columns: minmax(0, 1fr);
+}
+.of-screen .of-app .md-actions button {
+  font-size: 14px;
+  padding: 9px 4px;
+  min-height: 44px;
+  gap: 5px;
+}
+.of-app .md-clock-head span {
+  background: #efecff;
+}
+.of-app:nth-of-type(3n + 2) .md-clock-head span {
+  background: #e1f6f1;
+  color: var(--m-green);
+}
+.of-app:nth-of-type(3n) .md-clock-head span {
+  background: #fff1e0;
+  color: #824814;
+}
+.of-record {
+  padding-block: 0;
+}
+.of-screen .of-toggle {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  text-align: left;
+  padding: 15px 0;
+}
+.of-screen .of-toggle strong {
+  font-size: 16px;
+  font-weight: 630;
+}
+.of-screen .of-line {
+  justify-content: space-between;
+}
+.of-toggle svg {
+  color: var(--m-brand);
+}
+.of-toggle[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+.of-toggle[aria-expanded='true'] {
+  padding-bottom: 2px;
+}
+.of-record .md-facts {
+  padding-bottom: 16px;
+}
+.of-screen .md-facts div {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.of-screen .md-facts dd,
+.of-screen .md-note p,
+.of-app p {
+  white-space: pre-wrap;
+}
+.of-screen .md-facts dd {
+  font-variant-numeric: tabular-nums;
+}
+.of-screen .md-error {
+  margin-top: 6px;
+}

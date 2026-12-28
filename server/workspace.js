@@ -15,7 +15,7 @@ import {ensure,day,now} from './db.js'
 import {scope,visibleEmployee,term,monthBounds} from './access.js'
 import {appList,allowedRecords,decodeRecord} from './extensions.js'
 import {getOpenings,extendRecruiting} from './recruiting.js'
-import {flowSql,getSettings,balanceFor} from './flows.js'
+import {flowSql,getSettings,balanceFor,noticeProjection} from './flows.js'
 import {canReview} from '../shared/workflow.js'
 import {examples} from './copilot.js'
 import {projectAttendance,dayColumns} from './attendanceProjection.js'
@@ -87,7 +87,7 @@ function inviteCounts(db,today){
 function summary(db,d,stamp,home){
  const user=d.user,admin=user.role==='admin',personal=user.role==='staff'
  const [where,args]=scope(user)
- return cached(db,'summary:'+user.employeeId+(home?':home':''),stamp,()=>{
+ return cached(db,'summary:'+user.employeeId+':'+db.inboxRevision(user.employeeId)+(home?':home':''),stamp,()=>{
    const pending=db.all(`SELECT r.id,r.employeeId,r.type,r.createdAt,r.status,r.startDate,f.route,f.submitterId,f.stage,f.firstReviewerId FROM requests r LEFT JOIN request_flow f ON f.id=r.id WHERE r.status='待审批' AND ${where} ORDER BY r.createdAt ASC,r.rowid ASC`,...args)
    const mine=pending.filter(r=>canReview(user,r)),regular=mine.filter(r=>['请假','补卡','加班'].includes(r.type))
    // Only expose the oldest four authorized summaries for each type. Details are read on demand.
@@ -162,7 +162,7 @@ export function workspace(db,user,query){
   employees:staffList(db,user,page),departments:db.all('SELECT * FROM departments ORDER BY rowid'),shifts:db.all('SELECT * FROM shifts ORDER BY rowid'),
   attendance:[],requests:[],payroll:[],reviews:[],accounts:[],logs:[],records:[],candidates:[],openings:[],interviews:[],
   customApps:appList(db,user),lockedMonths:db.all('SELECT month FROM month_closures WHERE locked=1').map(x=>x.month),
-  revision:db.pageRevision(page)}
+  revision:db.pageRevision(page,user.employeeId)}
  if(page==='组织架构'&&user.role==='manager')d.departments=d.departments.filter(x=>x.name===user.department)
  d.stats=summary(db,d,stamp,page==='工作台')
  const shifts=new Map(d.shifts.map(s=>[s.id,s]))
@@ -215,7 +215,7 @@ export async function sendProjection(req,res,value){
 }
 export function mountWorkspace(app,db,auth){
  for(const [path,fn]of Object.entries({insights:insightList,apps:appRecords,lifecycle:lifecycleList,requests:requestList,logs:logsList,notices:noticeList})){
-   app.get('/api/list/'+path,auth,async(req,res)=>sendProjection(req,res,{...fn(db,req.user,req.query),revision:db.pageRevision(path==='logs'?'操作日志':undefined)}))
+   app.get('/api/list/'+path,auth,async(req,res)=>sendProjection(req,res,{...fn(db,req.user,req.query),revision:db.pageRevision(path==='logs'?'操作日志':undefined,req.user.employeeId)}))
  }
  app.get('/api/openings',auth,(req,res)=>{
    ensure(req.user.role==='admin','仅管理员可管理招聘',403)
@@ -227,7 +227,8 @@ export function mountWorkspace(app,db,auth){
    return sendProjection(req,res,value)
  })
  app.get('/api/message-item',auth,(req,res)=>{
-   const msg=db.one('SELECT * FROM notices WHERE employeeId=? AND id=?',req.user.employeeId,term(req.query.id,80))
+   const {select,args}=noticeProjection(db,req.user)
+   const msg=db.one(select+' WHERE id=?',...args,term(req.query.id,80))
    ensure(msg&&['reviews','payroll'].includes(msg.kind),'消息不可用',404)
    const item=db.byId(msg.kind,msg.target)
    ensure(item,'来源记录不存在',404)

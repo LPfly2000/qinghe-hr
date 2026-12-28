@@ -33,7 +33,10 @@ export function initialSettings(data) {
 function useMonths({ months, scope, revision, today, nonce }) {
   const [state, setState] = useState({})
   const memo = useRef()
-  const key = JSON.stringify([months, scope, revision, today, nonce])
+  // A live update must not dismiss an export conflict while the user is reading
+  // it. Retry, changing dates, or changing scope explicitly opens a new snapshot.
+  const selection = JSON.stringify([months, scope, today, nonce])
+  const key = state.error && selection === state.selection ? state.key : JSON.stringify([selection, revision])
   useEffect(() => {
     const ctrl = new AbortController()
     const read = (path) => api('workforce/' + path, undefined, { signal: ctrl.signal })
@@ -69,7 +72,7 @@ function useMonths({ months, scope, revision, today, nonce }) {
           items = {}
           memo.current = null
         }
-        setState({ key, items, error: e.message })
+        setState({ key, selection, items, error: e.message })
       }
     }
     const timer = setTimeout(readMonths, 60)
@@ -80,7 +83,7 @@ function useMonths({ months, scope, revision, today, nonce }) {
   }, [key])
   function invalidate(message) {
     memo.current = null
-    setState({ key, items: {}, error: message })
+    setState({ key, selection, items: {}, error: message })
   }
   return { ...(state.key === key ? state : { key, items: {} }), invalidate }
 }

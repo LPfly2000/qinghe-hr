@@ -1,3 +1,4 @@
+import {randomId} from './identifier'
 // Cookie authentication is complemented by a non-secret, per-login context.
 // A form opened under A can never silently submit under B on a shared computer.
 let context = ''
@@ -8,7 +9,7 @@ const key = 'qh.session-changed'
 function broadcast() {
   channel?.postMessage('changed')
   try {
-    localStorage.setItem(key, crypto.randomUUID())
+    localStorage.setItem(key, randomId())
   } catch {
     /* Private browsing: the server-side context check remains mandatory. */
   }
@@ -96,7 +97,7 @@ export async function api(path, body, { signal, attachment = false } = {}) {
   const post = body !== undefined
   const headers = {}
   const login = path === 'login'
-  const guest = login || path === 'info' || path === 'activate'
+  const guest = login || path === 'info' || path === 'activate' || path === 'mobile/pair'
   if (context && !guest) headers['X-QH-Context'] = context
   if (context && !guest && activity && Date.now() - activity < 45000 && !sessionWindow()) {
     headers['X-QH-Activity'] = '1'
@@ -144,4 +145,19 @@ export async function api(path, body, { signal, attachment = false } = {}) {
   if (login) broadcast()
   if (path === 'logout') clearSession(true)
   return result
+}
+
+// Mobile requests and conversational actions have a bounded wait. A timed-out
+// write still requires an explicit status check and is never auto-replayed.
+export async function timedApi(path,body,options={}){
+  const ctrl=new AbortController()
+  const cancel=()=>ctrl.abort()
+  if(options.signal?.aborted)cancel()
+  else options.signal?.addEventListener('abort',cancel,{once:true})
+  const timeout=setTimeout(()=>ctrl.abort(),options.attachment?60000:35000)
+  try{return await api(path,body,{...options,signal:ctrl.signal})}
+  catch(error){
+    if(!options.signal?.aborted && ctrl.signal.aborted)throw new ApiError(body?'响应超时，请核对提交结果再操作。':'连接超时，请检查网络。',0)
+    throw error
+  }finally{clearTimeout(timeout);options.signal?.removeEventListener('abort',cancel)}
 }

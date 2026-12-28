@@ -109,9 +109,13 @@ export function seed(db, demo, initialPassword) {
         status ||
         (back > 0 && n >= 30 && n < 32 + ((back * 5) % 8)) ||
         (!back && (shiftId === 'night' || i <= 2 || [11, 12].includes(i)))
-      const inTime = empty ? '' : format(start + lateness)
+      // Leave yesterday's IN punch missing. An open previous-day OUT punch could
+      // legitimately receive a late clock-out after midnight and mask today's shift.
+      const inTime = empty || (employeeId==='e12'&&back===1) ? '' : format(start + lateness)
+      // Two demo exceptions illustrate the mobile flow: one still needs a
+      // reminder and the older one already has a pending correction below.
       const outTime =
-        empty || n === 14 || (!back && n % 5 !== 0) ? '' : format((start + 540 + checkout) % 1440)
+        empty || (employeeId==='e12' && back===2) || n === 14 || (!back && n % 5 !== 0) ? '' : format((start + 540 + checkout) % 1440)
       db.put('attendance', { id: 'a' + i + '-' + back, employeeId, date, shiftId, inTime, outTime, status })
     }
     if (i % 4 === 0 || i === 13 || i === 11) {
@@ -179,7 +183,7 @@ export function seed(db, demo, initialPassword) {
     [12, '加班', '设备维护。', 2],
     [15, '加班', '下月样品试制。', 4],
   ].forEach(([i, type, reason, hours = 0], k) => {
-    const startDate = day(today, type === '补卡' ? -1 : type === '请假' ? k + 1 : 0)
+    const startDate = day(today, type === '补卡' ? -2 : type === '请假' ? k + 1 : 0)
     const createdAt = day(today, -Math.floor(k / 4)) + ' ' + (13 - (k % 4)) + ':20:00'
     db.put('requests', {
       id: 'q' + k,

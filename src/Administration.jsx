@@ -31,7 +31,7 @@ export function Logs({data:d,notify,api,initialFilter}){
   </div>
  </section>
 }
-const messageLabels={attributeRequest:'档案字段',attributeReview:'档案字段',material:'人事材料',survey:'员工调研',leaveDesk:'假期余额',promotion:'晋升管理',benefit:'社保与福利',piecework:'计件记录',policy:'制度中心',schedule:'排班管理',swap:'排班管理',lifecycle:'协作任务',requests:'审批',reviews:'绩效',record:'业务应用',payroll:'工资单',payroll_void:'薪酬管理',service:'员工服务',training:'人才发展',documents:'文档'}
+const messageLabels={attendanceAlert:'考勤核对',attributeRequest:'档案字段',attributeReview:'档案字段',material:'人事材料',survey:'员工调研',leaveDesk:'假期余额',promotion:'晋升管理',benefit:'社保与福利',piecework:'计件记录',policy:'制度中心',schedule:'排班管理',swap:'排班管理',lifecycle:'协作任务',requests:'审批',reviews:'绩效',record:'业务应用',payroll:'工资单',payroll_void:'薪酬管理',service:'员工服务',training:'人才发展',documents:'文档'}
 export function Messages({data:d,api,open,notify,refresh,go}){
  const list=useList(d,'notices')
  const {params,change,pagination,items}=list
@@ -40,7 +40,12 @@ export function Messages({data:d,api,open,notify,refresh,go}){
    wait(true)
    try{
      if(!row?.seenAt)await api('read',row?{id:row.id}:{all:true})
-     if(view){
+     if(view&&row.kind!=='transferred'){
+       if(row.kind==='attendanceAlert'){
+         const {item}=await api('dispatch/item?id='+encodeURIComponent(row.target))
+         if(item.canApply){await open('requests',{type:'补卡',employeeId:d.user.employeeId,startDate:item.date});await refresh();return}
+         else {await go('考勤管理',{date:item.date,employeeId:d.user.employeeId});return}
+       }
        if(['attributeRequest','attributeReview'].includes(row.kind)){await go('档案字段',{mode:row.kind==='attributeRequest'?'我的更正':'更正核对',proposalId:row.target});return}
        if(row.kind==='leaveDesk'){await go('业务应用',{app:'leave',accountId:row.target});return}
        if(row.kind==='promotion'){await go('晋升管理',{intentId:row.target});return}
@@ -63,7 +68,7 @@ export function Messages({data:d,api,open,notify,refresh,go}){
    }catch(e){notify(e.message)}finally{wait(false)}
  }
  const cols=[
-   ['消息','title',(v,r)=><button className={'msg-title'+(r.seenAt?'':' unread')} onClick={()=>update(r,true)}>{v}</button>],
+   ['消息','title',(v,r)=>r.kind==='transferred'?<span>{v}</span>:<button className={'msg-title'+(r.seenAt?'':' unread')} onClick={()=>update(r,true)}>{v}</button>],
    ['内容','body',v=><span className="msg-body">{v}</span>],
    ['来源',r=>messageLabels[r.kind]||'系统'],
    ['收到时间','createdAt',v=>v?.slice(0,16)]
@@ -78,7 +83,7 @@ export function Messages({data:d,api,open,notify,refresh,go}){
  </div>
  <RemoteStatus request={list}>{items.length?<WorkspaceTable rows={items} cols={cols} pagination={pagination} action={r=><div className="rowActions">
    {!r.seenAt&&<button disabled={busy} onClick={()=>update(r)}>标为已读</button>}
-   <button disabled={busy} onClick={()=>update(r,true)}>查看</button>
+   {r.kind!=='transferred'&&<button disabled={busy} onClick={()=>update(r,true)}>查看</button>}
    </div>}/>:<div className="empty msg-empty"><Bell size={26}/>{params.q?'未找到匹配的消息':params.unread?'没有未读消息':'暂时没有消息，审批进度、工资单和绩效变动会出现在这里'}</div>}
  </RemoteStatus></div>
  </section>

@@ -40,11 +40,12 @@ const ready = async (p, count = 6) => {
   await expect(btn(p, '导出趋势')).toBeEnabled()
 }
 async function login(role, mobile = false) {
-  const p = await browser.newPage({
+  const context = await browser.newContext({
     viewport: mobile ? { width: 360, height: 740 } : { width: 1440, height: 960 },
     isMobile: mobile,
     hasTouch: mobile,
   })
+  const p = await context.newPage()
   p.on('pageerror', (e) => errors.push(e.stack || e.message))
   p.on('response', (r) => {
     if (r.status() >= 500) errors.push(r.status() + ' ' + r.url())
@@ -396,6 +397,27 @@ try {
   await expect(monthFilter(a)).toHaveValue(previous)
   console.log('通过 · 个人视图保存、套用、并发保护、更新、删除、月报钻取与浏览器存储检查')
 
+  // Simulate a slow background request during deliberate version conflicts.
+  // Otherwise live refresh can finish before we exercise the manual reload path.
+  await a.evaluate(() => {
+    const send = window.fetch
+    const held = new Promise((resolve) => {
+      window.releaseCheck = () => {
+        window.fetch = send
+        delete window.releaseCheck
+        resolve()
+      }
+    })
+    window.fetch = async (...args) => {
+      const response = await send(...args)
+      if (new URL(response.url).pathname === '/api/check') await held
+      return response
+    }
+  })
+  await Promise.all([
+    a.waitForResponse((r) => new URL(r.url()).pathname === '/api/check' && r.ok()),
+    a.evaluate(() => window.dispatchEvent(new Event('focus'))),
+  ])
   const downloads = []
   a.on('download', (d) => downloads.push(d.suggestedFilename()))
   db.log('自动核对', '测试版本', '日志本身不改变报表数据')
@@ -504,13 +526,37 @@ try {
   assert.equal(escaped.rows[1][1], "'=1+1", 'CSV 中的部门名作为普通文本导出')
   await graphFilter(a).selectOption('netFen')
   await expect(a.locator('.wf-kpis')).toContainText('¥')
-  db.run("UPDATE accounts SET role='manager' WHERE username='admin'")
-  await click(a, '导出趋势')
-  await expect(a.locator('.wf-error')).toContainText('数据或权限已更新')
-  await expect(a.locator('.wf-kpis')).not.toContainText('¥')
-  await expect(a.locator('.wf-table tbody')).not.toContainText('¥')
-  await expect(btn(a, '计算依据')).toBeDisabled()
-  await click(a, '重新加载')
+  // Exercise both update orders. Keep the background check pending on this tab
+  // so export and the manual retry finish before the live refresh can unmount them.
+  const liveTab = await a.context().newPage()
+  await liveTab.goto(url)
+  await expect(liveTab.locator('.qh-home')).toBeVisible()
+  await nav(liveTab, '人力报表')
+  await click(liveTab, '经营趋势')
+  await ready(liveTab)
+  await graphFilter(liveTab).selectOption('netFen')
+  await expect(liveTab.locator('.wf-kpis')).toContainText('¥')
+  try {
+    await a.bringToFront()
+    db.run("UPDATE accounts SET role='manager' WHERE username='admin'")
+    await click(a, '导出趋势')
+    await expect(a.locator('.wf-error')).toContainText('数据或权限已更新')
+    await expect(a.locator('.wf-kpis')).not.toContainText('¥')
+    await expect(a.locator('.wf-table tbody')).not.toContainText('¥')
+    await expect(btn(a, '计算依据')).toBeDisabled()
+    await click(a, '重新加载')
+    await expect(a.locator('.qh-home')).toBeVisible()
+  } finally {
+    await a.evaluate(() => window.releaseCheck())
+  }
+  // A second tab must also recover without a click when it regains focus.
+  await liveTab.bringToFront()
+  await liveTab.evaluate(() => window.dispatchEvent(new Event('focus')))
+  await expect(liveTab.locator('.qh-home')).toBeVisible()
+  await expect(liveTab.locator('.wf-report')).toHaveCount(0)
+  await expect(btn(liveTab.locator('nav'), '月结管理')).toHaveCount(0)
+  await liveTab.close()
+  await a.bringToFront()
   // Identity changes invalidate navigation, open editors, and previous filters.
   await expect(a.locator('header').getByText('工作台',{exact:true}).first()).toBeVisible()
   await expect(btn(a.locator('nav'),'月结管理')).toHaveCount(0)
@@ -523,7 +569,7 @@ try {
   await expect(a.locator('.wf-filters')).toContainText('人事行政部')
   await inspect(a, '17a-管理员降权后')
   console.log('通过 · 导出版本冲突、中途断网重试、取消旧区间、混合版本阻止导出、空状态和 CSV 公式保护')
-  await a.close()
+  await a.context().close()
   const m = await login('部门主管', true)
   await nav(m, '人力报表')
   await click(m, '经营趋势')

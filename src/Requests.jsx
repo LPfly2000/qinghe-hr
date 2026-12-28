@@ -45,6 +45,7 @@ export default function Requests({ data: d, initialFilter, page, notify, open, a
               ? { q: initialFilter.q }
               : {}),
           ...(stages.includes(initialFilter.queue) ? { queue: initialFilter.queue } : {}),
+          ...(['待审批','已通过','已驳回','已撤回','已撤销'].includes(initialFilter.status) ? { status: initialFilter.status } : {}),
           ...(!promo && reqTypes.includes(initialFilter.type) ? { type: initialFilter.type } : {}),
         }
       : initialFilter

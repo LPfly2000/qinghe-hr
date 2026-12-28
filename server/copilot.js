@@ -4,6 +4,8 @@ import {day,ensure,now} from './db.js'
 import {term,monthBounds} from './access.js'
 import {leaveOptions,getSettings} from './flows.js'
 import {requestList} from './lists.js'
+import {dateWindow} from './dispatchIntent.js'
+import {dayPattern} from '../shared/dispatchDates.js'
 import {attendanceStatus} from './attendance.js'
 import {leaveCalendar} from './leave.js'
 import {monthlyReport} from './closing.js'
@@ -32,6 +34,9 @@ function leave({db,user,today}){
 function schedule({db,user,q,today,stamp}){
  const {date,days,monthOnly}=times(q,today)
  ensure(days.length<=1&&!monthOnly,'一次查询一个开班日，请写明日期或星期')
+ return {...scheduleForDay(db,user,date,stamp),period:{startDate:date,endDate:date}}
+}
+function scheduleForDay(db,user,date,stamp){
  const e=myself(db,user),exit=scheduledExit(db,e.id)
  if(date<e.hireDate||exit&&date>exit)return reply(date+' · 个人排班','所查日期不在当前任职范围内。')
  const row=db.one('SELECT * FROM attendance WHERE employeeId=? AND date=?',e.id,date)
@@ -45,22 +50,54 @@ function schedule({db,user,q,today,stamp}){
  return reply(date+' · '+s.name,describeHalf(s,row.leavePart)||interval+'，计划休息 '+s.breakMinutes+' 分钟。',
   [pair('当前记录',a.flags.length?a.flags.join('、'):a.status),pair('上班卡',clock('in')),pair('下班卡',clock('out'))],[action])
 }
+function attendancePeriod(q,today) {
+ const tokens=q.match(dayPattern)||[]
+ if(tokens.length>1 || tokens.some(t=>/^[上本这](周|星期)$|^(?:最近|近|过去)/.test(t))) {
+   ensure(!/上上|下下|周末|星期末|星期中|周中/.test(q),'请写明要查的开班日或完整周次')
+   const range=dateWindow({},q,today)
+   ensure(range.startDate,range.answer)
+   return {start:range.startDate,end:range.endDate}
+ }
+ const {month,date,days}=times(q.replace('现在','今天'),today)
+ ensure(days.length<=1,'请一次查询一个开班日、连续区间或月份')
+ const hint='实际考勤只能查到今天。未来安排可问“后天我上什么班”。'
+ ensure(date<=today&&month<=today.slice(0,7),hint)
+ if(days.length)return {start:date,end:date}
+ const [start,next]=monthBounds(month)
+ return {start,end:month===today.slice(0,7)?today:day(next,-1),month}
+}
 function attendance({db,user,q,today,stamp}){
- const {month,date,days}=times(q,today)
- ensure(days.length<=1,'请一次查询一个开班日或一个月份')
- const daily=days.length===1
- const [start,end]=daily?[date,day(date,1)]:monthBounds(month)
+ const {start,end,month}=attendancePeriod(q,today)
+ const daily=!month&&start===end
+ const label=month||(daily?start:start+' 至 '+end)
  const shifts=new Map(db.all('SELECT * FROM shifts').map(s=>[s.id,s]))
- const rows=db.all('SELECT * FROM attendance WHERE employeeId=? AND date>=? AND date<? ORDER BY date DESC',user.employeeId,start,end)
+ const rows=db.all('SELECT * FROM attendance WHERE employeeId=? AND date>=? AND date<=? ORDER BY date DESC',user.employeeId,start,end)
     .map(row=>attendanceStatus(row,shifts.get(row.shiftId),stamp))
  const flagged=rows.filter(r=>r.flags.length)
  const late=flagged.filter(r=>r.flags.includes('迟到')).length
  const early=flagged.filter(r=>r.flags.includes('早退')).length
  const missed=flagged.filter(r=>r.flags.includes('缺卡')).length
- return reply((daily?date:month)+' · 我的考勤',rows.length?(daily?'按开班日查询，已有记录为“'+rows[0].status+'”。':'按开班日归月。一次出勤可同时出现多项异常，以下计数不能直接相加。'):'所查期间未找到打卡或排班记录，不能据此判断出勤。',
-  rows.length?[pair('已记录工时',minutes(rows.reduce((n,r)=>n+r.workMinutes,0))),pair('已批请假',rows.reduce((n,r)=>n+leaveDays(r),0)+' 天'),
-   pair('异常 '+flagged.length+' 天','迟到 '+late+' 次，早退 '+early+' 次，缺卡 '+missed+' 天'),...flagged.slice(0,3).map(r=>pair(r.date,r.flags.join('、')))]:[],
-  [link(daily?'查看当日考勤':'查看我的月明细','考勤管理',{date:start,mode:daily?'每日明细':'月度汇总',detail:!daily,employeeId:user.employeeId})])
+ const duration=minutes(rows.reduce((n,r)=>n+r.workMinutes,0))
+ const row=rows[0]
+ const clock=side=>row[side+'Time']?(row[side+'Day']?'次日 ':'')+row[side+'Time']:'暂无记录'
+ let text='所查期间未找到打卡或排班记录，不能据此判断出勤。'
+ if(row){
+   if(daily){
+     text='按开班日查询，'+(row.flags.join('、')||row.status)+'。'
+     if(!['休息','请假'].includes(row.status))text+='上班卡'+clock('in')+'，下班卡'+clock('out')+'。'
+   }else text='按开班日统计，查到 '+rows.length+' 天记录，已记录工时 '+duration+'，异常 '+flagged.length+' 天。同一天可能有多项异常。'
+ }
+ const action=[]
+ if(daily||month){
+   action.push(link(daily?'查看当日考勤':'查看我的月明细','考勤管理',{date:start,mode:daily?'每日明细':'月度汇总',detail:!daily,employeeId:user.employeeId}))
+ }else{
+   for(let date=start;date<=end;date=monthBounds(date.slice(0,7))[1]){
+     action.push(link('查看 '+date.slice(0,7)+' 考勤','考勤管理',{date,mode:'月度汇总',detail:true,employeeId:user.employeeId}))
+   }
+ }
+ return {...reply(label+' · 我的考勤',text,rows.length?[pair('已记录工时',duration),pair('已批请假',rows.reduce((n,r)=>n+leaveDays(r),0)+' 天'),
+   pair('异常 '+flagged.length+' 天','迟到 '+late+' 次，早退 '+early+' 次，缺卡 '+missed+' 天'),...flagged.slice(0,3).map(r=>pair(r.date,r.flags.join('、')))]:[],action),
+   period:{startDate:start,endDate:end}}
 }
 function queue({db,user,tool}){
  const mine=tool==='applications',queue=mine?'我发起的':'待我审批'
@@ -103,6 +140,7 @@ function todo({db,user}){
 }
 function draft({db,user,q,today}){
  const r=draftFields(q,today)
+ ensure(r.type!=='补卡'||r.startDate<=today,'补卡日期不能晚于今天。未来安排可查询排班。')
  const e=myself(db,user),exit=scheduledExit(db,e.id)
  ensure(r.startDate>=e.hireDate&&(!exit||(r.endDate||r.startDate)<=exit),'日期超出当前任职范围，请核对')
  const until=r.endDate||r.startDate

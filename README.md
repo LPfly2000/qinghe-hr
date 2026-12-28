@@ -1,8 +1,45 @@
-# 青禾人事 2.0
+# 青禾人事 2.1
 
-适合 500 人以内、由一个人事团队管理的单家企业。浏览器使用，默认只监听本机。优先用模拟人员试跑一个部门，核对权限、假期与两个月的工资差异，再决定启用范围。对需要同日多段班、跨厂隔离、银行代发或税务申报的企业，请先看[试点范围与缺口](docs/终轮竞品核查.md)。
+适合 500 人以内、由一个人事团队管理的单家企业。电脑工作台、安卓 App 和移动网页共用同一套服务与数据库。默认只监听本机。优先用模拟人员试跑一个部门，核对权限、假期与两个月的工资差异，再决定启用范围。对需要同日多段班、跨厂隔离、银行代发或税务申报的企业，请先看[试点范围与缺口](docs/终轮竞品核查.md)。
+
+## 下载安装
+
+| 我想做什么 | 下载 | 从哪里开始 |
+| --- | --- | --- |
+| 在电脑上运行工作台 | [完整发行包](https://github.com/LPfly2000/qinghe-hr/releases/download/v2.1.0/QingheHR-2.1.0.zip) | 解压后打开「启动手机联动演示.command」，保留终端窗口。需要 Node.js 24 或更新版 |
+| 用安卓手机连接演示 | [青禾体验 APK](https://github.com/LPfly2000/qinghe-hr/releases/download/v2.1.0/QingheHR-2.1.0-trial.apk) | 电脑和手机连同一可信 Wi-Fi，在工作台「手机端」开启同网演示。用 App 扫码，只能输入模拟资料 |
+| 连接已部署的企业 | [青禾人事 APK](https://github.com/LPfly2000/qinghe-hr/releases/download/v2.1.0/QingheHR-2.1.0-enterprise.apk) | 需要管理员配置好的 2.1 企业 HTTPS 服务和个人账号。扫码或填写企业网址 |
+| 开发或定制安卓端 | [安卓源码 ZIP](https://github.com/LPfly2000/qinghe-hr/releases/download/v2.1.0/QingheHR-2.1.0-android-source.zip) · [工程说明](android/README.md) | 在 Android Studio 打开 android 目录。手机页面在 src/mobile 和 src/dispatch，业务由 server 提供 |
+
+[全部下载与校验值](https://github.com/LPfly2000/qinghe-hr/releases/tag/v2.1.0) · [安卓安装和联动说明](docs/手机与工作台联动.md) · [完整源码](https://github.com/LPfly2000/qinghe-hr/tree/v2.1.0)
+
+**手机独立对话页** 在[今日 → 问青禾 → 进入对话](docs/安卓预览/今日入口.png)。可以查考勤、请假、续聊和查看对话记忆。右上角的历史按钮可切换和搜索对话。两款 APK 支持 Android 8.0 及以上，需保持系统 WebView 更新。手机需联网访问工作台服务。
+
+<p>
+  <img src="docs/安卓预览/独立对话.png" alt="问青禾独立对话页" width="30%">
+  <img src="docs/安卓预览/继续追问.png" alt="在手机上继续追问上周的缺卡" width="30%">
+  <img src="docs/安卓预览/对话记忆.png" alt="查看正在使用的查询日期和范围" width="30%">
+</p>
 
 [本机演示](http://127.0.0.1:4173/) · [使用手册](http://127.0.0.1:4173/handbook/index.html) · [桌面和手机图册](docs/预览/README.md) · [试点验收册](docs/企业试点验收.html) · [审查结果](docs/迭代总审查.md) · [扩展开发](docs/扩展指南.md) · [开放接口](docs/开放接口.md)
+
+## 一段对话办完一次补卡
+
+员工用手机打卡、请假、提交报工或材料，人事在电脑核对和审批。两端通过一个服务连接同一份数据库。手机端可以在受控 HTTPS 站点安装到主屏幕。
+
+1. 启动联动演示，在[工作台](http://127.0.0.1:4175/)选择管理员，打开[问青禾](http://127.0.0.1:4175/#chat)。依次说「处理考勤异常」「昨天」「只看缺卡」「提醒林晓雨」。请先核对人员和日期，再确认发送。
+2. 在同一台电脑另开[员工预览](http://localhost:4175/mobile/)，选择员工，从消息进入补卡。核对已登记时间，补充漏记的时间和事由，确认提交。演示数据若已处理，可改选其他异常或发起请假。
+3. 管理员在原对话问「待我审批的补卡」，核对并处理原单。员工从手机「进度」查看回执。原对话还可以问「回到刚才的考勤」。换设备登录同一账号即可接着聊。点「对话记忆」可以查看、切换或清除本次查询条件。
+
+[手机扫码与企业部署](docs/手机与工作台联动.md) · [连续对话与记忆范围](docs/连续对话.md) · [2.1 验收与限制](docs/手机与对话验收.md)
+
+![管理员在问青禾中切换历史会话和核对考勤](docs/手机预览/切换历史对话.png)
+
+<p>
+  <img src="docs/手机预览/员工今日.png" alt="手机查看班次和打卡" width="30%">
+  <img src="docs/手机预览/手机补卡.png" alt="员工核对下班时间并补卡" width="30%">
+  <img src="docs/手机预览/跨端续聊.png" alt="手机继续电脑上的对话" width="30%">
+</p>
 
 ## 在 Mac 上打开
 
@@ -10,8 +47,10 @@
 
 | 使用目的 | 入口 | 存储位置 |
 | --- | --- | --- |
+| 联动体验 | [启动手机联动演示.command](启动手机联动演示.command)，访问 [4175](http://127.0.0.1:4175/) | data/linked-demo.sqlite，独立模拟库，首次准备缺卡例子 |
 | 体验业务流程 | [启动青禾演示.command](启动青禾演示.command)，访问 [4173](http://127.0.0.1:4173/) | data/demo.sqlite，首次建立 126 名模拟员工的样例，以后保留修改 |
 | 从空白开始 | [初始化企业库.command](初始化企业库.command)，访问 [4174](http://127.0.0.1:4174/) | data/company.sqlite，首次创建时为 admin 输入两次独立密码，8 至 128 位，之后重复运行不清空数据 |
+| 企业内网手机访问 | [启动企业手机服务.command](启动企业手机服务.command)，先配好企业 HTTPS 与同机代理 | 使用已有的 data/company.sqlite，先关闭初始化服务 |
 | 查使用说明 | 头像菜单的「使用手册」可打开当前业务对应的章节 | 完整发行包里可直接打开 dist/handbook/index.html 离线查阅 |
 
 演示登录页可一键选择许清禾（管理员）、陈远（主管）、林晓雨（员工）。演示账号公开，只用虚构资料，勿开放到公网。同一浏览器的普通标签通常共享身份。多人同时体验时请分开浏览器用户配置。时间口径为北京时间。
@@ -36,7 +75,7 @@
 | 员工日常 | [服务和证明](docs/员工服务.md) · [报销](docs/费用报销.md) · [资产](docs/资产领用.md) · [制度签收](docs/制度中心.md) · [员工调研](docs/员工调研.md) |
 | 管理与集成 | [人力报表](docs/人力报表.md) · [问青禾和规则助手](docs/智能助手.md) · [自建应用](docs/扩展指南.md) · [OpenAPI](docs/openapi.json) · [SDK](sdk/README.md) |
 
-「问青禾」依据本地规则检索授权范围内的数据或原文，可协助填写部分申请。没有接入外部大模型。审批、考核、晋升和发薪保留人工确认。应用版本 2.0.0，外部服务路径为 /api/v1，SDK 版本 1.6.0。可使用 dist/qinghe-sdk.tgz、TypeScript 类型或 dist/qinghe.py。先按用途签发最小权限的独立令牌并测试 /me，密钥只放在服务端。批量移交可用 [SDK 的只读交接工具](sdk/README.md)，支持按范围预览、NDJSON 导出和接收端离线核验。
+「问青禾」依据本地规则检索授权范围内的数据或原文，可协助填写部分申请。没有接入外部大模型。审批、考核、晋升和发薪保留人工确认。应用版本 2.1.0，外部服务路径为 /api/v1，SDK 版本 1.6.0。可使用 dist/qinghe-sdk.tgz、TypeScript 类型或 dist/qinghe.py。先按用途签发最小权限的独立令牌并测试 /me，密钥只放在服务端。批量移交可用 [SDK 的只读交接工具](sdk/README.md)，支持按范围预览、NDJSON 导出和接收端离线核验。
 
 ## 安装和维护
 
@@ -45,8 +84,10 @@
 ```sh
 npm ci --include=dev --no-audit --no-fund
 npm run build
-QH_DEMO=1 PORT=4173 npm start
+npm run start:linked
 ```
+
+普通本机演示可用 `QH_DEMO=1 PORT=4173 npm start`。在已初始化的企业环境中，按[联动部署说明](docs/手机与工作台联动.md)设置 QH_DB 和 QH_SITE_ORIGIN 后运行 `npm run start:company`。企业入口使用受控 HTTPS，拒绝演示库。演示环境只允许填模拟数据。
 
 已有发行包可用 `node scripts/setup.mjs prepare` 核对直接依赖版本及构建文件，缺依赖或内容变化时重新准备。开发模式可另开终端 `npm run dev`，本机接口代理到 4173。命令行创建企业库时显式设置 `QH_DEMO=0`、`PORT=4174` 和持久目录中独立的 `QH_DB` 绝对路径。仅首次通过机密环境变量 `QH_ADMIN_PASSWORD` 注入密码。未设置模式默认演示。双击脚本使用固定数据库位置，不读取自定义 QH_DB。
 
@@ -56,8 +97,8 @@ QH_DEMO=1 PORT=4173 npm start
 
 ## 验证与调研
 
-`npm test` 执行业务用例。安装 Chrome 和 Python 3 后可用 `npm run verify:full` 在临时副本运行构建、规则、业务旅程、浏览器和 SDK 验收。旧版升级场景还需在项目同级放原版青禾人事-v1.0.zip，或用 QH_V1_ZIP 指定其绝对路径。不要把在用数据库放入测试目录。
+`npm test` 执行业务用例。安装 Chrome、Python 3 和 OpenSSL 后可用 `npm run verify:full` 在临时副本运行构建、规则、业务旅程、浏览器和 SDK 验收。旧版升级测试会查找项目同级的原版青禾人事-v1.0.zip 和青禾人事-v2.0.zip，也可分别用 QH_V1_ZIP 和 QH_V2_ZIP 指定绝对路径。未提供对应发行包时，只跳过该版本的专项升级检查。不要把在用数据库放入测试目录。
 
 发行版可另跑 `node scripts/check-release.mjs`。它直接启动随包构建的页面，使用随机本机端口和临时双库，核对五种登录场景、手册、SDK 下载、第三方项目安装、跨语言读取和离线接收。另需 Chrome、Python 3 和 npm，不需提供真实账号或令牌。验收册可用 `node scripts/check-pilot.mjs` 单独检查。
 
-[原始调研](docs/竞品与需求调研.md) · [竞品复查](docs/竞品复查.md) · [采购核查](docs/终轮竞品核查.md) · [实操复盘](docs/实操复盘.md) · [全站体验](docs/全站体验复核.md) · [验收日志](docs/自动化验收.log)
+[原始调研](docs/竞品与需求调研.md) · [竞品复查](docs/竞品复查.md) · [采购核查](docs/终轮竞品核查.md) · [实操复盘](docs/实操复盘.md) · [全站体验](docs/全站体验复核.md) · [2.0 验收日志](docs/自动化验收.log) · [2.1 验收记录](docs/手机与对话验收.md)

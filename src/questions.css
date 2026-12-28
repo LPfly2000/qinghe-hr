@@ -38,3 +38,6 @@
  .qh-answer dt{font-size:12px}
  .qh-ask footer {gap:3px}
 }
+.qh-ask .qh-ask-chat{margin-left:auto;color:#453ca8;background:white;border:1px solid #dcdbf8;border-radius:9px;min-height:36px;padding:6px 12px;font-size:13px;white-space:nowrap;gap:5px}
+.qh-ask .qh-ask-chat:not(:disabled):hover{background:#eeedff}
+@media(max-width:540px){.qh-ask-head>span{order:3}.qh-ask .qh-ask-chat{font-size:12px;padding:6px 8px}}

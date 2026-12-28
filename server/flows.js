@@ -10,7 +10,8 @@ import {remindExitContracts} from './contracts.js'
 import {leaveCalendar} from './leave.js'
 // All mutating functions below are called inside a transaction. No browser-provided identity is trusted.
 import {departTasks,planExit,revokeExit,realignTasks,transferOwner} from './lifecycle.js'
-import { visibleEmployee } from './access.js'
+import { scope, visibleEmployee } from './access.js'
+import {allowedRecords} from './extensions.js'
 import {randomUUID} from 'node:crypto'
 import {ensure,now,day} from './db.js'
 import {attendanceStatus,approveAttendance,removeFutureSchedules,saveEntry,validateNeighbors} from './attendance.js'
@@ -44,6 +45,46 @@ function checkPersonnelDate(db,r){
 }
 export function notice(db,employeeId,kind,target,title,body){
  if(employeeId)db.put('notices',{id:randomUUID(),employeeId,kind,target,title,body,createdAt:now()})
+}
+// Recheck the source record at read time. The stored notification is a receipt
+// of delivery, not a grant of continuing access after a transfer or role change.
+// Project before searching and paging, so counts cannot match a hidden title.
+export function noticeProjection(db,user){
+ const [allowed,params]=scope(user,'src.employeeId')
+ const records=allowedRecords(db,user)
+ const args=[]
+ // Only caller-independent SQL literals are interpolated. Values, including
+ // department and employee identifiers, are always bound in expression order.
+ function outside(table,condition=allowed,values=params) {
+   args.push(...values)
+   return `NOT EXISTS(SELECT 1 FROM ${table} src WHERE src.id=m.target AND (${condition}))`
+ }
+ function privateItem(table) {
+   return user.role==='admin'?outside(table,'1',[]):outside(table,'src.employeeId=?',[user.employeeId])
+ }
+ const from=`FROM (
+   SELECT n.rowid AS ordinal,n.id,n.employeeId,n.createdAt,n.seenAt,
+     CASE WHEN hidden THEN 'transferred' ELSE n.kind END AS kind,
+     CASE WHEN hidden THEN '' ELSE n.target END AS target,
+     CASE WHEN hidden THEN '原事项已移交' ELSE n.title END AS title,
+     CASE WHEN hidden THEN '当前无权查看此事项，如需核对请联系人事。' ELSE n.body END AS body
+   FROM (
+     SELECT rowid,*,CASE kind
+       WHEN 'requests' THEN ${outside('requests')}
+       WHEN 'reviews' THEN ${outside('reviews')}
+       WHEN 'payroll' THEN ${privateItem('payroll')}
+       WHEN 'material' THEN ${privateItem('person_materials')}
+       WHEN 'piecework' THEN ${outside('extensions')}
+       WHEN 'training' THEN m.target NOT LIKE 'license:%' AND ${outside('talent_tasks')}
+       WHEN 'lifecycle' THEN ${outside('extensions',allowed+' OR src.id IN (SELECT id FROM task_assignments WHERE ownerId=?)',[...params,user.employeeId])}
+       WHEN 'record' THEN ${outside('extensions','src.employeeId=m.employeeId',[])}
+         AND NOT EXISTS(SELECT 1 FROM extensions ${records.where} AND id=m.target)
+       ELSE 0 END AS hidden
+     FROM notices m WHERE employeeId=?
+   ) n
+ )`
+ args.push(...records.args,user.employeeId)
+ return {from,args,select:'SELECT id,employeeId,kind,target,title,body,createdAt,seenAt '+from}
 }
 function inform(db,r,title,body){
  for(const id of new Set([r.employeeId,r.submitterId].filter(Boolean))){
@@ -460,11 +501,13 @@ export function mountFlows(app,db,auth){
  app.get('/api/route-preview',auth,(req,res)=>res.json(preview(db,req.user,req.query)))
  app.get('/api/request',auth,(req,res)=>res.json(details(db,req.user,req.query.id)))
  app.get('/api/balances',auth,(req,res)=>res.json({balances:leaveOptions(db,req.user,req.query.employeeId||req.user.employeeId)}))
- app.get('/api/notices',auth,(req,res)=>res.json({items:db.all('SELECT * FROM notices WHERE employeeId=? ORDER BY rowid DESC LIMIT 100',req.user.employeeId)}))
+ app.get('/api/notices',auth,(req,res)=>{
+   const {select,args}=noticeProjection(db,req.user)
+   res.json({items:db.all(select+' ORDER BY ordinal DESC LIMIT 100',...args)})
+ })
  app.post('/api/read',auth,(req,res)=>{
   const {id,all}=req.body
-  if(all===true)db.run('UPDATE notices SET seenAt=? WHERE employeeId=? AND seenAt IS NULL',now(),req.user.employeeId)
-  else db.run('UPDATE notices SET seenAt=? WHERE id=? AND employeeId=? AND seenAt IS NULL',now(),clean(id,true,80),req.user.employeeId)
+  db.readNotices(req.user.employeeId,now(),all===true?null:clean(id,true,80))
   res.json({ok:true})
  })
  for(const [path,handler]of Object.entries({settings:updateSettings,withdraw,cancel}))app.post('/api/'+path,auth,(req,res)=>{

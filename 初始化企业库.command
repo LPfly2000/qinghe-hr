@@ -3,7 +3,7 @@ set -eu
 cd "${0:a:h}"
 umask 077
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-unset QH_DB QH_SECURE_COOKIE QH_ADMIN_PASSWORD QH_STAGE QH_DRILL
+unset QH_DB QH_SECURE_COOKIE QH_ADMIN_PASSWORD QH_STAGE QH_DRILL QH_SITE_ORIGIN QH_LINKED_DEMO
 export QH_DEMO=0 PORT=4174
 if ! node -e 'process.exit(Number(process.versions.node.split(".")[0])>=24?0:1)' 2>/dev/null; then
   echo '请先安装 Node.js 24 或更高版本。'

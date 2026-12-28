@@ -1,0 +1,79 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keystorePath = System.getenv('QH_ANDROID_KEYSTORE')
+def storeSecret = System.getenv('QH_ANDROID_STORE_PASSWORD')
+def keyName = System.getenv('QH_ANDROID_KEY_ALIAS') ?: 'qinghe'
+def keySecret = System.getenv('QH_ANDROID_KEY_PASSWORD') ?: storeSecret
+
+android {
+    namespace = 'io.github.lpfly2000.qinghehr'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'io.github.lpfly2000.qinghehr'
+        minSdk = 26
+        targetSdk = 36
+        versionCode = 20100
+        versionName = '2.1.0'
+    }
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    flavorDimensions += 'edition'
+    productFlavors {
+        enterprise {
+            dimension = 'edition'
+            manifestPlaceholders = [cleartextAllowed: 'false', appLabel: '青禾人事']
+            buildConfigField 'boolean', 'TRIAL', 'false'
+        }
+        trial {
+            dimension = 'edition'
+            applicationIdSuffix = '.trial'
+            manifestPlaceholders = [cleartextAllowed: 'true', appLabel: '青禾体验']
+            buildConfigField 'boolean', 'TRIAL', 'true'
+        }
+    }
+    if (keystorePath) {
+        if (!storeSecret || !keySecret) throw new GradleException('请通过环境变量提供签名口令')
+        signingConfigs {
+            distribution {
+                storeFile = file(keystorePath)
+                storePassword = storeSecret
+                keyAlias = keyName
+                keyPassword = keySecret
+                enableV1Signing = false
+                enableV2Signing = true
+                enableV3Signing = true
+            }
+        }
+    }
+    buildTypes {
+        debug {
+            applicationIdSuffix = '.debug'
+        }
+        release {
+            if (keystorePath) signingConfig signingConfigs.distribution
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    lint {
+        abortOnError = true
+        checkReleaseBuilds = true
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.15.0'
+    implementation 'com.google.zxing:core:3.5.3'
+    testImplementation 'junit:junit:4.13.2'
+}

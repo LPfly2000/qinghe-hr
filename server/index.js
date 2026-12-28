@@ -1,3 +1,8 @@
+import {mountMobile} from './mobile.js'
+import {mountDispatch} from './dispatch.js'
+import {mountConversations,purgeConversations} from './conversations.js'
+import {mountLive} from './live.js'
+import {mountPairing,siteOrigin} from './pairing.js'
 import {pruneIntegrationEvents} from './integrationEvents.js'
 import {mountAccountReview} from './accountReview.js'
 import {mountAccessAudit,captureAccess} from './accessAudit.js'
@@ -48,9 +53,11 @@ const root = resolve(import.meta.dirname, '..')
 const ttl = 8 * 3600 * 1000
 const digest = (s) => createHash('sha256').update(s).digest('hex')
 
-export function createApp(db) {
+export function createApp(db, options={}) {
   db.drill=drillInfo(db)
-  const cookieName = db.drill?'qh_drill_'+db.drill.id:db.demo ? 'qh_demo_session' : 'qh_company_session'
+  const site=siteOrigin(process.env.QH_SITE_ORIGIN,db.demo||!!db.drill,process.env.QH_SECURE_COOKIE==='1')
+  const linked = db.demo && !db.drill && process.env.QH_LINKED_DEMO === '1'
+  const cookieName = db.drill?'qh_drill_'+db.drill.id:linked?'qh_linked_demo_session':db.demo?'qh_demo_session':'qh_company_session'
   const tokenPattern = new RegExp('(?:^|;\\s*)' + cookieName + '=([0-9a-f]{64})(?:;|$)')
   const app = express()
   let lastDay=''
@@ -62,12 +69,17 @@ export function createApp(db) {
     applyContracts(db)
     applyPolicies(db)
     purgeAssistantMarks(db)
+    purgeConversations(db)
     expireInvites(db)
     db.transaction(()=>pruneIntegrationEvents(db))
     lastDay=date
   }
   app.disable('x-powered-by')
   app.use((req, res, next) => {
+    if (site) {
+      ensure('https://'+req.get('host')===site && req.get('x-forwarded-proto')==='https','请通过配置的 HTTPS 企业入口访问',403)
+      if (req.get('origin')&&req.method==='POST') ensure(req.get('origin')===site,'不允许跨站提交',403)
+    }
     res.set('X-Content-Type-Options', 'nosniff')
     res.set('X-Frame-Options', 'DENY')
     res.set('Referrer-Policy', 'same-origin')
@@ -97,11 +109,17 @@ export function createApp(db) {
     (req, res, next) => {
       if (req.method === 'POST')
         ensure(req.body && typeof req.body === 'object' && !Array.isArray(req.body), '请求内容无效')
-      req.token = digest(req.headers.cookie?.match(tokenPattern)?.[1] || '')
+      req.token = digest((req.trial?.prefix||'')+(req.headers.cookie?.match(tokenPattern)?.[1] || ''))
       next()
     },
   )
   function auth(req, res, next) {
+    checkSession(req, res, req.get('x-qh-context'))
+    next()
+  }
+  // The native file endpoint supplies the context of its previously authenticated
+  // ticket, never a replacement identity or a context field from the request body.
+  function checkSession(req, res, identity) {
     req.user = db.one(
       `SELECT a.username,a.role,a.employeeId,e.name,e.department,s.context,s.expires,s.lastActivity,p.idleMinutes FROM sessions s JOIN session_policy p ON p.id=1
       JOIN accounts a ON s.username=a.username JOIN employees e ON a.employeeId=e.id
@@ -110,7 +128,7 @@ export function createApp(db) {
       Date.now(),now().slice(0,10),
     )
     ensure(req.user, '登录已过期，请重新登录', 401)
-    const identity=req.get('x-qh-context')
+    if(req.trial)ensure(req.trial.sessions.has(req.token)&&['manager','staff'].includes(req.user.role)&&req.user.username===req.user.role,'请在手机端重新登录演示账号',401)
     // Authenticate the cookie as usual, then ensure the current window still belongs to the same login.
     // Login contexts never grant access independently of their session cookies.
     if(identity || (req.method==='POST' && (req.get('origin')||req.get('Sec-Fetch-Site')))){
@@ -121,7 +139,6 @@ export function createApp(db) {
     res.set('X-QH-TTL',String(Math.max(1,Math.ceil((req.user.expires-Date.now())/1000))))
     delete req.user.context
     delete req.user.expires
-    next()
   }
   const cookie = {
     sameSite: 'strict',
@@ -129,13 +146,25 @@ export function createApp(db) {
     secure: process.env.QH_SECURE_COOKIE === '1',
     path: '/',
   }
+  mountPairing(app,db,auth,{...options.pairing,site})
   mountLogin(app,db,{digest,ttl,cookieName,cookie})
-  app.get('/api/info', (req, res) => res.json({ demo: db.demo, ...(db.drill?{drill:true}:{}) }))
+  app.get('/api/info', (req, res) => {
+    // Native preflight supplies the origin it intends to use when collecting a
+    // document. Never infer the enterprise origin from Host or echo it here.
+    const androidReady = site && !req.trial && req.get('origin') === site
+    res.vary('Origin').json({
+      demo: db.demo,
+      ...(androidReady ? { androidReady: true } : {}),
+      ...(linked && !req.trial ? { linked: true } : {}),
+      ...(db.drill ? { drill: true } : {}),
+      ...(req.trial ? { trial: true, remainingMs: Math.max(0, req.trial.expiresAt - Date.now()) } : {}),
+    })
+  })
   app.post('/api/logout',auth, (req, res) => {
     db.run('DELETE FROM sessions WHERE token=?', req.token)
     res.clearCookie(cookieName, cookie).json({ ok: true })
   })
-  app.get('/api/check',auth,(req,res)=>res.json({revision:db.pageRevision(req.query.page),date:now().slice(0,10),identity:req.user}))
+  app.get('/api/check',auth,(req,res)=>res.json({revision:db.pageRevision(req.query.page,req.user.employeeId),date:now().slice(0,10),identity:req.user}))
   app.get('/api/state', auth, (req, res) => {
     const data = state(db, req.user, req.query.month)
     extendState(db, data)
@@ -185,8 +214,12 @@ export function createApp(db) {
   mountLeaveDesk(app,db,auth)
   mountPolicies(app,db,auth)
   mountSurveys(app,db,auth)
-  mountMaterials(app,db,auth)
+  mountMaterials(app, db, auth, { site, checkSession })
   mountIntegrations(app, db, auth)
+  mountMobile(app,db,auth)
+  mountDispatch(app,db,auth)
+  mountLive(app,db,auth)
+  mountConversations(app,db,auth)
   mountWorkspace(app,db,auth)
   ensureCurrentDay()
   app.locals.ensureCurrentDay=ensureCurrentDay
@@ -215,9 +248,10 @@ export function createApp(db) {
   return app
 }
 
-if (isEntrypoint(import.meta)) {
+export function startServer() {
   process.umask(0o077)
   const demo = process.env.QH_DEMO !== '0'
+  siteOrigin(process.env.QH_SITE_ORIGIN,demo||process.env.QH_DRILL==='1',process.env.QH_SECURE_COOKIE==='1')
   const path = process.env.QH_DB || resolve(root, 'data', demo ? 'demo.sqlite' : 'company.sqlite')
   if(process.env.QH_DRILL==='1')assertDrillPath(path)
   const db = connect(path, demo, process.env.QH_ADMIN_PASSWORD)
@@ -227,7 +261,16 @@ if (isEntrypoint(import.meta)) {
   const daily=setInterval(()=>{try{app.locals.ensureCurrentDay()}catch(err){console.error('到期事项待重试',err.message)}},30000)
   daily.unref()
   const server = app.listen(port, '127.0.0.1', () => {
-    console.log('青禾人事 · ' + (db.drill?'恢复演练':demo?'演示':'企业') + ' · http://127.0.0.1:' + server.address().port)
+    const url=process.env.QH_SITE_ORIGIN || 'http://127.0.0.1:'+server.address().port
+    console.log('青禾人事 · ' + (db.drill?'恢复演练':demo?'演示':'企业') + ' · '+url)
+    if(!db.drill)console.log('问青禾 · '+url+'/#chat\n手机入口 · '+url+'/mobile/')
   })
-  for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => server.close(() => db.close()))
+  for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => {
+    clearInterval(daily)
+    app.locals.stopPairing?.()
+    app.locals.endLive()
+    server.close(() => db.close())
+  })
+  return server
 }
+if (isEntrypoint(import.meta))startServer()

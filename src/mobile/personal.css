@@ -1,0 +1,122 @@
+.mp .mc-filter select {
+  flex: 1;
+  max-width: 75%;
+}
+.mp .mc-filter small {
+  flex: none;
+}
+.mp .mp-row .mc-subrow > span:last-of-type {
+  color: var(--brand);
+  font-weight: 600;
+}
+.mp .mp-row .mc-subrow svg {
+  color: var(--brand);
+}
+.mp .mp-pay-summary {
+  gap: 8px;
+}
+.mp .mp-pay-summary button {
+  margin-top: 4px;
+}
+.mp .mp-covered,
+.mp .mp-total {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+  padding: 16px;
+  background: #f0efff;
+  color: #4135aa;
+  border-radius: 14px;
+}
+.mp .mp-covered p {
+  max-width: 18em;
+}
+.mp .mp-covered strong {
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  user-select: none;
+}
+.mp .mp-total {
+  background: var(--brand);
+  color: white;
+  gap: 3px;
+}
+.mp .mp-total span {
+  font-size: 13px;
+}
+.mp .mp-total strong {
+  font-size: clamp(20px, 6.4vw, 28px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.mp .mp-amount strong {
+  font-weight: 600;
+  flex: none;
+}
+.mp .mp-amount,
+.mp .mp-total,
+.mp .mp-score {
+  font-variant-numeric: tabular-nums;
+}
+.mp .mp-amount span {
+  color: var(--dim);
+}
+.mp .mp-score {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.mp .mp-score div {
+  display: grid;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f4f6fb;
+  color: var(--dim);
+  font-size: 13px;
+}
+.mp .mp-score div + div {
+  color: var(--brand);
+  background: #eeedff;
+}
+.mp .mp-score strong {
+  font-size: 23px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.mp .mp-goal {
+  font-size: 18px;
+  white-space: pre-wrap;
+}
+.mp .mp-events summary {
+  cursor: pointer;
+  min-height: 44px;
+  line-height: 44px;
+  color: var(--brand);
+  font-weight: 600;
+}
+.mp .mp-events {
+  display: block;
+  padding-block: 5px;
+}
+.mp .mp-events .mc-line {
+  padding-bottom: 12px;
+}
+.mp .mp-resolution p {
+  color: var(--ink);
+}
+.mp .mp-count {
+  text-align: right;
+  margin-top: -9px;
+}
+.mp p svg {
+  vertical-align: text-bottom;
+}
+@media (max-width: 350px) {
+  .mp .mp-amount {
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+}

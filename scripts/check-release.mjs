@@ -3,6 +3,8 @@
 // All subprocesses receive an explicit fresh environment. No live QH_DB or QH_TOKEN.
 import { spawn, execFile } from 'node:child_process'
 import { once } from 'node:events'
+import { request as httpRequest } from 'node:http'
+import { cpSync, symlinkSync } from 'node:fs'
 import { mkdtempSync, writeFileSync, rmSync, mkdirSync, readFileSync, existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
@@ -10,6 +12,7 @@ import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { randomUUID, createHash } from 'node:crypto'
 import { chromium, expect } from '@playwright/test'
+import { chapters } from '../shared/handbook.js'
 import assert from 'node:assert/strict'
 const project = resolve(import.meta.dirname, '..')
 assert.ok(existsSync(join(project, 'dist/release.json')), '请先在解压目录运行 node scripts/setup.mjs prepare')
@@ -74,6 +77,108 @@ async function start(demo, pw) {
     await shutdown()
     throw e
   }
+}
+// Launch both mobile entry scripts against a disposable installation.
+// The linked launcher's database is relative to its own script directory.
+// Never run it inside the user's project or symlink its scripts or data.
+async function checkEntrypoints(port) {
+  const root = join(scratch, 'mobile')
+  mkdirSync(root)
+  for (const item of [
+    'scripts',
+    'server',
+    'shared',
+    'src',
+    'public',
+    'sdk',
+    'mobile',
+    'docs',
+    'dist',
+    'index.html',
+    'vite.config.js',
+    'package.json',
+    'package-lock.json',
+  ]) {
+    cpSync(join(project, item), join(root, item), {
+      recursive: true,
+      filter: (p) => !p.endsWith('/node_modules') && !p.endsWith('/__pycache__'),
+    })
+  }
+  symlinkSync(join(project, 'node_modules'), join(root, 'node_modules'), 'dir')
+  const site = 'https://hr.test'
+  const company = { QH_SITE_ORIGIN: site, PORT: port, QH_DB: join(home, 'blank.sqlite') }
+  for (const invalid of [
+    { QH_SITE_ORIGIN: 'http://hr.test' },
+    { QH_DB: join(root, 'absent.sqlite') },
+    { QH_DB: join(home, 'sample.sqlite') },
+    { QH_DEMO: '1' },
+  ]) {
+    await assert.rejects(
+      run(process.execPath, ['scripts/serve-company.mjs'], {
+        cwd: root,
+        env: { ...env, ...company, ...invalid },
+        timeout: 6000,
+      }),
+      (e) => e.code === 1 && e.stderr.includes('企业入口未启动'),
+    )
+  }
+  assert(!existsSync(join(root, 'absent.sqlite')))
+  for (const linked of [true, false]) {
+    const child = spawn(process.execPath, ['scripts/serve-' + (linked ? 'linked' : 'company') + '.mjs'], {
+      cwd: root,
+      env: { ...env, ...company, ...(linked ? { PORT: '0', QH_DEMO: '0' } : {}) },
+    })
+    let logs = ''
+    const fail = setTimeout(() => child.kill('SIGTERM'), 20000)
+    child.stdout.on('data', (data) => {
+      logs += data
+    })
+    child.stderr.resume()
+    try {
+      for (let i = 0; i < 160 && child.exitCode === null && !logs.includes('手机入口'); i++)
+        await new Promise((resolve) => setTimeout(resolve, 80))
+      assert.ok(logs.includes('手机入口'), '新入口启动失败')
+      if (linked) {
+        const local = logs.match(/http:\/\/127\.0\.0\.1:\d+/)[0]
+        assert.deepEqual(await (await fetch(local + '/api/info')).json(), { demo: true, linked: true })
+        assert.ok(existsSync(join(root, 'data', 'linked-demo.sqlite')))
+        assert.equal((await fetch(local + '/mobile/')).status, 200)
+        assert.equal((await fetch(local + '/')).status, 200)
+      } else {
+        assert.ok(logs.includes(site + '/mobile/'))
+        assert.equal((await fetch('http://127.0.0.1:' + port + '/api/info')).status, 403)
+        const info = await new Promise((resolve, reject) => {
+          const req = httpRequest(
+            {
+              host: '127.0.0.1',
+              port,
+              path: '/api/info',
+              headers: { host: 'hr.test', 'X-Forwarded-Proto': 'https' },
+            },
+            (res) => {
+              let data = ''
+              res.on('data', (chunk) => {
+                data += chunk
+              })
+              res.on('end', () => resolve({ status: res.statusCode, data }))
+            },
+          )
+          req.on('error', reject)
+          req.end()
+        })
+        assert.equal(info.status, 200)
+        assert.deepEqual(JSON.parse(info.data), { demo: false })
+      }
+    } finally {
+      clearTimeout(fail)
+      if (child.exitCode === null && child.signalCode === null) {
+        const exit = once(child, 'exit')
+        child.kill('SIGTERM')
+        await exit
+      }
+    }
+  }
+  console.log('通过 · 联动入口使用独立样例库，企业入口拒绝缺库、演示库、错误域名与未经代理的请求')
 }
 async function checkSDK(url) {
   const sha = (x) => createHash('sha256').update(x).digest('hex')
@@ -221,7 +326,12 @@ async function pageRun(browser, url, role, width, pw) {
     await expect(guide.locator('article h1').first()).toContainText('人事材料')
     await expect(guide.locator('article')).toContainText('524.28')
     await guide.goto(pathToFileURL(join(project, 'dist/handbook/index.html')).href)
-    await expect(guide.locator('#chapters a')).toHaveCount(32)
+    await expect(guide.locator('#chapters a')).toHaveCount(chapters.length)
+    await guide.locator('#chapters a').filter({ hasText: '连续对话' }).first().click()
+    await expect(guide.locator('article')).toContainText('清除本次记忆')
+    await expect(guide.locator('article a.shot').filter({ hasText: '对话记忆' }).first()).toBeVisible()
+    await guide.locator('#chapters a').filter({ hasText: '手机入口与企业部署' }).first().click()
+    await expect(guide.locator('article')).toContainText('开启同网演示')
     await guide.getByLabel('搜索手册').fill('只读批量交接')
     await expect(guide.locator('#chapters')).toContainText('开放接口')
     await guide.close()
@@ -260,6 +370,8 @@ try {
   await app.shutdown()
   app = await start(false)
   await pageRun(browser, app.url, '管理员', 360, pw)
+  await app.shutdown()
+  await checkEntrypoints(new URL(app.url).port)
   console.log('通过 · 实际解压的生产构建，独立双库、企业重启免初始化、在线帮助与离线手册')
 } finally {
   if (browser) await browser.close()

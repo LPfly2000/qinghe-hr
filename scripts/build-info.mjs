@@ -3,6 +3,8 @@ const handbookSources = [
   'scripts/handbook.mjs',
   'scripts/handbook',
   'docs/预览',
+  'docs/手机预览',
+  'docs/安卓预览',
   ...chapters.filter((x) => !x[1].startsWith('预览')).map((c) => 'docs/' + c[1] + '.md'),
 ]
 
@@ -55,6 +57,7 @@ const inputs = () =>
     'server',
     'sdk',
     'index.html',
+    'mobile/index.html',
     'vite.config.js',
     'package.json',
     'package-lock.json',

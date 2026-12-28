@@ -13,8 +13,10 @@ import {fixture} from '../tests/fixture.mjs'
 import {day,now} from '../server/db.js'
 import {snapshot} from '../server/backup.js'
 const legacy=resolve(process.argv[2]||process.env.QH_V1_ZIP||'../青禾人事-v1.0.zip')
-const checksum='4e031fde642dafb51c3c6e2ef0841707e1c3d5f22f35e84cdbca2d687a43a167'
-assert.equal(createHash('sha256').update(readFileSync(legacy)).digest('hex'),checksum,'需要原始 v1.0 发布包')
+const checksum=createHash('sha256').update(readFileSync(legacy)).digest('hex')
+const previous=checksum==='eebd18beb37091ba24ad8c2c7056756f83ff97af5f372275cd1e5437d1beed0f'
+assert.ok(previous || checksum==='4e031fde642dafb51c3c6e2ef0841707e1c3d5f22f35e84cdbca2d687a43a167','需要原始 v1.0 或 v2.0 发布包')
+const version=previous?'2.0':'1.0'
 const dir=mkdtempSync(join(tmpdir(),'qinghe-migrate-'))
 const root=join(dir,'qinghe-hr')
 const rules={employees:'id,code,name,department,position,status,phone,hireDate,contractEnd,salary',
@@ -44,10 +46,11 @@ try{
   await once(server,'listening')
   const origin='http://127.0.0.1:'+server.address().port
   const today=now().slice(0,10)
-  let cookie='',before,appId,credential
+  let cookie='',identity='',before,appId,credential
   const post=async(route,body)=>{
-   const response=await fetch(origin+'/api/'+route,{method:'POST',body:JSON.stringify(body),headers:{cookie,origin,'Content-Type':'application/json'}})
+   const response=await fetch(origin+'/api/'+route,{method:'POST',body:JSON.stringify(body),headers:{cookie,origin,'Content-Type':'application/json',...(identity?{'X-QH-Context':identity}:{})}})
    const out=await response.json()
+   identity=response.headers.get('X-QH-Context')||identity
    assert.equal(response.status,200,route+' '+(out.error||''))
    cookie=response.headers.get('set-cookie')?.split(';')[0]||cookie
    return out
@@ -60,6 +63,7 @@ try{
    credential=await post('keys',{name:'原试运行读应用',username:'admin',scopes:['employees:read'],expires:day(today,20)})
    assert.ok(credential.token)
    assert.equal(db.one('SELECT COUNT(*) n FROM sessions').n,1)
+   if(previous){assert.ok(identity);assert.equal(db.one('SELECT MAX(version) v FROM schema_migrations').v,45)}
    integrity(db)
    before=capture(db)
   }finally{await new Promise(r=>server.close(r));db.close()}
@@ -73,17 +77,21 @@ try{
     try{
      integrity(f.db)
      const rev=f.db.all('SELECT version FROM schema_migrations ORDER BY version')
-     assert.ok(rev.length>=36)
+     assert.ok(rev.length>=49)
      assert.deepEqual(rev.map(x=>x.version),Array.from({length:rev.length},(_,i)=>i+1))
      const after=capture(f.db)
      for(const key of Object.keys(rules)){
         assert.equal(after[key].length,before[key].length,key+' 行数')
         assert.equal(JSON.stringify(after[key])===JSON.stringify(before[key]),true,key+' 关键字段差异')
      }
-     assert.equal((await fetch(f.root+'/api/state',{headers:{cookie}})).status,401,'无上下文旧会话失效')
+     const session=await fetch(f.root+'/api/state',{headers:{cookie,...(identity?{'X-QH-Context':identity}:{})}})
+     assert.equal(session.status,previous&&n!==2?200:401,'原账号有效上下文仅在原库有效，备份或无上下文会话失效')
      const k=await fetch(f.root+'/api/v1/employees?pageSize=1',{headers:{Authorization:'Bearer '+credential.token}})
      assert.equal(k.status,n===2?401:200,'旧应用密钥和备份副本的权限不同')
      const a=await f.login()
+     const mobile=await a('mobile/home')
+     assert.equal(mobile.user.role,'admin')
+     assert.equal((await a('chat/threads')).items.length,0)
      const list=await a('list/apps?app='+appId)
      assert.equal(list.items[0].field0,17)
      assert.equal(list.items[0].detail,'迁移保留中文与编号')
@@ -100,7 +108,7 @@ try{
        assert.equal((await a('list/apps?app='+appId)).items[0].status,'已完成')
      }
      integrity(f.db)
-     console.log('通过 · '+(demo?'演示库':'独立企业库')+' · '+['原包升级','再次启动','备份另机恢复模拟'][n]+' · '+rev.length+' 项迁移，'+Object.keys(rules).length+' 类旧表，'+before.employees.length+' 人，'+before.attendance.length+' 人日')
+     console.log('通过 · 原版 '+version+' · '+(demo?'演示库':'独立企业库')+' · '+['原包升级','再次启动','备份另机恢复模拟'][n]+' · '+rev.length+' 项迁移，'+Object.keys(rules).length+' 类旧表，'+before.employees.length+' 人，'+before.attendance.length+' 人日')
     }finally{await f.close()}
   }
  }

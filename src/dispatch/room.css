@@ -1,0 +1,1154 @@
+/* A routed, full-height conversation workspace shared by desktop and mobile. */
+body:has(.qda-panel) {
+  overflow: hidden;
+}
+main.qda-panel {
+  --m-ink: #202843;
+  --m-muted: #59667c;
+  --m-line: #e4e6f0;
+  --m-brand: #5146cd;
+  --m-green: #087568;
+  --m-red: #af3146;
+  --m-surface: white;
+  --m-bg: #f4f6fb;
+  --nav: 268px;
+  --edge: clamp(24px, 4.5vw, 66px);
+  --inner: 816px;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: var(--nav) minmax(0, 1fr);
+  color: var(--m-ink);
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: left;
+  overflow: hidden;
+  accent-color: #594bd6;
+}
+.qda-panel :is(button, input) {
+  font-family: inherit;
+}
+.qda-panel button:focus-visible,
+.qda-panel input:focus-visible,
+.qda-panel [tabindex='0']:focus-visible {
+  outline: 2px solid #6556ee;
+  outline-offset: -2px;
+}
+.qda-panel :focus[tabindex='-1'] {
+  outline: 0;
+}
+.qda-panel svg {
+  flex: none;
+}
+.qda-top button,
+.qda-history button,
+.qda-notice button,
+.qda-edit button,
+.qda-banner button,
+.qda-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  border-radius: 10px;
+  cursor: pointer;
+  min-height: 34px;
+}
+.qda-panel button:disabled {
+  cursor: default;
+}
+.qda-history {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: #f7f8fc;
+  border-right: 1px solid var(--m-line);
+  padding: 0 15px;
+}
+.qda-history button:not(:disabled):hover,
+.qda-top button:not(:disabled):hover {
+  background: #ebedf7;
+  color: #443ab0;
+}
+.qda-hhead,
+.qda-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 70px;
+  padding: env(safe-area-inset-top) 0 0;
+}
+.qda-hhead {
+  justify-content: space-between;
+}
+.qda-history .qda-desktop-back {
+  padding: 5px 10px;
+  gap: 9px;
+  font-size: 14px;
+  color: #495271;
+}
+.qda-hmenu {
+  display: grid;
+  gap: 5px;
+}
+.qda-hmenu button {
+  min-height: 42px;
+  font-size: 14px;
+  padding: 0 16px;
+  justify-content: flex-start;
+  gap: 11px;
+}
+.qda-history .qda-new {
+  color: #fff;
+  background: linear-gradient(114deg, #6555e8, #5245d2);
+  font-weight: 620;
+  box-shadow: 0 3px 9px #624fe61a;
+}
+.qda-history .qda-new:not(:disabled):hover {
+  background: #4d3fd0;
+  color: white;
+}
+.qda-history .qda-temp {
+  color: #565e76;
+}
+.qda-history .qda-temp[aria-pressed='true'] {
+  background: #e8e6ff;
+  color: #493abd;
+}
+.qda-hlabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid #e0e4ed;
+  margin: 14px 5px 8px;
+  padding: 17px 5px 0;
+  color: #495470;
+}
+.qda-hlabel h2 {
+  font-weight: 620;
+  font-size: 14px;
+  flex: 1;
+}
+.qda-hlabel button {
+  width: 34px;
+}
+.qda-hsearch {
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #e0e3ef;
+  border-radius: 11px;
+  padding: 8px 11px;
+  color: #65718e;
+}
+.qda-hsearch:focus-within {
+  border-color: #7566e4;
+  box-shadow: 0 0 0 3px #6a59e510;
+}
+.qda-history .qda-hsearch input,
+.qda-history .qda-hsearch input:focus {
+  font-size: 13px;
+  color: var(--m-ink);
+  min-width: 0;
+  flex: 1;
+  height: 21px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  background: none;
+}
+.qda-hsearch input::placeholder,
+.qda-panel .qda-compose input::placeholder {
+  color: #6a7388;
+}
+.qda-hlist {
+  min-height: 0;
+  overflow: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  padding-bottom: 14px;
+}
+.qda-hgroup h3 {
+  font-size: 12px;
+  color: #636e84;
+  margin: 19px 10px 7px;
+  font-weight: 500;
+}
+.qda-history-row {
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-right: 6px;
+  color: #2b364f;
+  margin: 3px 0;
+}
+.qda-history-row:hover,
+.qda-history-row:focus-within {
+  background: #edf0f7;
+}
+.qda-history-row.current {
+  background: #ebe9ff;
+  color: #493bb7;
+}
+.qda-history-row .qda-hopen {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 3px 9px;
+  padding: 9px 0 9px 10px;
+  text-align: left;
+  border-radius: 9px;
+  min-height: 61px;
+}
+.qda-history-row .qda-hopen span {
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.qda-history-row .qda-hopen small {
+  grid-column: 2;
+  color: #5c6781;
+  font-size: 11px;
+  font-weight: 420;
+  white-space: nowrap;
+}
+.qda-history-row .qda-htools {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  visibility: hidden;
+}
+.qda-history-row:is(.current, :hover, :focus-within) .qda-htools {
+  visibility: visible;
+}
+.qda-htools button {
+  width: 28px;
+  color: #586282;
+}
+.qda-history-row .qda-htools button:last-child:hover {
+  background: #fff;
+  color: #ba3546;
+}
+.qda-history .qda-hempty {
+  font-size: 13px;
+  padding: 18px 10px;
+  color: #636d83;
+  line-height: 1.8;
+}
+.qda-history > footer {
+  border-top: 1px solid var(--m-line);
+  padding: 14px 7px calc(19px + env(safe-area-inset-bottom));
+  font-size: 12px;
+  color: #606b84;
+}
+.qda-history > footer > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #505b77;
+  font-weight: 600;
+  font-size: 13px;
+  min-height: 30px;
+}
+.qda-history > footer button {
+  margin-left: auto;
+  padding: 0 6px;
+  font-size: 12px;
+  color: #606883;
+}
+.qda-history > footer p {
+  margin-top: 5px;
+  line-height: 1.8;
+}
+.qda-top .qda-back,
+.qda-top .qda-top-new,
+.qda-history .qda-dismiss {
+  display: none;
+}
+.qda-room {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.qda-top {
+  padding: env(safe-area-inset-top) 27px 0 23px;
+  gap: 13px;
+  border-bottom: 1px solid #edf0f6;
+}
+.qda-top button {
+  height: 38px;
+  width: 38px;
+  flex: none;
+  color: #58637d;
+}
+.qda-thread-title {
+  min-width: 0;
+  flex: 1;
+}
+.qda-thread-title h1 {
+  display: block;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+  font-weight: 650;
+  letter-spacing: 0.2px;
+}
+.qda-thread-title small {
+  font-size: 12px;
+  color: #65718b;
+}
+.qda-top-meta {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.qda-sync,
+.qda-identity {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #555f7d;
+}
+.qda-sync:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1c9883;
+}
+.qda-identity {
+  font-size: 13px;
+  padding-left: 19px;
+  border-left: 1px solid #e4e7ef;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 212px;
+  display: block;
+}
+.qda-split {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.qda-inner {
+  position: relative;
+  min-width: 0;
+}
+.qda-panel .qda-log {
+  background: #fff;
+  padding: 26px var(--edge) 22px;
+  display: flex;
+  flex-direction: column;
+  overflow: auto;
+}
+.qda-panel .qda-area {
+  width: 100%;
+  max-width: var(--inner);
+  margin: 0 auto;
+  min-width: 0;
+  flex-shrink: 0;
+}
+.qda-panel .qda-log > .qda-area:has(.qda-hello) {
+  margin: auto;
+}
+.qda-panel .qda-hello {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0;
+  width: min(656px, 100%);
+  margin: auto;
+  text-align: center;
+}
+.qda-hello h2 {
+  font-size: 29px;
+  font-weight: 660;
+  letter-spacing: -0.6px;
+  line-height: 1.5;
+}
+.qda-panel .qda-hello p {
+  margin-top: 9px;
+  color: #5e6984;
+  line-height: 1.7;
+  font-size: 15px;
+}
+.qda-illustration {
+  width: 64px;
+  height: 64px;
+  border-radius: 23px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 22px;
+  color: white;
+  background: linear-gradient(150deg, #9781ff, #664ee0 55%, #4d54cd);
+  box-shadow:
+    inset 0 2px 1px #ffffff22,
+    0 9px 20px #5e4fe637;
+  position: relative;
+}
+.qda-illustration:before,
+.qda-illustration:after {
+  content: '';
+  position: absolute;
+  background: #8f7ffc;
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+}
+.qda-illustration:before {
+  width: 19px;
+  height: 19px;
+  top: 2px;
+  right: -25px;
+}
+.qda-illustration:after {
+  width: 13px;
+  height: 13px;
+  bottom: 4px;
+  left: -20px;
+  background: #32af9c;
+}
+.qda-panel .qda-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  width: 100%;
+  margin-top: 32px;
+}
+.qda-examples button {
+  padding: 18px 16px;
+  min-height: 87px;
+  background: #fbfcff;
+  border: 1px solid #e5e8f3;
+  border-radius: 17px;
+  gap: 12px;
+  color: var(--m-ink);
+  text-align: left;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.qda-examples button span:first-child {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: #5a50dc;
+  background: #eeecff;
+  flex: none;
+}
+.qda-examples button:nth-child(2) span:first-child {
+  background: #e5f6f4;
+  color: #087a68;
+}
+.qda-examples button:nth-child(3) span:first-child {
+  background: #fff1e2;
+  color: #af5d12;
+}
+.qda-examples button:nth-child(4) span:first-child {
+  background: #e6f0ff;
+  color: #3866bd;
+}
+.qda-examples b,
+.qda-examples small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.qda-examples b {
+  font-size: 14px;
+  font-weight: 610;
+}
+.qda-examples small {
+  color: #5c6883;
+  font-size: 13px;
+  font-weight: 430;
+  margin-top: 4px;
+}
+.qda-examples button > svg {
+  margin-left: auto;
+  color: #707c98;
+}
+.qda-turn {
+  margin: 0 0 22px;
+  gap: 8px;
+}
+.qda-panel .qda-user {
+  background: #eeecff;
+  color: #393379;
+  border-radius: 19px 19px 5px 19px;
+  padding: 12px 18px;
+  width: fit-content;
+  margin-left: auto;
+  line-height: 1.7;
+}
+.qda-panel .qda-by {
+  font-size: 13px;
+  margin-top: 11px;
+  color: #424881;
+  gap: 9px;
+}
+.qda-by time {
+  font-weight: 400;
+  color: #637086;
+  font-size: 12px;
+  margin-left: 2px;
+}
+.qda-bot {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(130deg, #8066ef, #534ed6);
+  width: 25px;
+  height: 25px;
+  border-radius: 9px;
+  color: white;
+}
+.qda-panel .qda-message {
+  padding: 0 4px 2px 34px;
+  border: none;
+  box-shadow: none;
+  color: #242d45;
+  border-radius: 0;
+  font-size: 15px;
+  line-height: 1.85;
+}
+.qda-panel .qda-message > p {
+  white-space: pre-wrap;
+}
+.qda-panel .qda-message.qda-problem {
+  padding: 10px 15px;
+  margin-left: 34px;
+  border-radius: 10px;
+  color: #973519;
+}
+.qda-panel .qda-message .qda-results {
+  gap: 12px;
+}
+.qda-panel .qda-case {
+  background: white;
+  padding: 15px 17px;
+  box-shadow: 0 2px 6px #222e5404;
+}
+.qda-panel .qda-approval {
+  padding-right: 35px;
+}
+.qda-panel .qda-overview {
+  padding: 14px 0;
+}
+.qda-panel .qda-overview b {
+  font-size: 21px;
+}
+.qda-panel .qda-record {
+  gap: 20px;
+}
+.qda-panel .qda-record b {
+  font-variant-numeric: tabular-nums;
+}
+.qda-restored {
+  display: flex;
+  gap: 7px;
+  justify-content: center;
+  align-items: center;
+  color: #5b6682;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.qda-restored:before,
+.qda-restored:after {
+  content: '';
+  height: 1px;
+  background: var(--m-line);
+  flex: 1;
+}
+.qda-wait {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 15px 0;
+  font-size: 14px;
+  color: var(--m-muted);
+}
+.qda-panel .qda-compose {
+  padding: 6px var(--edge) calc(16px + env(safe-area-inset-bottom));
+  border: none;
+  min-width: 0;
+  background: white;
+}
+.qda-panel .qda-compose form {
+  border-radius: 20px;
+  border: 1px solid #d9dcef;
+  background: #fff;
+  padding: 9px 9px 9px 19px;
+  min-height: 64px;
+  box-shadow: 0 3px 14px #4742890d;
+}
+.qda-panel .qda-compose form:focus-within {
+  border-color: #8c82e7;
+  box-shadow: 0 0 0 3px #665ae810;
+}
+.qda-panel .qda-compose form button {
+  border-radius: 14px;
+  width: 42px;
+  height: 42px;
+}
+.qda-compose input {
+  color: var(--m-ink);
+}
+.qda-panel .qda-compose small {
+  margin-top: 11px;
+  color: #606c85;
+  font-size: 12px;
+}
+.qda-panel .qda-suggest {
+  gap: 8px;
+  overflow: auto;
+  flex-wrap: nowrap;
+  scrollbar-width: thin;
+}
+.qda-panel .qda-suggest button {
+  flex: none;
+  padding: 5px 12px;
+  font-weight: 490;
+  font-size: 13px;
+}
+.qda-panel .qda-bottom {
+  position: absolute;
+  bottom: 164px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #e2e4ef;
+  box-shadow: 0 3px 10px #23285912;
+  background: white;
+  border-radius: 20px;
+  height: 35px;
+  width: 35px;
+  color: #545a7f;
+}
+.qda-notice,
+.qda-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 7px 18px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.qda-banner {
+  background: #fff6e5;
+  color: #834513;
+}
+.qda-notice button,
+.qda-banner button {
+  padding: 0 6px;
+  flex: none;
+  text-decoration: underline;
+}
+.qda-panel .qda-task {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #f7f8fc;
+  border-left: 1px solid var(--m-line);
+}
+.qda-task .qda-head {
+  padding: 12px 16px;
+  flex: none;
+}
+.qda-task-body {
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  min-height: 0;
+  padding: 18px 16px;
+  scrollbar-width: thin;
+}
+.qda-panel .qda-form {
+  max-width: 600px;
+  margin: auto;
+  min-width: 0;
+}
+.qda-edit {
+  font: inherit;
+  color: inherit;
+  width: min(400px, calc(100% - 32px));
+  border: none;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 16px 50px #10275430;
+  background: white;
+  margin: auto;
+}
+.qda-edit::backdrop {
+  background: #17204755;
+}
+.qda-edit form {
+  display: grid;
+  gap: 16px;
+}
+.qda-edit h2 {
+  font-size: 18px;
+}
+.qda-edit p {
+  color: #535f7a;
+  font-size: 14px;
+}
+.qda-edit p[role='alert'] {
+  color: #9d283d;
+}
+.qda-edit label {
+  display: grid;
+  gap: 8px;
+}
+.qda-edit input {
+  padding: 10px 13px;
+  background: #fff;
+  color: #253052;
+  border: 1px solid #cdd5eb;
+  border-radius: 10px;
+  width: 100%;
+  min-width: 0;
+}
+.qda-edit footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.qda-edit button {
+  min-height: 40px;
+  padding: 0 15px;
+  font-size: 14px;
+}
+.qda-edit .qda-danger {
+  color: white;
+  background: #b53348;
+}
+@media (min-width: 851px) {
+  .qda-panel.folded {
+    --nav: 0px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qda-panel.folded .qda-top .qda-back,
+  .qda-panel.folded .qda-top .qda-top-new {
+    display: flex;
+  }
+  .qda-panel.folded .qda-top > button:nth-child(2) {
+    margin-left: -6px;
+  }
+}
+@media (min-width: 1210px) {
+  .is-editing .qda-split {
+    grid-template-columns: minmax(0, 1fr) clamp(398px, 35vw, 540px);
+  }
+  .is-editing .qda-inner {
+    --edge: 25px;
+    background: #fbfbfe;
+    filter: saturate(0.7);
+  }
+  .is-editing .qda-top {
+    background: #fff;
+  }
+  .is-editing .qda-panel .qda-message {
+    padding-left: 4px;
+  }
+}
+@media (max-width: 1209px) {
+  .is-editing .qda-inner {
+    display: none;
+  }
+  .qda-panel .qda-task {
+    border-left: 0;
+  }
+}
+@media (max-width: 980px) {
+  .qda-panel {
+    --edge: 24px;
+  }
+  .qda-top-meta .qda-identity {
+    display: none;
+  }
+  .qda-examples button {
+    padding: 14px 11px;
+    gap: 9px;
+  }
+}
+@media (max-width: 850px) {
+  .is-editing .qda-top {
+    display: none;
+  }
+  .is-editing .qda-task .qda-head {
+    padding-top: calc(10px + env(safe-area-inset-top));
+  }
+  main.qda-panel {
+    display: block;
+    position: relative;
+    --edge: 21px;
+  }
+  .qda-room {
+    height: 100%;
+  }
+  .qda-panel .qda-history {
+    display: none;
+  }
+  .qda-panel .qda-history.expanded {
+    display: flex;
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 3;
+    box-shadow: 0 0 28px #15234b20;
+    width: min(335px, 91vw);
+    padding-left: calc(15px + env(safe-area-inset-left));
+  }
+  .qda-shade {
+    position: absolute;
+    inset: 0;
+    background: #19234552;
+    z-index: 2;
+  }
+  .qda-history .qda-dismiss,
+  .qda-top .qda-back,
+  .qda-top .qda-top-new {
+    display: flex;
+  }
+  .qda-hhead {
+    min-height: 61px;
+  }
+  .qda-hhead .qda-dismiss {
+    width: 40px;
+    height: 40px;
+  }
+  .qda-top {
+    min-height: calc(64px + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 14px 0 10px;
+    gap: 6px;
+  }
+  .qda-thread-title h1 {
+    font-size: 15px;
+  }
+  .qda-panel .qda-top-meta {
+    display: none;
+  }
+  .qda-panel .qda-compose {
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .qda-top .qda-rail-toggle {
+    order: 3;
+  }
+  .qda-top .qda-top-new {
+    order: 4;
+  }
+  .qda-history-row .qda-htools {
+    visibility: visible;
+  }
+  .qda-htools button {
+    min-width: 36px;
+    min-height: 40px;
+  }
+  .qda-history .qda-hsearch input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 610px) {
+  main.qda-panel {
+    --edge: 15px;
+  }
+  .qda-panel .qda-hello {
+    padding: 12px 2px;
+  }
+  .qda-panel .qda-examples {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    margin-top: 24px;
+  }
+  .qda-examples button {
+    padding: 11px 14px;
+    min-height: 66px;
+    gap: 14px;
+  }
+  .qda-examples button span:first-child {
+    width: 34px;
+    height: 34px;
+  }
+  .qda-examples small {
+    margin-top: 1px;
+  }
+  .qda-hello h2 {
+    font-size: 23px;
+  }
+  .qda-illustration {
+    width: 54px;
+    height: 54px;
+    border-radius: 18px;
+    margin-bottom: 16px;
+  }
+  .qda-panel .qda-hello p {
+    font-size: 13px;
+  }
+  .qda-panel .qda-message {
+    padding-left: 0;
+    font-size: 14px;
+  }
+  .qda-panel .qda-message.qda-problem {
+    margin-left: 0;
+  }
+  .qda-panel .qda-case {
+    padding: 13px;
+  }
+  .qda-panel .qda-approval {
+    padding-right: 28px;
+  }
+  .qda-panel .qda-overview b {
+    font-size: 18px;
+  }
+  .qda-panel .qda-user {
+    font-size: 14px;
+    padding: 10px 13px;
+  }
+  .qda-panel .qda-compose form {
+    min-height: 54px;
+    padding: 6px 7px 6px 13px;
+    border-radius: 17px;
+  }
+  .qda-panel .qda-compose form button {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+  .qda-panel .qda-compose small {
+    font-size: 11px;
+    line-height: 1.6;
+    flex-wrap: nowrap;
+    margin-top: 7px;
+    gap: 4px;
+  }
+  .qda-panel .qda-log {
+    padding-top: 19px;
+  }
+  .qda-panel .qda-bottom {
+    bottom: 144px;
+  }
+  .qda-task-body {
+    padding: 14px 12px;
+  }
+}
+@media (max-width: 355px) {
+  main.qda-panel {
+    --edge: 12px;
+  }
+  .qda-panel .qda-hello {
+    padding-top: 4px;
+  }
+  .qda-panel .qda-compose small {
+    font-size: 10px;
+  }
+  .qda-panel .qda-compose small > svg {
+    display: none;
+  }
+}
+@media (max-height: 550px) {
+  .qda-panel .qda-suggest,
+  .qda-panel .qda-compose small,
+  .qda-illustration,
+  .qda-hlabel {
+    display: none;
+  }
+  .qda-history > footer p {
+    display: none;
+  }
+  .qda-panel .qda-compose {
+    padding-top: 4px;
+  }
+  .qda-panel .qda-top {
+    min-height: 48px;
+  }
+  .qda-panel .qda-thread-title small {
+    display: none;
+  }
+}
+@media (hover: none) {
+  .qda-history-row .qda-htools {
+    visibility: visible;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qda-wait svg {
+    animation: qdarotate 1s linear infinite;
+  }
+  @keyframes qdarotate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+@media (forced-colors: active) {
+  .qda-history-row.current {
+    outline: 1px solid Highlight;
+  }
+  .qda-panel button {
+    border: 1px solid ButtonText;
+  }
+  .qda-panel button:disabled {
+    border-color: GrayText;
+  }
+}
+
+.qda-top .qda-memory-open {
+  width: auto;
+  padding: 0 10px;
+  color: #463fb2;
+  background: #f4f3ff;
+  font-size: 13px;
+  position: relative;
+}
+.qda-memory-open i {
+  display: block;
+  background: #6860d8;
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+}
+.qda-edit.qda-memory {
+  width: min(465px, calc(100% - 28px));
+  max-height: calc(100dvh - 48px);
+  overscroll-behavior: contain;
+  overflow: auto;
+}
+.qda-memory header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.qda-memory header button {
+  padding: 0;
+  width: 40px;
+  margin-right: -8px;
+}
+.qda-memory p {
+  line-height: 1.75;
+  margin: 0 0 12px;
+}
+.qda-memory .qda-memory-empty {
+  text-align: center;
+  padding: 20px 12px;
+  background: #f7f8fb;
+  border-radius: 12px;
+}
+.qda-memory-rows {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+.qda-memory-rows button {
+  display: flex;
+  text-align: left;
+  justify-content: start;
+  border: 1px solid #e0e4f2;
+  padding: 14px;
+  gap: 12px;
+  background: white;
+  border-radius: 13px;
+  line-height: 1.55;
+  color: #263154;
+}
+.qda-memory-rows button:hover {
+  background: #f6f6ff;
+  border-color: #b7b4f3;
+}
+.qda-memory-rows button > span:first-child {
+  display: grid;
+  place-items: center;
+  color: #4944af;
+  width: 34px;
+  height: 34px;
+  background: #eeedff;
+  border-radius: 11px;
+  flex: none;
+}
+.qda-memory-rows button > span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.qda-memory-rows button > svg {
+  color: #656e86;
+  flex: none;
+}
+.qda-memory em {
+  margin-left: 9px;
+  background: #e9f7f2;
+  color: #176953;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 11px;
+  font-style: normal;
+}
+.qda-memory small {
+  display: block;
+  margin-top: 3px;
+  font-size: 12px;
+  font-weight: 450;
+  color: #56627b;
+}
+.qda-memory footer {
+  padding-top: 4px;
+}
+.qda-memory footer .qda-memory-clear {
+  font-size: 13px;
+  color: #a12d43;
+  min-height: 34px;
+  padding: 0 4px;
+}
+.qda-memory footer .qda-memory-clear:hover {
+  text-decoration: underline;
+}
+@media (max-width: 850px) {
+  .qda-top .qda-memory-open {
+    width: 38px;
+    order: 2;
+    padding: 0;
+  }
+  .qda-memory-open span {
+    display: none;
+  }
+  .qda-memory-open i {
+    position: absolute;
+    right: 5px;
+    top: 5px;
+  }
+  .qda-edit.qda-memory {
+    padding: 16px;
+  }
+  .qda-memory-rows button {
+    gap: 8px;
+    padding: 13px 10px;
+  }
+}

@@ -233,7 +233,7 @@ test('V06 员工手机重提被驳回的夜班后半班申请，不丢失开班�
   assert.equal(again.startDate, date)
   assert.equal(again.endDate, date)
 })
-test('V07 员工手机已打开制度，管理员撤回后不能签收旧页', async (t) => {
+async function openPolicy(t) {
   const { login, post, read } = await setup(t)
   const title = '临时签收验收'
   const draft = await post('policies/draft', {
@@ -250,10 +250,28 @@ test('V07 员工手机已打开制度，管理员撤回后不能签收旧页', a
   await s.locator('.policy-row-body').filter({ hasText: title }).first().click()
   await modal(s).getByLabel('我已阅读第 1 版全文').check()
   await fits(s)
-  await post('policies/withdraw', { ...release, reason: '修订中' })
+  const withdraw = () => post('policies/withdraw', { ...release, reason: '修订中' })
+  return {s,read,release,withdraw}
+}
+test('V07 员工签收途中管理员撤回，服务端拒绝过期签收', async (t) => {
+  const {s,read,release,withdraw}=await openPolicy(t)
+  // Hold the old submission until withdrawal commits. Otherwise the live feed
+  // can remove the button first, so the stale request never reaches the server.
+  await s.route('**/api/policies/acknowledge',async route=>{
+    await withdraw()
+    await route.continue()
+  },{times:1})
   const result = s.waitForResponse((r) => r.url().includes('/api/policies/acknowledge'))
   await click(modal(s), '确认已读')
   assert.ok([409, 404].includes((await result).status()))
+  assert.equal((await read('policies/readers?id=' + release.id)).confirmed, 0)
+})
+test('V07b 员工停留在已打开的制度上，撤回后原文和签收按钮自动失效',async t=>{
+  const {s,read,release,withdraw}=await openPolicy(t)
+  await withdraw()
+  await expect(modal(s)).toContainText('当前不可查阅',{timeout:7000})
+  await expect(button(modal(s),'确认已读')).toHaveCount(0)
+  await expect(modal(s)).not.toContainText('交接时请核对领用清单')
   assert.equal((await read('policies/readers?id=' + release.id)).confirmed, 0)
 })
 test('V08 手机报销，桌面待支付单被撤销复核，旧窗口不能继续付款', async (t) => {

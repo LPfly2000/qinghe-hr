@@ -43,6 +43,8 @@ import {
   Blocks,
 } from 'lucide-react'
 import {pageChapter} from '../shared/handbook'
+import {Smartphone} from 'lucide-react'
+import MobileLink from './MobileLink'
 import { permits } from '../shared/pages'
 import { Logo } from './home/Brand'
 import Dashboard from './home/Dashboard'
@@ -336,10 +338,11 @@ export default function Shell(props) {
   return <ShellScreen key={prefName(props.data, 'session')} {...props} />
 }
 
-function ShellScreen({ data, page: currentPage, destination, go, open, logout, children }) {
+function ShellScreen({ data, page: currentPage, destination, go, open, logout, children,refresh,startChat }) {
   const page = destination || currentPage
   const prefs = useShortcutPrefs(data)
   const [popover, setPopover] = useState('')
+  const [phone,setPhone]=useState(false)
   const [drawer, setDrawer] = useState(false)
   const [compact, setCompact] = useState(() => readPref(prefName(data, 'compact')) === true)
   const [guidePref, setGuidePref] = useState(() => readPref(prefName(data, 'guide')))
@@ -548,6 +551,9 @@ function ShellScreen({ data, page: currentPage, destination, go, open, logout, c
               />
             )}
           </div>
+          <button className="qh-phone-launch" aria-label="连接手机端" title="连接手机端" onClick={()=>{close();setPhone(true)}}>
+            <Smartphone size={17}/><span>手机端</span>
+          </button>
           <button className="qh-assist" onClick={() => route('智能助手')}>
             <Sparkles size={17} />
             智能助手
@@ -628,6 +634,9 @@ function ShellScreen({ data, page: currentPage, destination, go, open, logout, c
                   <BookOpenText size={16} />
                   使用手册
                 </button>
+                <button className="qh-phone-menu" onClick={()=>{close();setPhone(true)}}>
+                  <Smartphone size={16}/>连接手机端
+                </button>
                 <button onClick={() => edit('sessions')}>
                   <ShieldUser size={16} />
                   登录设备
@@ -649,6 +658,7 @@ function ShellScreen({ data, page: currentPage, destination, go, open, logout, c
             )}
           </div>
         </header>
+        {phone&&<MobileLink close={()=>setPhone(false)}/>}
         {data.drill && (
           <div className="qh-drill-banner" role="status">
             恢复演练 · 独立副本，修改不会同步生产。已关闭外部接口。
@@ -659,6 +669,7 @@ function ShellScreen({ data, page: currentPage, destination, go, open, logout, c
           {!destination && page === '工作台' ? (
             <Dashboard
               menuOpen={!!popover}
+              startChat={startChat}
               {...{
                 data,
                 go: route,
@@ -669,6 +680,7 @@ function ShellScreen({ data, page: currentPage, destination, go, open, logout, c
                 prefs,
                 stats,
                 catalog,
+                refresh,
                 reminders,
               }}
             />

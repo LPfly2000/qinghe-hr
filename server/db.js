@@ -110,14 +110,29 @@ export function connect(path, demo, initialPassword) {
   // invalidate the projection via SQLite's data_version, as does a process restart.
   const generation = randomUUID()
   let businessWrites = 0
+  // An employee reading a message changes only their own badge and inbox.
+  // Other SQLite connections and server restarts still invalidate all projections.
+  const inboxWrites = new Map()
+  let inboxEpoch = 0
   const auxiliary =
-    /^\s*(?:(?:INSERT(?: OR (?:IGNORE|REPLACE))? INTO|UPDATE|DELETE FROM)\s+(?:logs|sessions|access_people|access_reads|device_previews|device_receipts|integration_(?:hashes|sync|subscriptions|topics|events))\b|UPDATE\s+integration_keys\s+SET\s+lastUsed\s*=)/i
+    /^\s*(?:(?:INSERT(?: OR (?:IGNORE|REPLACE))? INTO|UPDATE|DELETE FROM)\s+(?:logs|sessions|access_people|access_reads|device_previews|device_receipts|chat_(?:threads|turns|receipts)|integration_(?:hashes|sync|subscriptions|topics|events))\b|UPDATE\s+integration_keys\s+SET\s+lastUsed\s*=)/i
   const db = {
     demo,
-    pageRevision: (page = '工作台') =>
+    inboxRevision: (employeeId) => employeeId == null ? inboxEpoch : inboxWrites.get(employeeId) || 0,
+    readNotices(employeeId, seenAt, id) {
+      const result = id == null
+        ? prepare('UPDATE notices SET seenAt=? WHERE employeeId=? AND seenAt IS NULL').run(seenAt,employeeId)
+        : prepare('UPDATE notices SET seenAt=? WHERE id=? AND employeeId=? AND seenAt IS NULL').run(seenAt,id,employeeId)
+      if(result.changes) {
+        inboxWrites.set(employeeId,(inboxWrites.get(employeeId)||0)+1)
+        inboxEpoch++
+      }
+    },
+    pageRevision: (page = '工作台', employeeId) =>
       ['操作日志', '数据管理', '开放接口'].includes(page)
         ? generation + '-' + db.revision()
-        : generation + '-' + businessWrites + '-' + prepare('PRAGMA data_version').get().data_version,
+        : generation + '-' + businessWrites + '-' + prepare('PRAGMA data_version').get().data_version +
+          (inboxWrites.has(employeeId) ? '-n' + inboxWrites.get(employeeId) : ''),
     revision: () =>
       String(prepare('SELECT total_changes() AS n').get().n) +
       '-' +

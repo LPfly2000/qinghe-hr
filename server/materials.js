@@ -1,3 +1,4 @@
+import { mountMobileMaterialTickets } from './mobileMaterialTickets.js'
 import { createHash, randomUUID } from 'node:crypto'
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
@@ -371,10 +372,11 @@ function act(db, u, b) {
   return { ok: true }
 }
 import {captureAccess} from './accessAudit.js'
-function sendFile(db, u, b) {
+function fileVersion(db, u, b, personal = false) {
   exact(b, ['id', 'revisionId', 'version'])
   ensure(Number.isInteger(b.version), '缺少材料版本')
   const m = get(db, u, b.id, b.version)
+  if (personal) allow(m.employeeId === u.employeeId)
   allow(
     m.state !== '已清理' && (m.state !== '已作废' || (u.role === 'admin' && m.employeeId !== u.employeeId)),
   )
@@ -384,13 +386,35 @@ function sendFile(db, u, b) {
     m.id,
   )
   allow(v)
+  return { m, v }
+}
+function sendFile(db, u, b, personal = false) {
+  const { m, v } = fileVersion(db, u, b, personal)
   const bytes = db.one('SELECT content FROM material_files WHERE id=?', v.id)?.content
   check(bytes && bytes.length === v.size && digest(bytes) === v.digest, '文件校验不通过，请管理员检查备份')
   captureAccess(db,u,'人事材料文件',[m.employeeId],{channel:'导出'})
   event(db, u, m, '下载文件', '', v.rev)
   return { v, bytes: Buffer.from(bytes) }
 }
-export function mountMaterials(app, db, auth) {
+function attachment(res, v, bytes) {
+  res
+    .set({
+      'Content-Type': 'application/octet-stream',
+      'Content-Disposition': 'attachment; filename="' + filename(v) + '"',
+      'Content-Security-Policy': "default-src 'none'; sandbox",
+      'Cross-Origin-Resource-Policy': 'same-origin',
+      'Cache-Control': 'private, no-store',
+    })
+    .send(bytes)
+}
+export function mountMaterials(app, db, auth, options) {
+  mountMobileMaterialTickets(app, auth, options, {
+    inspect: (user, b) => fileVersion(db, user, b, true).v,
+    send: (user, b, res) => {
+      const { v, bytes } = db.transaction(() => sendFile(db, user, b, true))
+      attachment(res, v, bytes)
+    },
+  })
   app.use('/api/materials', (req, res, next) => {
     if (req.method === 'POST') ensure(req.get('x-qh-context'), '请从当前登录页面办理材料', 401)
     next()
@@ -428,14 +452,6 @@ export function mountMaterials(app, db, auth) {
   )
   app.post('/api/materials/download', auth, (req, res) => {
     const { v, bytes } = db.transaction(() => sendFile(db, req.user, req.body))
-    res
-      .set({
-        'Content-Type': 'application/octet-stream',
-        'Content-Disposition': 'attachment; filename="' + filename(v) + '"',
-        'Content-Security-Policy': "default-src 'none'; sandbox",
-        'Cross-Origin-Resource-Policy': 'same-origin',
-        'Cache-Control': 'private, no-store',
-      })
-      .send(bytes)
+    attachment(res, v, bytes)
   })
 }

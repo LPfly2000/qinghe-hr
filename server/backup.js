@@ -23,7 +23,9 @@ export async function snapshot(source, target) {
           copy.exec('UPDATE integration_keys SET revoked=1')
         if (copy.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name='account_invites'").get())
           copy.exec("UPDATE account_invites SET digest=NULL,result='副本撤销' WHERE digest IS NOT NULL")
-        for (const table of ['integration_hashes', 'integration_sync']) {
+        // Operational backups retain the signed-off HR records, not personal
+        // conversation histories or their transient deduplication receipts.
+        for (const table of ['integration_hashes', 'integration_sync', 'chat_turns', 'chat_threads', 'chat_receipts']) {
           if (copy.prepare("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?").get(table))
             copy.exec('DELETE FROM ' + table)
         }

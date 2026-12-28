@@ -20,6 +20,7 @@ try {
       'package.json',
       'package-lock.json',
       'index.html',
+      'mobile',
       'vite.config.js',
       'scripts',
       'sdk',

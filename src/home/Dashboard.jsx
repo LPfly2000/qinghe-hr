@@ -182,8 +182,11 @@ function MetricGuide({ data, personal, close }) {
   )
 }
 
+import AgentEntry from '../dispatch/AgentEntry'
 export default function Dashboard({
   menuOpen,
+  startChat,
+  refresh,
   data,
   go,
   open,
@@ -281,6 +284,7 @@ export default function Dashboard({
           </div>
         </div>
       </section>
+      <AgentEntry data={data} startChat={startChat}/>
       {info && <MetricGuide data={data} personal={personal} close={() => showInfo(false)} />}
       {guide && <Startup data={data} go={go} open={open} hide={() => toggleGuide(false)} />}
       <div className="qh-stats" inert={menuOpen}>

@@ -360,18 +360,24 @@ function manage(db, user, op, b) {
   db.log(user.username, label, id)
   return { ok: true }
 }
+function reader(req) {
+  const { mine } = req.query
+  ensure(mine === undefined || mine === '1', '调研查看范围无效')
+  // On mobile only include the recipient's own invitations, without management statistics.
+  return mine ? { ...req.user, role: 'staff' } : req.user
+}
 export function mountSurveys(app, db, auth) {
   app.get('/api/surveys', auth, (req, res) => {
-    exact(req.query, [])
-    res.json({ rows: visible(db, req.user) })
+    exact(req.query, ['mine'])
+    res.json({ rows: visible(db, reader(req)) })
   })
   app.get('/api/surveys/options', auth, (req, res) => {
     exact(req.query, [])
     res.json({ groups: audiences(db, req.user).map(({ ids, ...g }) => g) })
   })
   app.get('/api/surveys/detail', auth, (req, res) => {
-    exact(req.query, ['id'])
-    const [row] = visible(db, req.user, text(req.query.id, 80, '调研编号'))
+    exact(req.query, ['id', 'mine'])
+    const [row] = visible(db, reader(req), text(req.query.id, 80, '调研编号'))
     allow(row)
     res.json(row)
   })

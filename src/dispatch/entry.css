@@ -1,0 +1,196 @@
+.qda-orb {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  background: linear-gradient(148deg, #9373fc 2%, #5649d8 55%, #3f58b8);
+  border-radius: 13px;
+  color: white;
+  box-shadow:
+    inset 0 1px 1px #ffffff36,
+    0 4px 8px #5246ca18;
+  flex: none;
+}
+.qh-home .qda-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 17px;
+  border: 1px solid #dcdaf8;
+  border-radius: 16px;
+  background: linear-gradient(105deg, #f6f4ff, #fff 50%, #f9f9ff);
+  box-shadow: 0 2px 5px #5145a204;
+  min-width: 0;
+}
+.qh-shell .qh-home .qda-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  color: #453e8e;
+  font-size: 15px;
+}
+.qda-bar form {
+  display: flex;
+  flex: 1;
+  gap: 5px;
+  align-items: center;
+  background: white;
+  border: 1px solid #dedff1;
+  border-radius: 13px;
+  padding: 4px 5px 4px 12px;
+  min-width: 0;
+}
+.qh-shell .qh-home .qda-bar form:focus-within {
+  box-shadow: 0 0 0 3px #6759e016;
+  border-color: #9187eb;
+}
+.qh-shell .qh-home .qda-bar form input,
+.qh-shell .qh-home .qda-bar form input:focus-visible {
+  border: 0;
+  font-size: 14px;
+  padding: 5px 0;
+  background: none;
+  outline: 0;
+  box-shadow: none;
+  width: 0;
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+}
+.qda-bar form input::placeholder {
+  color: #68708c;
+}
+.qh-shell .qh-home .qda-send {
+  height: 32px;
+  width: 32px;
+  color: white;
+  border-radius: 10px;
+  background: #6052db;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.qh-shell .qh-home .qda-send:hover {
+  background: #4c3dc4;
+}
+.qda-presets {
+  display: flex;
+  gap: 8px;
+}
+.qh-shell .qh-home .qda-presets button {
+  display: flex;
+  align-items: center;
+  min-height: 33px;
+  border-radius: 16px;
+  border: 1px solid #dcdcf4;
+  background: #fff;
+  color: #5047ab;
+  font-size: 13px;
+  white-space: nowrap;
+  padding: 0 13px;
+}
+.qh-shell .qh-home .qda-presets button:hover {
+  background: #f1efff;
+  border-color: #c3bdfb;
+}
+.qda-mini {
+  /* Keep the ticking punch card from repainting this tile in Android WebView. */
+  transform: translateZ(0);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: linear-gradient(116deg, #f5f3ff, #ffffff 75%);
+  min-height: 60px;
+  padding: 10px 13px;
+  border-radius: 17px;
+  border: 1px solid #dad9fa;
+  color: #5144b6;
+  text-align: left;
+}
+.qda-mini > span:nth-child(2) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.qda-mini strong {
+  font-size: 15px;
+  white-space: nowrap;
+}
+.qda-mini small {
+  font-size: 12px;
+  color: #5a627e;
+}
+.qda-mini .qda-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #5144b6;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.qda-open > svg:last-child {
+  margin-left: -3px;
+}
+.qda-loading {
+  position: fixed;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  padding: 14px 24px;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 8px 35px #28285722;
+  z-index: 50;
+}
+@media (max-width: 1120px) {
+  .qda-presets button + button {
+    display: none !important;
+  }
+  .qh-home .qda-bar {
+    gap: 10px;
+    padding: 10px 13px;
+  }
+}
+@media (max-width: 740px) {
+  .qh-home .qda-bar {
+    gap: 8px;
+    padding: 9px 11px;
+  }
+  .qda-presets {
+    display: none;
+  }
+  .qh-shell .qh-home .qda-name {
+    font-size: 14px;
+    gap: 6px;
+  }
+  .qda-bar .qda-orb {
+    width: 29px;
+    height: 29px;
+    border-radius: 10px;
+  }
+  .qh-shell .qh-home .qda-bar form input {
+    font-size: 13px;
+  }
+}
+@media (max-width: 430px) {
+  .qda-bar .qda-name b {
+    display: none;
+  }
+  .qda-mini > span:nth-child(2) {
+    gap: 1px;
+    display: grid;
+  }
+}
+@media (max-width: 350px) {
+  .qda-mini .qda-open > svg:first-child {
+    display: none;
+  }
+}

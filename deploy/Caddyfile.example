@@ -1,0 +1,8 @@
+# Replace this example name with the HTTPS hostname used in QH_SITE_ORIGIN.
+# Run Caddy on the same host. Forward the whole site, including /api/live.
+# Do not publish a project directory, SQLite file, or a demo port.
+hr.example.com {
+    reverse_proxy 127.0.0.1:4174 {
+        flush_interval -1
+    }
+}

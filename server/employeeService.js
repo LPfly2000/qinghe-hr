@@ -46,7 +46,9 @@ const cases = `WITH items AS (
 function overview(db, u) {
   const id = u.employeeId
   const defs = catalog.filter((d) =>
-    ['cost', 'onboard', 'learning', 'contract', 'handover', 'trial', 'benefit', 'piece', 'asset'].includes(d.id),
+    ['cost', 'onboard', 'learning', 'contract', 'handover', 'trial', 'benefit', 'piece', 'asset'].includes(
+      d.id,
+    ),
   )
   const records = db
     .all(
@@ -83,15 +85,24 @@ function overview(db, u) {
     pending: db.one("SELECT id FROM phone_changes WHERE employeeId=? AND status='待核对'", id)?.id || null,
   }
 }
+// A kind-specific request is the employee's own mobile view, even for an administrator.
+function personalKind(value) {
+  ensure(value === undefined || value === 'phone' || value === 'request', '员工服务类别无效')
+  return value
+}
 function inbox(db, u, q) {
   const admin = q.scope === 'hr'
   if (admin) allow(u.role === 'admin')
+  const kind = personalKind(q.kind)
+  ensure(!admin || !kind, '请在本人工单中筛选类别')
   const { page, limit, offset } = pageBounds(q)
   const query = term(q.search)
   const args = [u.employeeId, query, query, query]
+  if (kind) args.push(kind)
   const where =
     (admin ? ' WHERE i.employeeId<>?' : ' WHERE i.employeeId=?') +
     ' AND (instr(i.title,?) OR instr(e.name,?) OR instr(upper(e.code),upper(?)))' +
+    (kind ? ' AND i.kind=?' : '') +
     (q.pending === '1' ? " AND i.status IN ('待核对','待受理','处理中')" : '')
   const rows = db.all(
     cases + where + ' ORDER BY i.updated DESC,i.id LIMIT ? OFFSET ?',
@@ -99,11 +110,14 @@ function inbox(db, u, q) {
     limit,
     offset,
   )
-  return { rows, page, count: db.one('SELECT count(*) AS n FROM (' + cases + where + ')', ...args).n }
+  const result = { rows, page, count: db.one('SELECT count(*) AS n FROM (' + cases + where + ')', ...args).n }
+  if (kind) result.canSubmit = !!agents(db, u.employeeId).length
+  return result
 }
-function read(db, u, id) {
+function read(db, u, id, kind) {
   const r = db.one(cases + ' WHERE i.id=?', text(id, 80))
   allow(r && (r.employeeId === u.employeeId || u.role === 'admin'))
+  if (kind) allow(r.kind === kind && r.employeeId === u.employeeId)
   const e = staff(db, r.employeeId)
   const events = db.all(
     'SELECT actor,action,message,created,draft FROM service_events WHERE target=? ORDER BY rowid',
@@ -256,7 +270,9 @@ function handle(db, u, b) {
 export function mountEmployeeService(app, db, auth) {
   app.get('/api/service', auth, (req, res) => res.json(overview(db, req.user)))
   app.get('/api/service/inbox', auth, (req, res) => res.json(inbox(db, req.user, req.query)))
-  app.get('/api/service/item', auth, (req, res) => res.json(read(db, req.user, req.query.id)))
+  app.get('/api/service/item', auth, (req, res) =>
+    res.json(read(db, req.user, req.query.id, personalKind(req.query.kind))),
+  )
   app.post('/api/service', auth, (req, res) => {
     const b = req.body
     ensure(b && typeof b.action === 'string' && !('employeeId' in b), '请使用当前账号本人办理')

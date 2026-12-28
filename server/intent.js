@@ -1,5 +1,6 @@
 // A small, local grammar. Ambiguous days and unsupported operations never execute.
 import {day,ensure} from './db.js'
+import {asksPolicy,attendanceWords} from '../shared/attendanceLanguage.js'
 import {kinds} from '../shared/workflow.js'
 const namedDates={'大后天':3,'后天':2,'明天':1,'明日':1,'今天':0,'今日':0,'昨天':-1,'昨日':-1,'前天':-2,'大前天':-3}
 const numeric={'一':1,'两':2,'二':2,'三':3,'四':4,'五':5,'六':6,'七':7,'八':8,'九':9,'十':10}
@@ -89,14 +90,14 @@ export function intent(original){
  const q=original.normalize('NFKC').replace(/\s+/g,'')
  if(/(?:同意|批准|通过|驳回|开除|淘汰|辞退|解雇|降薪|扣工资|删除|自动提交|直接提交|签收|发工资给|修改工资|给.+加薪|撤销|销假|撤回)/.test(q)&&!/如何|怎么|制度|流程|是否|有没有|了吗|了没/.test(q))return 'protect'
  if(/身份证|银行卡|手机号|电话号码|工资多少|薪水多少|薪酬明细|收入排名|密码|密钥|替他|帮他|帮她|别人的|同事的|所有人的|全员工资/.test(q))return 'protect'
- if(/制度|规定|政策|如何|怎么|怎么办|流程|标准|手册|报销范围/.test(q))return 'policy'
+ if(asksPolicy(q))return 'policy'
  if(/等我审批|待我审批|我.*待审|我.*要审批|我.*要批|待办审批/.test(q))return 'review'
  if(/提交.*了吗|审批进度|申请进度|我的申请|申请记录|批了吗|通过了没|通过了吗|到哪一步|审批到|谁在审|谁审批/.test(q))return 'applications'
  if(/假期余额|还剩|余额|还[有能可].*(假|调休)|有几天.*假|剩余|能休|剩几天|年假.*多少|能请几天/.test(q))return 'leave'
  if(/申请|起草|填单|请.{0,8}假|请假|我要.*假|想休|想请|休(?:年假|调休|病假|事假)|帮我.*(加班|补卡)|帮我.*调休/.test(q)&&/加班|补卡|补签|假|调休/.test(q))return 'draft'
  if(/工资条|工资单|发薪|工资发|薪资发布|工资到/.test(q))return 'payslip'
  if(/人数|多少人|几个人|人力报表|入职人数|团队人力/.test(q))return 'headcount'
- if(/考勤|缺卡|迟到|早退|出勤|工时/.test(q))return 'attendance'
+ if(attendanceWords.test(q)||/缺卡|迟到|早退/.test(q))return 'attendance'
  if(/班次|排班|上班|下班|打卡|什么班|休息吗|几点上/.test(q))return 'schedule'
  if(/待办|今天做什么|需要处理|工作清单|提醒|合同到期|证照到期|待核查|待核实/.test(q))return 'todo'
  if(/年假|调休|假期/.test(q))return 'leave'

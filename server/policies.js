@@ -793,9 +793,15 @@ export function ask(db, user, body) {
   return hits.length ? { results: hits.map(({ weight, ...citation }) => citation) } : empty
 }
 
+function personalReader(req) {
+  const { mine } = req.query
+  ensure(mine === undefined || mine === '1', '制度查看范围无效')
+  // A personal link never resolves an administrator-only draft or withdrawn edition.
+  return mine ? { ...req.user, role: 'staff' } : req.user
+}
 export function mountPolicies(app, db, auth) {
-  app.get('/api/policies', auth, (req, res) => res.json(list(db, req.user, req.query)))
-  app.get('/api/policies/detail', auth, (req, res) => res.json(detail(db, req.user, req.query.id)))
+  app.get('/api/policies', auth, (req, res) => res.json(list(db, personalReader(req), req.query)))
+  app.get('/api/policies/detail', auth, (req, res) => res.json(detail(db, personalReader(req), req.query.id)))
   app.get('/api/policies/readers', auth, (req, res) =>
     res.json(readers(db, req.user, req.query.id, req.query.summary === '1')),
   )

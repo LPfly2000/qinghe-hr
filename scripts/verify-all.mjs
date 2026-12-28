@@ -5,7 +5,8 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, sym
 import { tmpdir } from 'node:os'
 import { resolve, join, basename } from 'node:path'
 const project = resolve(import.meta.dirname, '..'),
-  original = resolve(process.env.QH_V1_ZIP || join(project, '..', '青禾人事-v1.0.zip'))
+  original = resolve(process.env.QH_V1_ZIP || join(project, '..', '青禾人事-v1.0.zip')),
+  previous = resolve(process.env.QH_V2_ZIP || join(project, '..', '青禾人事-v2.0.zip'))
 const scratch = mkdtempSync(join(tmpdir(), 'qinghe-verify-'))
 const root = join(scratch, 'qinghe-hr')
 const env = Object.fromEntries(
@@ -68,11 +69,16 @@ function task(label, exe, args, overrides = {}) {
 try {
   for (const file of [
     'README.md',
+    'android/README.md',
     '初始化企业库.command',
     '启动青禾演示.command',
+    '启动手机联动演示.command',
+    '启动企业手机服务.command',
+    'deploy',
     'package.json',
     'package-lock.json',
     'index.html',
+    'mobile',
     'vite.config.js',
     'scripts',
     'sdk',
@@ -127,6 +133,9 @@ try {
   if (existsSync(original) || process.env.QH_V1_ZIP)
     task('v1 双库升级、重启与恢复', node, ['qa/upgrade.mjs', original])
   else console.log('未提供旧版发布包。设置 QH_V1_ZIP 可附加六组升级 / 重启 / 恢复检查。')
+  if (existsSync(previous) || process.env.QH_V2_ZIP)
+    task('v2 双库升级、重启与恢复', node, ['qa/upgrade.mjs', previous])
+  else console.log('未提供 2.0 发行包。设置 QH_V2_ZIP 可验证手机端上线前的双库迁移。')
   task('独立用户旅程', node, ['qa/run.mjs', '.'], { QH_STAGE: null })
   const scripts = readdirSync(join(root, 'qa'))
     .filter((f) => f.endsWith('.mjs'))

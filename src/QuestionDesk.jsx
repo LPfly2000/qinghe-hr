@@ -2,7 +2,7 @@ import React,{useEffect,useRef,useState} from 'react'
 import {ArrowRight, ArrowUpRight, ChevronDown, RotateCcw, Sparkles, X} from 'lucide-react'
 import './questions.css'
 
-export default function QuestionDesk({data,api,go,open,initialFilter}) {
+export default function QuestionDesk({data,api,go,open,initialFilter,startChat}) {
  const start=typeof initialFilter?.ask==='string'?initialFilter.ask.slice(0,140):null
  const [q,edit]=useState(start||''),[out,set]=useState(null),[busy,wait]=useState(false),[error,fail]=useState('')
  const [expanded,toggle]=useState(false)
@@ -36,7 +36,9 @@ export default function QuestionDesk({data,api,go,open,initialFilter}) {
  }
  const stale=!!out&&out.revision!==data.revision
  return <section className="paper qh-ask" aria-label="问青禾">
-  <div className="qh-ask-head"><b><Sparkles size={17}/>问青禾</b><span>本地规则查询 · 只打开草稿，不自动提交</span></div>
+  <div className="qh-ask-head"><b><Sparkles size={17}/>问青禾</b><span>本地规则查询 · 只打开草稿，不自动提交</span>
+   {startChat&&<button type="button" className="qh-ask-chat" disabled={busy} onClick={()=>startChat(q.trim())}>{q.trim()?'在对话中发送':'进入连续对话'}<ArrowUpRight size={15}/></button>}
+  </div>
   <form className="qh-ask-input" onSubmit={ev=>{ev.preventDefault();ask(q)}}>
    <input ref={field} type="text" aria-label="问青禾" placeholder="例如，我明天上什么班？" value={q} maxLength={140} autoComplete="off" onChange={ev=>{edit(ev.target.value);fail('')}}/>
    <button className="act primary" disabled={!q.trim()||busy}>{busy?'查询中…':'查询'}<ArrowRight/></button>
