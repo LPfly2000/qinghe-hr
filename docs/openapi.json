@@ -1,0 +1,4964 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "青禾人事开放接口",
+    "version": "1.6.0",
+    "description": "仅供已授权的外部服务使用。授权范围与绑定账号实时权限取交集。日期与时间按北京时间解释。"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:4173/api/v1",
+      "description": "本地服务"
+    }
+  ],
+  "security": [
+    {
+      "Bearer": []
+    }
+  ],
+  "paths": {
+    "/me": {
+      "get": {
+        "summary": "查看当前令牌和绑定身份",
+        "operationId": "getAccess",
+        "responses": {
+          "200": {
+            "description": "身份信息",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/Access"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/departments": {
+      "get": {
+        "summary": "查询部门",
+        "operationId": "listDepartment",
+        "description": "所需权限 departments:read",
+        "x-required-scopes": [
+          "departments:read"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "maximum": 1000000000
+            },
+            "required": false
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "可见范围内的分页数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DepartmentPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/employees": {
+      "get": {
+        "summary": "查询员工档案（不含电话和基本工资）",
+        "operationId": "listEmployee",
+        "description": "所需权限 employees:read",
+        "x-required-scopes": [
+          "employees:read"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "maximum": 1000000000
+            },
+            "required": false
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "可见范围内的分页数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EmployeePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/shifts": {
+      "get": {
+        "summary": "查询班次",
+        "operationId": "listShift",
+        "description": "所需权限 shifts:read",
+        "x-required-scopes": [
+          "shifts:read"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "maximum": 1000000000
+            },
+            "required": false
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "可见范围内的分页数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShiftPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/attendance": {
+      "get": {
+        "summary": "查询考勤与排班",
+        "operationId": "listAttendance",
+        "description": "所需权限 attendance:read",
+        "x-required-scopes": [
+          "attendance:read"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "maximum": 1000000000
+            },
+            "required": false
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^(19|20|21)[0-9]{2}-(0[1-9]|1[0-2])$"
+            },
+            "required": true
+          },
+          {
+            "name": "employeeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "可见范围内的分页数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttendancePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/requests": {
+      "get": {
+        "summary": "查询申请及审批状态",
+        "operationId": "listApplication",
+        "description": "所需权限 requests:read",
+        "x-required-scopes": [
+          "requests:read"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "maximum": 1000000000
+            },
+            "required": false
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false
+          },
+          {
+            "name": "employeeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "可见范围内的分页数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplicationPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "post": {
+        "summary": "提交待审批申请",
+        "operationId": "createApplication",
+        "description": "所需权限 requests:write。使用 leaveId 另需 leaveAccounts:read，传入 calendarToken 另需 leaveCalendar:read。重试时保持密钥、幂等键、请求体一致。",
+        "x-required-scopes": [
+          "requests:write"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9._-]{8,100}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateApplication"
+              },
+              "example": {
+                "employeeId": "e001",
+                "type": "加班",
+                "startDate": "2026-12-15",
+                "hours": 2,
+                "reason": "月度盘点"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "重放首次提交回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "已创建",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Receipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/reviews": {
+      "get": {
+        "summary": "查询考核目标与反馈",
+        "operationId": "listReview",
+        "description": "所需权限 reviews:read",
+        "x-required-scopes": [
+          "reviews:read"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "maximum": 1000000000
+            },
+            "required": false
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false
+          },
+          {
+            "name": "employeeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "可见范围内的分页数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/payroll": {
+      "get": {
+        "summary": "查询工资单（仅管理员）",
+        "operationId": "listPayroll",
+        "description": "所需权限 payroll:read",
+        "x-required-scopes": [
+          "payroll:read"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "maximum": 1000000000
+            },
+            "required": false
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^(19|20|21)[0-9]{2}-(0[1-9]|1[0-2])$"
+            },
+            "required": false
+          },
+          {
+            "name": "employeeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "可见范围内的分页数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PayrollPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/records": {
+      "get": {
+        "summary": "查询扩展应用记录",
+        "operationId": "listRecord",
+        "description": "所需权限 records:read",
+        "x-required-scopes": [
+          "records:read"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "maximum": 1000000000
+            },
+            "required": false
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false
+          },
+          {
+            "name": "employeeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "required": false
+          },
+          {
+            "name": "app",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "required": false
+          },
+          {
+            "name": "recordId",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "可见范围内的分页数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      },
+      "post": {
+        "summary": "在指定自建应用新建初始状态记录",
+        "operationId": "createRecord",
+        "description": "密钥须仅授权一个可写的自建应用。状态固定为首项，禁止修改内置业务。幂等键按应用和绑定员工隔离，换钥重试请保持账号、键和原始内容一致。",
+        "x-required-scopes": [
+          "apps:read",
+          "records:read",
+          "records:create"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9._-]{8,100}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRecord"
+              },
+              "example": {
+                "app": "custom-example",
+                "appVersion": 1,
+                "employeeId": "e12",
+                "title": "物料配送",
+                "due": "2027-01-15",
+                "field0": "东区",
+                "field1": 5
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "重放首次提交回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordReceipt"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "已创建",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RecordReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/apps": {
+      "get": {
+        "summary": "查询可见且未归档的应用定义",
+        "operationId": "listApp",
+        "description": "所需权限 apps:read",
+        "x-required-scopes": [
+          "apps:read"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "maximum": 1000000000
+            },
+            "required": false
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "可见范围内的分页数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/attendanceDetails": {
+      "get": {
+        "summary": "考勤明细与分钟统计",
+        "operationId": "listAttendanceDetails",
+        "description": "所需权限 attendanceDetails:read。跨夜归属开班日。inDay、outDay 为打卡日期相对归属日的偏移。",
+        "x-required-scopes": [
+          "attendanceDetails:read"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "maximum": 1000000000
+            },
+            "required": false
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^(19|20|21)[0-9]{2}-(0[1-9]|1[0-2])$"
+            },
+            "required": true
+          },
+          {
+            "name": "employeeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "考勤明细与分钟统计",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttendanceDetailPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/workflows": {
+      "get": {
+        "summary": "审批进度、版本与生效状态",
+        "operationId": "listWorkflows",
+        "description": "所需权限 workflows:read。canWithdraw 仅表示业务身份允许撤回，调用还需授权。",
+        "x-required-scopes": [
+          "workflows:read"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "maximum": 1000000000
+            },
+            "required": false
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false
+          },
+          {
+            "name": "employeeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "required": false
+          },
+          {
+            "name": "requestId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "审批进度、版本与生效状态",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorkflowPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/leaveAccounts": {
+      "get": {
+        "summary": "可选假期账户与占用天数",
+        "operationId": "listLeaveAccounts",
+        "description": "所需权限 leaveAccounts:read。非管理员限本人，管理员可按员工筛选。核对账户到期日是否覆盖假期。",
+        "x-required-scopes": [
+          "leaveAccounts:read"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "maximum": 1000000000
+            },
+            "required": false
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false
+          },
+          {
+            "name": "employeeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "可选假期账户与占用天数",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeaveAccountPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/leavePolicy": {
+      "get": {
+        "summary": "假种和须扣额度的假种",
+        "operationId": "leavePolicy",
+        "description": "所需权限 leaveAccounts:read。",
+        "x-required-scopes": [
+          "leaveAccounts:read"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "假种和须扣额度的假种",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/LeavePolicy"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/attendanceFormats": {
+      "get": {
+        "summary": "考勤 CSV 列名映射",
+        "operationId": "attendanceFormats",
+        "description": "所需权限 attendanceDetails:read。code 列为工号，与外部 API 内部 ID employeeId 含义不同。",
+        "x-required-scopes": [
+          "attendanceDetails:read"
+        ],
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "考勤 CSV 列名映射",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/AttendanceFormats"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/changes": {
+      "get": {
+        "summary": "按授权范围拉取当前快照差异",
+        "operationId": "changes",
+        "description": "所需权限 changes:read。还需对应资源的读取权限。无游标会重建同步通道，每次保存 nextCursor，hasMore 为真时继续，409 游标失效须全量对账。",
+        "x-required-scopes": [
+          "changes:read"
+        ],
+        "parameters": [
+          {
+            "name": "resource",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "departments",
+                "employees",
+                "shifts",
+                "attendance",
+                "attendanceDetails",
+                "requests",
+                "workflows",
+                "leaveAccounts"
+              ]
+            },
+            "required": true
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^(19|20|21)[0-9]{2}-(0[1-9]|1[0-2])$"
+            },
+            "required": false,
+            "description": "仅 attendance 与 attendanceDetails 必填，其他资源禁用"
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-f0-9-]{36}$"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "按授权范围拉取当前快照差异",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChangePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/requests/withdraw": {
+      "post": {
+        "summary": "撤回由本人提交的待审批申请",
+        "operationId": "withdraw",
+        "description": "从 workflows 获取当前版本。重放沿用同一密钥、幂等键与请求体。",
+        "x-required-scopes": [
+          "workflows:read",
+          "requests:withdraw"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9._-]{8,100}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WithdrawInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "重放首次提交回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WithdrawReceipt"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "已撤回",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WithdrawReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/requests/cancelLeave": {
+      "post": {
+        "summary": "管理员撤销他人已通过的整单请假",
+        "operationId": "cancelLeave",
+        "description": "从 workflows 获取当前版本。重放沿用同一密钥、幂等键与请求体。",
+        "x-required-scopes": [
+          "workflows:read",
+          "requests:cancelLeave"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9._-]{8,100}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancelLeaveInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "重放首次提交回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancelLeaveReceipt"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "已撤销",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancelLeaveReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/leaveCalendar": {
+      "get": {
+        "summary": "请假排班与扣减试算",
+        "operationId": "leaveCalendar",
+        "description": "要求 leaveCalendar:read，按可见员工范围试算 1 至 366 日。off 为排休日期，conflicts 为有打卡或已有请假的日期。 半班按开班日申请。任选 first 或 last，起止日期须相同。已有卡仅在与假期时段重叠时冲突。",
+        "x-required-scopes": [
+          "leaveCalendar:read"
+        ],
+        "parameters": [
+          {
+            "name": "employeeId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "startDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+            }
+          },
+          {
+            "name": "endDate",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+            }
+          },
+          {
+            "in": "query",
+            "name": "leavePart",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "full",
+                "first",
+                "last"
+              ],
+              "description": "full 整班，first 前半班，last 后半班。半班需同一开班日及已确认 calendarToken。"
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "请假排班与扣减试算",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/LeaveCalendar"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/events": {
+      "get": {
+        "operationId": "events",
+        "summary": "拉取或重放事件页",
+        "description": "需要 events:对应主题。签发后起算，未确认页重复投递并按当前权限重新过滤。显式 after 为重放，0 从最早可用位置开始，无回执。普通拉取 409 时请先全量核对再用 recover=true 恢复，恢复与重放互斥。",
+        "x-scopes-by-resource": {
+          "departments": "events:departments",
+          "employees": "events:employees",
+          "attendance": "events:attendance",
+          "workflows": "events:workflows",
+          "reviews": "events:reviews",
+          "training": "events:training",
+          "payroll": "events:payroll"
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventPage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "parameters": [
+          {
+            "name": "resource",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "departments",
+                "employees",
+                "attendance",
+                "workflows",
+                "reviews",
+                "training",
+                "payroll"
+              ]
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50,
+              "description": "每页扫描数，重试沿用原页大小"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          {
+            "name": "recover",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ]
+      }
+    },
+    "/events/ack": {
+      "post": {
+        "operationId": "ackEvents",
+        "summary": "确认当前页并推进消费断点",
+        "description": "仅 events:对应主题，可重试最后一次成功的回执。使用回执幂等，无需 Idempotency-Key。",
+        "x-scopes-by-resource": {
+          "departments": "events:departments",
+          "employees": "events:employees",
+          "attendance": "events:attendance",
+          "workflows": "events:workflows",
+          "reviews": "events:reviews",
+          "training": "events:training",
+          "payroll": "events:payroll"
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EventCheckpoint"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventAck"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/attributes": {
+      "get": {
+        "summary": "读取已开放且已填写的档案扩展字段",
+        "operationId": "listProfileAttributes",
+        "description": "需要 attributes:read。每行一个员工字段值，以 employeeId 与 fieldId 标识。仅已显式允许外部读取的启用字段，排除人事私有字段，按当前授权筛选。retired 表示历史单选值。",
+        "x-required-scopes": [
+          "attributes:read"
+        ],
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "maximum": 1000000000
+            },
+            "required": false
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200,
+              "default": 50
+            },
+            "required": false
+          },
+          {
+            "name": "employeeId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "可见范围内的分页数据",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProfileAttributePage"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error404"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/punches/preview": {
+      "post": {
+        "operationId": "previewPunches",
+        "summary": "逐条核验考勤机打卡事件，不改考勤",
+        "description": "需要管理员身份及独立设备写入权限，绑定签发密钥，不能由其他密钥接续。重复事件去重，不可覆盖已有值或写入休息、整日假期与锁定月份。",
+        "x-required-scopes": [
+          "attendance:import"
+        ],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "punches": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1000,
+                    "items": {
+                      "$ref": "#/components/schemas/DevicePunch"
+                    }
+                  }
+                },
+                "required": [
+                  "punches"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "预检结果。无可写数据或存在错误时没有预检编号。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PunchReview"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    },
+    "/punches": {
+      "post": {
+        "operationId": "submitPunches",
+        "summary": "提交已预检的考勤机打卡事件",
+        "description": "需要管理员身份及独立设备写入权限，绑定签发密钥，不能由其他密钥接续。十分钟内按预检原序提交相同事件，冲突返回 409。",
+        "x-required-scopes": [
+          "attendance:import"
+        ],
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9._-]{8,100}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "punches": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 1000,
+                    "items": {
+                      "$ref": "#/components/schemas/DevicePunch"
+                    }
+                  },
+                  "previewId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "punches",
+                  "previewId"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "此前已写入，重放原回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PunchReceipt"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "已原子写入全部变动",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/PunchReceipt"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Error413"
+          },
+          "415": {
+            "$ref": "#/components/responses/Error415"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error429"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error500"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "Bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "管理员签发的 qh_ 开头令牌"
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "没有操作权限"
+          }
+        },
+        "required": [
+          "error"
+        ]
+      },
+      "Access": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "接入应用名称"
+          },
+          "username": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "manager",
+              "staff"
+            ]
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "workflows:read",
+                "leaveAccounts:read",
+                "attendanceDetails:read",
+                "departments:read",
+                "employees:read",
+                "shifts:read",
+                "attendance:read",
+                "requests:read",
+                "reviews:read",
+                "payroll:read",
+                "records:read",
+                "apps:read",
+                "requests:write",
+                "requests:withdraw",
+                "requests:cancelLeave",
+                "changes:read",
+                "leaveCalendar:read",
+                "events:departments",
+                "events:employees",
+                "events:attendance",
+                "events:workflows",
+                "events:reviews",
+                "events:training",
+                "events:payroll",
+                "attributes:read",
+                "attendance:import",
+                "records:create"
+              ]
+            }
+          },
+          "expires": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "appIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "限定应用时返回当前有效的应用编号，可为空。未指定时按授权角色决定。仅适用于 apps 和 records。"
+          }
+        },
+        "required": [
+          "name",
+          "username",
+          "role",
+          "scopes",
+          "expires"
+        ],
+        "additionalProperties": false
+      },
+      "Department": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "head"
+        ],
+        "additionalProperties": false
+      },
+      "Employee": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "department": {
+            "type": "string",
+            "description": "部门名称"
+          },
+          "position": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "正式",
+              "试用",
+              "离职"
+            ]
+          },
+          "hireDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "contractEnd": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date",
+                "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+              },
+              {
+                "const": ""
+              }
+            ]
+          },
+          "shiftId": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "code",
+          "name",
+          "department",
+          "position",
+          "level",
+          "status",
+          "hireDate",
+          "contractEnd",
+          "shiftId"
+        ],
+        "additionalProperties": false
+      },
+      "Shift": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          "end": {
+            "type": "string",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          "breakMinutes": {
+            "type": "number"
+          },
+          "firstMinutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "前半班工作分钟。null 为均分净工时，奇数分钟归后半班。"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "name",
+          "start",
+          "end",
+          "breakMinutes",
+          "firstMinutes"
+        ],
+        "additionalProperties": false
+      },
+      "Attendance": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "shiftId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              {
+                "const": ""
+              }
+            ]
+          },
+          "outTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              {
+                "const": ""
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "正常",
+              "迟到",
+              "早退",
+              "缺卡",
+              "请假",
+              "休息",
+              "待打卡",
+              "出勤中"
+            ]
+          },
+          "hours": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "employeeId",
+          "date",
+          "shiftId",
+          "inTime",
+          "outTime",
+          "status",
+          "hours"
+        ],
+        "additionalProperties": false
+      },
+      "Application": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "[^ \\t\\r\\n]"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "请假",
+              "加班",
+              "补卡",
+              "晋升",
+              "转正",
+              "调岗",
+              "离职"
+            ]
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "hours": {
+            "type": "number"
+          },
+          "inTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              {
+                "const": ""
+              }
+            ]
+          },
+          "outTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              {
+                "const": ""
+              }
+            ]
+          },
+          "targetDepartment": {
+            "type": "string"
+          },
+          "targetPosition": {
+            "type": "string"
+          },
+          "targetLevel": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "待审批",
+              "已通过",
+              "已驳回",
+              "已撤回",
+              "已撤销"
+            ]
+          },
+          "comment": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "北京时间 YYYY-MM-DD HH:mm:ss"
+          },
+          "approver": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "employeeId",
+          "startDate",
+          "reason",
+          "type",
+          "endDate",
+          "hours",
+          "inTime",
+          "outTime",
+          "targetDepartment",
+          "targetPosition",
+          "targetLevel",
+          "status",
+          "comment",
+          "createdAt",
+          "approver"
+        ],
+        "additionalProperties": false
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "const": "待审批"
+              }
+            },
+            "required": [
+              "id",
+              "status"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "Review": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "period": {
+            "type": "string"
+          },
+          "goal": {
+            "type": "string"
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "score": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "feedback": {
+            "type": "string"
+          },
+          "selfScore": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "selfNote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "response": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "",
+              "已确认",
+              "申请复核",
+              "待重新确认",
+              null
+            ]
+          },
+          "reply": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "employeeId",
+          "period",
+          "goal",
+          "weight",
+          "score",
+          "feedback",
+          "selfScore",
+          "selfNote",
+          "response",
+          "reply"
+        ],
+        "additionalProperties": false
+      },
+      "Payroll": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+          },
+          "base": {
+            "type": "number"
+          },
+          "bonus": {
+            "type": "number"
+          },
+          "deduction": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "草稿",
+              "已发布"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "employeeId",
+          "month",
+          "base",
+          "bonus",
+          "deduction",
+          "total",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "Record": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "app": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "due": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "status": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "updated": {
+            "type": "string",
+            "description": "北京时间 YYYY-MM-DD HH:mm:ss"
+          },
+          "reply": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "employeeId",
+          "app",
+          "title",
+          "due",
+          "status",
+          "detail",
+          "updated"
+        ],
+        "description": "按应用 extra 字段增加顶层属性，服务类可含 reply。",
+        "additionalProperties": {
+          "type": [
+            "string",
+            "number"
+          ]
+        }
+      },
+      "App": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "access": {
+            "type": "string",
+            "enum": [
+              "private",
+              "personal",
+              "team",
+              "service"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "stages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "extra": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "description": "字段键、显示名称、类型",
+              "prefixItems": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "date",
+                    "number",
+                    "count",
+                    "money"
+                  ]
+                }
+              ],
+              "minItems": 3,
+              "maxItems": 3
+            }
+          },
+          "lead": {
+            "type": "integer"
+          },
+          "tip": {
+            "type": "string"
+          },
+          "archived": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fieldRules": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^field[0-9]+$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "required"
+              ],
+              "properties": {
+                "required": {
+                  "type": "boolean"
+                },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "additionalProperties": false
+            },
+            "description": "自建应用字段规则，text 存在 options 表示单选。可选字段未填写时记录会省略对应属性。"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "group",
+          "access",
+          "title",
+          "detail",
+          "stages",
+          "extra"
+        ],
+        "additionalProperties": false
+      },
+      "LeaveInput": {
+        "title": "请假",
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "[^ \\t\\r\\n]"
+          },
+          "type": {
+            "const": "请假"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "leaveKind": {
+            "type": "string",
+            "enum": [
+              "事假",
+              "病假",
+              "年假",
+              "调休",
+              "婚假",
+              "产假",
+              "陪产假",
+              "其他"
+            ]
+          },
+          "leaveId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "还需要 leaveAccounts:read 权限，使用该账户假种"
+          },
+          "calendarToken": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "确认排班试算后原样传入，另需 leaveCalendar:read 权限"
+          },
+          "leaveVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "建议配合 leaveId 传入所选账户 version。账户被编辑时返回 409。"
+          },
+          "leavePart": {
+            "type": "string",
+            "enum": [
+              "full",
+              "first",
+              "last"
+            ],
+            "description": "full 整班，first 前半班，last 后半班。半班需同一开班日及已确认 calendarToken。"
+          }
+        },
+        "required": [
+          "employeeId",
+          "startDate",
+          "reason",
+          "type"
+        ],
+        "additionalProperties": false,
+        "not": {
+          "required": [
+            "leaveKind",
+            "leaveId"
+          ]
+        },
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "leaveId"
+                ]
+              },
+              {
+                "not": {
+                  "required": [
+                    "leaveVersion"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "if": {
+              "properties": {
+                "leavePart": {
+                  "enum": [
+                    "first",
+                    "last"
+                  ]
+                }
+              },
+              "required": [
+                "leavePart"
+              ]
+            },
+            "then": {
+              "required": [
+                "calendarToken"
+              ]
+            }
+          }
+        ]
+      },
+      "OvertimeInput": {
+        "title": "加班",
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "[^ \\t\\r\\n]"
+          },
+          "type": {
+            "const": "加班"
+          },
+          "hours": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 24,
+            "multipleOf": 0.01
+          }
+        },
+        "required": [
+          "employeeId",
+          "startDate",
+          "reason",
+          "type",
+          "hours"
+        ],
+        "additionalProperties": false
+      },
+      "CorrectionInput": {
+        "title": "补卡",
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "[^ \\t\\r\\n]"
+          },
+          "type": {
+            "const": "补卡"
+          },
+          "inTime": {
+            "type": "string",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          "outTime": {
+            "type": "string",
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        },
+        "required": [
+          "employeeId",
+          "startDate",
+          "reason",
+          "type"
+        ],
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "inTime"
+            ]
+          },
+          {
+            "required": [
+              "outTime"
+            ]
+          }
+        ]
+      },
+      "PromotionInput": {
+        "title": "晋升",
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "[^ \\t\\r\\n]"
+          },
+          "type": {
+            "const": "晋升"
+          },
+          "targetLevel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "targetPosition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "employeeId",
+          "startDate",
+          "reason",
+          "type",
+          "targetLevel"
+        ],
+        "additionalProperties": false
+      },
+      "RegularizationInput": {
+        "title": "转正",
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "[^ \\t\\r\\n]"
+          },
+          "type": {
+            "const": "转正"
+          }
+        },
+        "required": [
+          "employeeId",
+          "startDate",
+          "reason",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "TransferInput": {
+        "title": "调岗",
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "[^ \\t\\r\\n]"
+          },
+          "type": {
+            "const": "调岗"
+          },
+          "targetDepartment": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "已存在的部门名称"
+          },
+          "targetLevel": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "targetPosition": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "employeeId",
+          "startDate",
+          "reason",
+          "type",
+          "targetDepartment"
+        ],
+        "additionalProperties": false
+      },
+      "ResignationInput": {
+        "title": "离职",
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "[^ \\t\\r\\n]"
+          },
+          "type": {
+            "const": "离职"
+          }
+        },
+        "required": [
+          "employeeId",
+          "startDate",
+          "reason",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      "CreateApplication": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/LeaveInput"
+          },
+          {
+            "$ref": "#/components/schemas/OvertimeInput"
+          },
+          {
+            "$ref": "#/components/schemas/CorrectionInput"
+          },
+          {
+            "$ref": "#/components/schemas/PromotionInput"
+          },
+          {
+            "$ref": "#/components/schemas/RegularizationInput"
+          },
+          {
+            "$ref": "#/components/schemas/TransferInput"
+          },
+          {
+            "$ref": "#/components/schemas/ResignationInput"
+          }
+        ]
+      },
+      "DepartmentPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Department"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "EmployeePage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Employee"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "ShiftPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Shift"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "AttendancePage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Attendance"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "ApplicationPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Application"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "ReviewPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Review"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "PayrollPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Payroll"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "RecordPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Record"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "AppPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/App"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "Workflow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "请假",
+              "加班",
+              "补卡",
+              "晋升",
+              "转正",
+              "调岗",
+              "离职"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "待审批",
+              "已通过",
+              "已驳回",
+              "已撤回",
+              "已撤销"
+            ]
+          },
+          "startDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "endDate": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "route": {
+            "type": "string",
+            "enum": [
+              "either",
+              "hr",
+              "double"
+            ]
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "either",
+              "hr",
+              "manager",
+              "done"
+            ]
+          },
+          "effect": {
+            "type": "string",
+            "enum": [
+              "",
+              "已生效",
+              "历史已批",
+              "已取消",
+              "待生效",
+              "需复核"
+            ]
+          },
+          "effectiveAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updatedAt": {
+            "type": "string"
+          },
+          "days": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "multipleOf": 0.5
+          },
+          "canWithdraw": {
+            "type": "boolean"
+          },
+          "leavePart": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "first",
+              "last",
+              null
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "employeeId",
+          "type",
+          "status",
+          "startDate",
+          "endDate",
+          "version",
+          "route",
+          "stage",
+          "effect",
+          "effectiveAt",
+          "updatedAt",
+          "days",
+          "canWithdraw",
+          "leavePart"
+        ],
+        "additionalProperties": false
+      },
+      "LeaveAccount": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string"
+          },
+          "due": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "allocation": {
+            "type": "number"
+          },
+          "pending": {
+            "type": "number"
+          },
+          "used": {
+            "type": "number"
+          },
+          "available": {
+            "type": "number"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "employeeId",
+          "title",
+          "due",
+          "allocation",
+          "pending",
+          "used",
+          "available",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "AttendanceDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "shiftId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "inTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              {
+                "const": ""
+              }
+            ]
+          },
+          "outTime": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              },
+              {
+                "const": ""
+              }
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "正常",
+              "迟到",
+              "早退",
+              "缺卡",
+              "请假",
+              "休息",
+              "待打卡",
+              "出勤中"
+            ]
+          },
+          "hours": {
+            "type": "number"
+          },
+          "inDay": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "outDay": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ]
+          },
+          "actualBreakMinutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "workMinutes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lateMinutes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "earlyMinutes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "迟到",
+                "早退",
+                "缺卡"
+              ]
+            }
+          },
+          "leavePart": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "first",
+              "last",
+              null
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "employeeId",
+          "date",
+          "shiftId",
+          "inTime",
+          "outTime",
+          "status",
+          "hours",
+          "inDay",
+          "outDay",
+          "actualBreakMinutes",
+          "workMinutes",
+          "lateMinutes",
+          "earlyMinutes",
+          "flags",
+          "leavePart"
+        ],
+        "additionalProperties": false
+      },
+      "LeavePolicy": {
+        "type": "object",
+        "properties": {
+          "kinds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "事假",
+                "病假",
+                "年假",
+                "调休",
+                "婚假",
+                "产假",
+                "陪产假",
+                "其他"
+              ]
+            }
+          },
+          "quotaKinds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "事假",
+                "病假",
+                "年假",
+                "调休",
+                "婚假",
+                "产假",
+                "陪产假",
+                "其他"
+              ]
+            }
+          }
+        },
+        "required": [
+          "kinds",
+          "quotaKinds"
+        ],
+        "additionalProperties": false
+      },
+      "AttendanceFormats": {
+        "type": "object",
+        "properties": {
+          "timeZone": {
+            "const": "Asia/Shanghai"
+          },
+          "aliases": {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "date": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "inTime": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "outTime": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "shift": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "stamp": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "kind": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "code",
+              "date",
+              "inTime",
+              "outTime",
+              "shift",
+              "stamp",
+              "kind"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "timeZone",
+          "aliases"
+        ],
+        "additionalProperties": false
+      },
+      "AttendanceDetailPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttendanceDetail"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "page",
+          "pageSize"
+        ],
+        "additionalProperties": false
+      },
+      "WorkflowPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Workflow"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "page",
+          "pageSize"
+        ],
+        "additionalProperties": false
+      },
+      "LeaveAccountPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LeaveAccount"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "page",
+          "pageSize"
+        ],
+        "additionalProperties": false
+      },
+      "Change": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operation": {
+                "const": "upsert"
+              },
+              "record": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/Department"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Employee"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Shift"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Attendance"
+                  },
+                  {
+                    "$ref": "#/components/schemas/AttendanceDetail"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Application"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Workflow"
+                  },
+                  {
+                    "$ref": "#/components/schemas/LeaveAccount"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "id",
+              "operation",
+              "record"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "operation": {
+                "const": "remove"
+              },
+              "record": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "id",
+              "operation",
+              "record"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "ChangePage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Change"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "pattern": "^[a-f0-9-]{36}$"
+          },
+          "hasMore": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "data",
+          "nextCursor",
+          "hasMore"
+        ],
+        "additionalProperties": false
+      },
+      "WithdrawInput": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "[^ \\t\\r\\n]"
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "WithdrawReceipt": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "const": "已撤回"
+              }
+            },
+            "required": [
+              "id",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "CancelLeaveInput": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000,
+            "pattern": "[^ \\t\\r\\n]"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "CancelLeaveReceipt": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "const": "已撤销"
+              }
+            },
+            "required": [
+              "id",
+              "status"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "LeaveCalendar": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "days": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 366,
+            "multipleOf": 0.5
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "off": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+            }
+          },
+          "defaultDays": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 366
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(19|20|21)[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+            }
+          },
+          "token": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "leavePart": {
+            "type": "string",
+            "enum": [
+              "first",
+              "last"
+            ]
+          },
+          "segment": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "半班有效时返回。start/end 为应到区间，其余为请假及休息区间，均按相对开班日零点的分钟计。",
+            "required": [
+              "label",
+              "shiftId",
+              "start",
+              "end",
+              "leaveStart",
+              "leaveEnd",
+              "pauseStart",
+              "pauseEnd"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "shiftId": {
+                "type": "string"
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2879
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2879
+              },
+              "leaveStart": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2879
+              },
+              "leaveEnd": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2879
+              },
+              "pauseStart": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2879
+              },
+              "pauseEnd": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2879
+              }
+            }
+          }
+        },
+        "required": [
+          "days",
+          "minutes",
+          "off",
+          "defaultDays",
+          "conflicts",
+          "token"
+        ]
+      },
+      "BusinessEvent": {
+        "type": "object",
+        "properties": {
+          "seq": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "createdAt": {
+            "type": "string",
+            "description": "北京时间 YYYY-MM-DD HH:mm:ss"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "departments.created",
+              "departments.updated",
+              "departments.deleted",
+              "employees.created",
+              "employees.updated",
+              "employees.deleted",
+              "attendance.created",
+              "attendance.updated",
+              "attendance.deleted",
+              "workflows.created",
+              "workflows.updated",
+              "workflows.deleted",
+              "reviews.created",
+              "reviews.updated",
+              "reviews.deleted",
+              "training.created",
+              "training.updated",
+              "training.deleted",
+              "payroll.published",
+              "payroll.corrected",
+              "payroll.voided"
+            ]
+          },
+          "resourceId": {
+            "type": "string"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": [
+          "seq",
+          "createdAt",
+          "type",
+          "resourceId",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "EventPage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BusinessEvent"
+            },
+            "maxItems": 200
+          },
+          "nextAfter": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "hasMore": {
+            "type": "boolean"
+          },
+          "receipt": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9-]{36}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "data",
+          "nextAfter",
+          "hasMore",
+          "receipt"
+        ],
+        "additionalProperties": false
+      },
+      "EventAck": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "enum": [
+              "departments",
+              "employees",
+              "attendance",
+              "workflows",
+              "reviews",
+              "training",
+              "payroll"
+            ]
+          },
+          "receipt": {
+            "type": "string",
+            "pattern": "^[a-f0-9-]{36}$"
+          }
+        },
+        "required": [
+          "resource",
+          "receipt"
+        ],
+        "additionalProperties": false
+      },
+      "EventCheckpoint": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "checkpoint": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "checkpoint"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "ProfileAttribute": {
+        "type": "object",
+        "properties": {
+          "employeeId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fieldId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "section": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "text",
+              "number",
+              "date",
+              "choice",
+              "boolean"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "fieldVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "retired": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "employeeId",
+          "fieldId",
+          "section",
+          "label",
+          "kind",
+          "value",
+          "version",
+          "fieldVersion",
+          "retired"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "text",
+                  "date",
+                  "choice"
+                ]
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "boolean"
+              },
+              "value": {
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "properties": {
+              "kind": {
+                "const": "number"
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          }
+        ]
+      },
+      "ProfileAttributePage": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProfileAttribute"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "page": {
+            "type": "integer"
+          },
+          "pageSize": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "data",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "DevicePunch": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "description": "工号，按原字符串比对，保留前导零"
+          },
+          "stamp": {
+            "type": "string",
+            "pattern": "^(19|20|21)[0-9]{2}-(0[1-9]|1[0-2])-([0-2][0-9]|3[01])[ T]([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?$",
+            "description": "北京时间。不得晚于服务器当前时刻，入账精确到分钟"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "IN",
+              "OUT"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "stamp",
+          "kind"
+        ],
+        "additionalProperties": false
+      },
+      "PunchReview": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "新增或补入的员工开班日数"
+          },
+          "duplicates": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本批重复的打卡数"
+          },
+          "unchanged": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "已记录且完全一致的员工开班日数"
+          },
+          "previewId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "expiresAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "errorCount": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "errors": {
+            "type": "array",
+            "maxItems": 50,
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "从 1 开始的输入位置"
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "index",
+                "message"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "count",
+          "duplicates",
+          "unchanged",
+          "previewId",
+          "expiresAt",
+          "errorCount",
+          "errors"
+        ],
+        "additionalProperties": false
+      },
+      "PunchReceipt": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "新增或补入的员工开班日数"
+          },
+          "duplicates": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "本批重复的打卡数"
+          },
+          "unchanged": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "已记录且完全一致的员工开班日数"
+          },
+          "previewId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "recordedAt": {
+            "type": "string",
+            "description": "北京时间，YYYY-MM-DD HH:mm:ss"
+          }
+        },
+        "required": [
+          "count",
+          "duplicates",
+          "unchanged",
+          "previewId",
+          "recordedAt"
+        ],
+        "additionalProperties": false
+      },
+      "CreateRecord": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "app",
+          "appVersion",
+          "employeeId",
+          "title",
+          "due"
+        ],
+        "properties": {
+          "app": {
+            "type": "string",
+            "pattern": "^custom-.+",
+            "maxLength": 80
+          },
+          "appVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          },
+          "employeeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "due": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+          },
+          "detail": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "field0": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            ]
+          },
+          "field1": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            ]
+          },
+          "field2": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            ]
+          },
+          "field3": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            ]
+          },
+          "field4": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            ]
+          },
+          "field5": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            ]
+          },
+          "field6": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            ]
+          },
+          "field7": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            ]
+          },
+          "field8": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            ]
+          },
+          "field9": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            ]
+          },
+          "field10": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            ]
+          },
+          "field11": {
+            "oneOf": [
+              {
+                "type": "string",
+                "maxLength": 240
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000
+              }
+            ]
+          }
+        },
+        "description": "只可填写该应用 extra 中定义的字段。必填、单选、数值精度以当前定义为准。日期限 2000 至 2099 年，数量为正整数，其他数值最多两位小数。"
+      },
+      "RecordReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "data"
+        ],
+        "properties": {
+          "data": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "app",
+              "appVersion"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "app": {
+                "type": "string",
+                "pattern": "^custom-.+",
+                "maxLength": 80
+              },
+              "appVersion": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "Error400": {
+        "description": "参数或业务校验失败",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error401": {
+        "description": "令牌无效、已过期、被撤销或账号不可用",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error403": {
+        "description": "权限不足",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error404": {
+        "description": "资源不存在",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error409": {
+        "description": "提交冲突，检查幂等键与请求内容",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error413": {
+        "description": "请求体过大",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error415": {
+        "description": "请提交 JSON",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Error429": {
+        "description": "请求过于频繁",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "headers": {
+          "Retry-After": {
+            "description": "等待秒数",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "Error500": {
+        "description": "服务异常",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    }
+  }
+}

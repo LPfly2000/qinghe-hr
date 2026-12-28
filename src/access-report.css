@@ -1,0 +1,128 @@
+.ar-actions,
+.ar-stat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.ar-filters {
+  display: grid;
+  grid-template-columns: 1.35fr 1.1fr 0.8fr 0.9fr;
+  align-items: end;
+  gap: 14px;
+  padding: 20px;
+}
+.ar-filters label,
+.ar-twoline,
+.ar-context {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 500;
+  font-size: 13px;
+}
+.ar-filters input,
+.ar-filters select {
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  background: white;
+  border: 1px solid #d6dbe8;
+  border-radius: 8px;
+  padding: 0 9px;
+  color: #24304b;
+  font-size: 14px;
+}
+.ar-filters .link {
+  justify-self: start;
+  min-height: 38px;
+}
+.ar-stat {
+  padding: 13px 20px;
+  gap: 10px 24px;
+  background: #f5f5fe;
+  color: #434d6b;
+  font-size: 13px;
+}
+.ar-stat b {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  color: #5041b3;
+}
+.ar-twoline {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 220px;
+  gap: 3px;
+}
+.ar-twoline small,
+.ar-explain,
+.ar-context {
+  color: #586481;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.ar-context {
+  margin-bottom: 14px;
+  gap: 3px;
+  overflow-wrap: anywhere;
+}
+.ar-explain {
+  padding: 16px 4px;
+}
+.ar-explain p {
+  margin: 5px 0;
+}
+.ar-explain summary {
+  cursor: pointer;
+  color: #5041b3;
+}
+.ar-alert {
+  margin: 6px 20px 12px;
+  color: #a33026;
+  font-size: 14px;
+}
+.ar-roster .wide {
+  min-width: 0;
+}
+@media (max-width: 1050px) {
+  .ar-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 730px) {
+  .ar-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 8px;
+    padding: 14px;
+  }
+  .ar-filters label:nth-child(-n + 2) {
+    grid-column: 1/-1;
+  }
+  .ar-stat {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 12px 14px;
+    gap: 6px;
+  }
+  .ar-filters input,
+  .ar-filters select {
+    padding: 0 4px;
+    font-size: 13px;
+  }
+  .ar-actions {
+    gap: 6px;
+  }
+  .ar-actions .act {
+    font-size: 13px;
+    padding: 0 9px;
+    min-height: 38px;
+  }
+  .ar-work .ar-twoline {
+    justify-items: end;
+    text-align: right;
+  }
+  .ar-explain {
+    padding-inline: 3px;
+  }
+}

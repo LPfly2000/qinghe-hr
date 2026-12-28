@@ -1,0 +1,22 @@
+.int-guide{margin-bottom:18px;padding:17px 22px;min-width:0;overflow-wrap:anywhere}
+.int-guide summary{font-size:14px;font-weight:600;display:flex;align-items:center;gap:9px;cursor:pointer;list-style:none}
+.int-guide summary svg:last-child{margin-left:auto}
+.int-guide[open] summary svg:last-child{transform:rotate(180deg)}
+.int-options{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+.int-options button{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;min-height:34px;background:var(--panel,#fff);border:1px solid #d8deeb;border-radius:8px;font-size:13px;font-weight:500;color:#424e6c}
+.int-options .int-copy{margin-left:auto}
+.int-options button:hover,.int-options button[aria-pressed=true]{background:#f0efff;color:#4b36c6;border-color:#c9c3ff}
+.int-guide p,.int-templates p,.int-app-selection p{font-size:13px;line-height:1.7;color:var(--dim);margin:8px 0}
+.int-guide ul{display:flex;flex-wrap:wrap;padding:0;gap:8px;list-style:none}
+.int-guide li{padding:5px 9px;border-radius:6px;background:#f3f6fb;color:#344364;font-size:13px}
+.int-guide pre{font:13px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 0;padding:16px;background:#1c2644;color:#f9faff;border-radius:10px}
+.int-templates,.int-app-selection{padding:13px 16px;background:#f7f8fd;border:1px solid #e3e7f3;border-radius:10px;font-size:14px}
+.int-app-selection>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,186px),1fr));gap:10px}
+.int-app-selection .int-require{margin-bottom:0;color:#954602}
+.int-chosen{display:flex;align-items:center;gap:8px;font-size:13px;color:#3f4a68}
+.int-chosen svg{flex-shrink:0}
+.int-alert{font-size:13px;line-height:1.65;padding:12px 16px;background:#fff9ed;color:#78430e;border:1px solid #ebdbb6;border-radius:10px;margin:10px 0 14px;overflow-wrap:anywhere}
+.int-keys .query{flex:1;max-width:360px}
+.int-keys .tools{flex-wrap:wrap}
+.int-keys .tools small{font-size:13px;color:var(--dim);margin-left:auto}
+@media(max-width:540px){.int-guide{padding:14px}.int-options .int-copy{margin-left:0}.int-options button{min-height:37px}.int-keys .query{flex-basis:100%}}

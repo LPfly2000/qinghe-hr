@@ -1,0 +1,29 @@
+dialog.editor.enroll-dialog {width:min(740px,calc(100vw - 32px))}
+.enroll-body {min-width:0;max-width:100%;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.enroll-body .enroll-nav,.enroll-body .enroll-tools {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.enroll-nav button {font-size:14px;padding:9px 12px;border:1px solid #e0e3eb;border-radius:9px;background:transparent;color:var(--ink)}
+.enroll-nav [aria-pressed=true]{color:var(--violet);border-color:#bbb4f9;background:#f3f1ff;font-weight:600}
+.enroll-filters {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:10px}
+.enroll-filters :is(input,select) {width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+.enroll-body .enroll-tools label,.enroll-body .enroll-person {display:flex;align-items:center;gap:9px;font-weight:400;cursor:pointer}
+.enroll-body .enroll-tools>:last-child{margin-left:auto}
+.enroll-body .enroll-tools select{width:95px}
+.enroll-body input[type=checkbox]{height:17px;width:17px;flex:none;accent-color:var(--violet)}
+.enroll-rows {border-top:1px solid #e9eaf3}
+.enroll-rows>div,.enroll-rows>label {border-bottom:1px solid #e9eaf3;display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:13px 2px;overflow-wrap:anywhere}
+.enroll-rows>div>span:first-child,.enroll-rows>div>span:nth-child(2) {flex:1 1 auto}
+.enroll-rows>div>span:last-child{flex:none}
+.enroll-rows>label:hover {background:#f7f8fe}
+.enroll-rows svg {width:17px;height:17px;flex:none}
+.enroll-rows b {font-size:13px}
+.enroll-rows small{font-size:12px;display:block;color:#626e83;margin-top:4px;line-height:1.65}
+.enroll-rows .link{display:flex;gap:5px;align-items:center;min-height:32px}
+.enroll-rows code {user-select:all;font:13px ui-monospace,monospace;color:#463a98;display:inline-block;overflow-wrap:anywhere;max-width:100%}
+.enroll-body .hint {margin:0}
+.enroll-empty {color:#616c82;text-align:center;padding:1.6em 0}
+@media (max-width:570px){
+ .enroll-body .enroll-tools{gap:9px}.enroll-body .enroll-tools>:last-child{margin-left:0}
+ .enroll-rows>.enroll-result>span:nth-child(2){order:3;flex-basis:100%}
+ .enroll-filters {grid-template-columns:minmax(0,1fr)}
+ .enroll-nav button{font-size:13px;padding:8px}
+}

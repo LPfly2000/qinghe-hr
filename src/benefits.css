@@ -1,0 +1,356 @@
+.bf,
+.bf-editor {
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.bf-flex,
+.bf-bar,
+.bf-select,
+.bf-target,
+.bf-pager {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+.bf-flex,
+.bf-target {
+  justify-content: space-between;
+}
+.bf-bar {
+  margin-bottom: 16px;
+}
+.bf-nav {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  padding: 4px;
+  border-radius: 11px;
+  background: #e9ebf5;
+  max-width: 100%;
+}
+.bf-nav .act {
+  border: 0;
+  background: transparent;
+  color: #4c5775;
+}
+.bf-nav .act[aria-pressed='true'] {
+  background: #fff;
+  color: #5342c1;
+  box-shadow: 0 2px 6px #18245016;
+}
+.bf-target,
+.bf-ready,
+.bf-alert {
+  margin: 12px 0;
+  padding: 11px 15px;
+  color: #4e479e;
+  background: #f0efff;
+  border-radius: 9px;
+}
+.bf-ready {
+  color: #176644;
+  background: #e6f7ec;
+}
+.bf-alert {
+  color: #a1273e;
+  background: #fff0f1;
+}
+.bf-pad {
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.bf h2,
+.bf h3 {
+  font-size: 16px;
+  margin: 0;
+}
+.bf p,
+.bf-lines p,
+.bf-editor p,
+.bf-check p {
+  color: #586680;
+  margin: 8px 0;
+}
+.bf input[type='month'],
+.bf select {
+  max-width: 100%;
+  min-width: 0;
+  height: 38px;
+  font-size: 14px;
+}
+.bf-summary {
+  background: #f6f7fe;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+  gap: 14px;
+  padding: 15px 18px;
+  color: #53617a;
+}
+.bf-summary b {
+  display: block;
+  font-size: 18px;
+  color: #353f60;
+  margin-top: 4px;
+}
+.bf-summary div:last-child b {
+  color: #5d48c4;
+}
+.bf-pad .bf-summary,
+.bf-editor .bf-summary {
+  margin: 12px 0;
+  border-radius: 10px;
+}
+.bf-select {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.bf-select > button {
+  margin-left: auto;
+}
+.bf-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.bf input[type='checkbox'] {
+  height: 16px;
+  width: 16px;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.bf-cell {
+  display: block;
+  max-width: 180px;
+  min-width: 94px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+.bf-cell small,
+.bf-check-row small,
+.bf-pair small {
+  display: block;
+  color: #616d87;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.bf-note {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: #845224;
+  max-width: 180px;
+  display: block;
+}
+.bf .bf-warn,
+.bf-editor .bf-warn {
+  color: #8c5110;
+}
+.bf .bf-danger {
+  color: #ac263d;
+}
+.bf .bf-foot {
+  padding: 4px 18px 10px;
+  font-size: 12px;
+}
+.bf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(286px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 13px;
+}
+.bf-grid article,
+.bf-rules article {
+  padding: 14px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+}
+.bf-rules article,
+.bf-grid details {
+  margin: 10px 0;
+}
+.bf-grid section,
+.bf-editor details,
+.bf-csv {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.bf summary,
+.bf-editor summary {
+  cursor: pointer;
+  color: #5345b4;
+  font-weight: 550;
+}
+.bf-grid article,
+.bf-editor .fields > *,
+.bf-pair > *,
+.bf-form > * {
+  min-width: 0;
+}
+.bf-check,
+.bf-lines article {
+  padding: 12px;
+  background: #f6f7fc;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+.bf .bf-lines {
+  padding: 0;
+  border: none;
+  min-width: 0;
+  margin: 10px 0;
+}
+.bf-form,
+.bf-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.bf-form {
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  margin: 12px 0;
+}
+.bf .bf-pair input,
+.bf-form input,
+.bf-form select,
+.bf-confirm textarea {
+  display: block;
+  font-size: 14px;
+  margin-top: 5px;
+  width: 100%;
+  min-width: 0;
+}
+.bf-run {
+  margin-top: 12px;
+}
+.bf-csv input[type='file'] {
+  max-width: 100%;
+  font-size: 13px;
+}
+.bf-pager {
+  justify-content: center;
+  margin-top: 14px;
+}
+.bf-check-row {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.bf-check-row summary {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr minmax(75px, 0.5fr);
+  gap: 6px 12px;
+  color: #343f5a;
+  font-weight: 400;
+}
+.bf-check-row summary > span:last-of-type {
+  color: #5548b6;
+}
+.bf-full {
+  grid-column: 1/-1;
+}
+.bf-confirm label,
+.bf-check-row .bf-pair {
+  margin: 12px 0;
+}
+.bf-confirm textarea {
+  resize: vertical;
+}
+@media (max-width: 760px) {
+  .bf-nav {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bf-nav .act {
+    min-width: 0;
+    padding: 0 5px;
+  }
+  .bf input[type='month'],
+  .bf select,
+  .bf .bf-pair input,
+  .bf-form input {
+    min-height: 42px;
+  }
+  .bf input[type='checkbox'] {
+    width: 24px;
+    height: 24px;
+  }
+  .bf-pad,
+  .bf-grid article,
+  .bf-rules article {
+    padding: 13px;
+  }
+  .bf-summary {
+    padding: 12px;
+    gap: 9px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bf-summary b {
+    font-size: 15px;
+  }
+  .bf-select {
+    padding: 12px;
+  }
+  .bf-select > button {
+    margin-left: 0;
+  }
+  .bf-cell,
+  .bf-note {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .bf-check-row summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bf-pair {
+    gap: 10px 8px;
+  }
+  .bf-pair input {
+    padding-inline: 8px;
+  }
+  .bf summary,
+  .bf-editor summary {
+    padding: 6px 0;
+  }
+}
+.bf .bf-ready summary {
+  color: inherit;
+}
+@media (max-width: 760px) {
+  .bf .bf-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .bf-head p {
+    display: none;
+  }
+  .bf-filters {
+    gap: 7px;
+    padding: 10px;
+  }
+  .bf-filters select,
+  .bf-filters .act {
+    flex: 1 0 29%;
+    min-width: 0;
+    font-size: 13px;
+  }
+  .bf-filters .act {
+    padding-inline: 4px;
+  }
+  .bf-filters select {
+    padding-left: 6px;
+    padding-right: 4px;
+  }
+  .bf-nav .act {
+    transition: none;
+  }
+  .bf .bf-ready {
+    margin-top: 6px;
+    padding: 6px 12px;
+  }
+}

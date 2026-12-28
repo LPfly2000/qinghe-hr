@@ -1,0 +1,14 @@
+.approval-rules fieldset {border:1px solid var(--line,#e3e6ef); min-width:0; border-radius:12px; padding:12px 14px; margin:16px 0 8px;}
+.approval-rules legend {font-weight:600; font-size:13px; color:var(--violet);padding:0 5px}
+.approval-row {display:grid; grid-template-columns:minmax(94px,1fr) minmax(0,2.2fr); gap:12px}
+.approval-row label,.approval-history label {min-width:0;display:grid;gap:5px;font-size:13px}
+.approval-history section {margin-top:9px}
+.approval-history select,.approval-row select,.approval-row input {min-width:0;max-width:100%;width:100%;text-overflow:ellipsis}
+.approval-actions {display:flex; gap:14px; margin:0 0 10px; justify-content:flex-end;flex-wrap:wrap}
+.approval-actions .link:disabled {opacity:.4}
+.approval-row .span {grid-column:1/-1}
+.approval-rules .act,.approval-history .act,.approval-history>.link {margin-top:10px}
+.approval-rules fieldset>p {margin-top:11px}
+.approval-rules [role=alert] {color:#9d422f}
+@media(max-width:1120px){.approval-row{grid-template-columns:1fr}.approval-row label {display:grid;grid-template-columns:105px minmax(0,1fr);align-items:center}}
+@media(max-width:570px){.approval-row label{grid-template-columns:minmax(0,1fr)}.approval-rules fieldset {padding:9px}.approval-actions {gap:8px;justify-content:flex-start}}

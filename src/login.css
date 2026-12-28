@@ -1,0 +1,382 @@
+.qh-login {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  background: linear-gradient(134deg, #f0f0ff, #f9faff 48%, #f0f6fb);
+  padding: 32px 24px;
+}
+.qh-login-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 1000px);
+  background: white;
+  box-shadow:
+    0 15px 70px #29255811,
+    0 4px 12px #4a469107;
+  border-radius: 26px;
+  overflow: hidden;
+}
+.qh-login-visual {
+  position: relative;
+  isolation: isolate;
+  background: #cdcfff;
+  min-width: 0;
+  overflow: hidden;
+}
+.qh-login-visual > svg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.qh-login-mark {
+  padding: clamp(35px, 4.7vw, 62px);
+  color: #20254d;
+}
+.qh-login-mark > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-weight: 710;
+  font-size: 31px;
+  letter-spacing: 1px;
+}
+.qh-login-mark p {
+  margin: 12px 0 0;
+  color: #535c89;
+  font-size: 15px;
+  letter-spacing: 2px;
+}
+.qh-sign {
+  width: 100%;
+  min-width: 0;
+  padding: 56px clamp(38px, 5.1vw, 68px) 45px;
+  align-self: center;
+}
+.qh-sign h1 {
+  font-weight: 690;
+  letter-spacing: 0.4px;
+  line-height: 1.36;
+  font-size: 27px;
+}
+.qh-sign > p {
+  margin: 7px 0 0;
+  font-size: 14px;
+  color: #667188;
+}
+.qh-sign form {
+  margin-top: 27px;
+  display: grid;
+}
+.qh-sign form label {
+  font-size: 14px;
+  font-weight: 540;
+  margin-bottom: 7px;
+}
+.qh-sign-field {
+  display: flex;
+  align-items: center;
+  border: 1px solid #dfe2ee;
+  background: white;
+  border-radius: 10px;
+  height: 46px;
+  padding-left: 14px;
+  gap: 11px;
+  color: #727b9a;
+}
+.qh-sign-field:focus-within {
+  outline: 3px solid #efedff;
+  border-color: #8579f8;
+}
+.qh-sign-field input {
+  flex: 1 1 0;
+  width: 0;
+  border: 0;
+  color: #282943;
+  background: none;
+  border-radius: 0;
+  padding: 8px 0;
+}
+.qh-sign-field input:focus {
+  box-shadow: none;
+}
+.qh-sign-field button {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  width: 40px;
+}
+.qh-sign-field + label {
+  margin-top: 18px;
+}
+.qh-sign form .err,
+.qh-sign form small {
+  margin-top: 10px;
+  font-size: 13px;
+}
+.qh-sign form small {
+  color: #8a572d;
+}
+.qh-sign .qh-enter {
+  font-size: 15px;
+  font-weight: 560;
+  height: 46px;
+  color: white;
+  background: #6051e5;
+  border-radius: 10px;
+  margin-top: 26px;
+  box-shadow: 0 3px 8px #5449be18;
+}
+.qh-enter,
+.qh-sign-note,
+.qh-sign-demo button,
+.qh-net,
+.qh-net button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+}
+.qh-sign .qh-enter:not(:disabled):hover {
+  background: #5242d6;
+}
+.qh-sign-demo {
+  margin-top: 29px;
+}
+.qh-sign-demo p {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #69728b;
+  font-size: 13px;
+}
+.qh-sign-demo p:before,
+.qh-sign-demo p:after {
+  content: '';
+  height: 1px;
+  background: #e8e9f0;
+  flex: 1;
+}
+.qh-sign-demo > div {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+.qh-sign-demo button {
+  font-size: 13px;
+  min-height: 42px;
+  border-radius: 9px;
+  color: #46506a;
+  font-weight: 540;
+  border: 1px solid #dfe2ee;
+}
+.qh-sign-demo svg {
+  color: #7065d7;
+}
+.qh-sign-demo button:not(:disabled):hover {
+  background: #f6f5ff;
+  color: #5347ca;
+  border-color: #bab4f9;
+}
+.qh-sign-note {
+  margin-top: 24px;
+  font-size: 12px;
+  color: #6d758b;
+  line-height: 1.55;
+  text-align: center;
+}
+.qh-sign-note svg {
+  flex: none;
+}
+.qh-net button {
+  color: #5649c9;
+}
+@media (max-width: 900px) {
+  .qh-login-panel {
+    grid-template-columns: 43fr 57fr;
+  }
+  .qh-login-mark {
+    padding: 32px;
+  }
+  .qh-sign {
+    padding: 42px 34px 35px;
+  }
+}
+@media (max-width: 715px) {
+  .qh-login {
+    padding: 20px 14px;
+  }
+  .qh-login-panel {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 440px;
+    border-radius: 19px;
+  }
+  .qh-login-visual {
+    height: 116px;
+    background: #dee1ff;
+  }
+  .qh-login-visual > svg {
+    height: 286px;
+    width: 232px;
+    top: auto;
+    left: auto;
+    bottom: -79px;
+    right: -18px;
+  }
+  .qh-login-visual:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, #dde0ff 12%, #dde0ffdd 33%, transparent 63%);
+    z-index: -1;
+  }
+  .qh-login-mark {
+    padding: 24px;
+  }
+  .qh-login-mark > div {
+    font-size: 23px;
+    gap: 9px;
+  }
+  .qh-login-mark > div svg {
+    width: 35px;
+    height: 35px;
+  }
+  .qh-login-mark p {
+    font-size: 12px;
+    margin-top: 7px;
+    letter-spacing: 0.5px;
+  }
+  .qh-sign {
+    padding: 26px 24px 23px;
+  }
+  .qh-sign h1 {
+    font-size: 22px;
+  }
+  .qh-sign > p {
+    font-size: 13px;
+    margin-top: 4px;
+  }
+  .qh-sign form {
+    margin-top: 18px;
+  }
+  .qh-sign form label {
+    font-size: 13px;
+  }
+  .qh-sign-field {
+    height: 45px;
+  }
+  .qh-sign-field + label {
+    margin-top: 14px;
+  }
+  .qh-sign-field input {
+    font-size: 16px;
+  }
+  .qh-sign .qh-enter {
+    margin-top: 20px;
+  }
+  .qh-sign-demo {
+    margin-top: 21px;
+  }
+  .qh-sign-demo > div {
+    gap: 7px;
+    margin-top: 12px;
+  }
+  .qh-sign-demo button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .qh-sign-note {
+    margin-top: 17px;
+  }
+}
+@media (max-width: 390px) {
+  .qh-login-mark {
+    padding: 23px 20px;
+  }
+  .qh-sign {
+    padding-inline: 19px;
+  }
+  .qh-sign-demo button svg {
+    display: none;
+  }
+  .qh-login-visual > svg {
+    right: -12px;
+  }
+}
+
+.qh-sign-field:has(input:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+.qh-sign-field input:focus-visible {
+  outline: none;
+}
+.qh-login-tools {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qh-login-tools button {
+  color: #58617a;
+  padding-inline: 14px;
+  min-height: 38px;
+  border-radius: 6px;
+  position: relative;
+  font-size: 13px;
+  font-weight: 500;
+}
+.qh-login-tools button + button:before {
+  content: '';
+  height: 12px;
+  border-inline-start: 1px solid #dedef0;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.qh-login-tools .qh-switch-login {
+  color: #5346cb;
+  font-weight: 550;
+}
+.qh-login-tools button:hover {
+  text-decoration: underline;
+}
+.qh-login-tools + .qh-sign-demo {
+  margin-top: 10px;
+}
+.qh-login-help .fields dl {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.qh-login-help dt {
+  font-weight: 620;
+}
+.qh-login-help dd {
+  color: #525d77;
+  margin: 3px 0 0;
+}
+.qh-login-help dd + dt {
+  margin-top: 16px;
+}
+
+.qh-sign .qh-enrolled {
+  color: #087358;
+  font-size: 13px;
+  margin: 12px 0 0;
+}
+.qh-sign form {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (forced-colors: active) {
+  .qh-login-visual > svg {
+    display: none;
+  }
+  .qh-login-panel {
+    border: 1px solid CanvasText;
+  }
+  .qh-login-tools button {
+    text-decoration: underline;
+  }
+}

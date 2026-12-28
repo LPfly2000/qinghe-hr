@@ -1,0 +1,10 @@
+data/
+dist/
+node_modules/
+test-results/
+.DS_Store
+*.sqlite*
+*.tgz
+.env*
+!.env.example
+.sandbox/

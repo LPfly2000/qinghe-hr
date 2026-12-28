@@ -1,0 +1,360 @@
+/* The picker uses a native dialog so keyboard interaction stays in the chooser. */
+.editor.qh-picker {
+  width: min(686px, 95vw);
+}
+.qh-picker .fields {
+  gap: 14px;
+}
+.qh-picker-tip {
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  gap: 5px 14px;
+  flex-wrap: wrap;
+  color: #646b82;
+}
+.qh-picker-tip b {
+  color: #493cc9;
+}
+.qh-picker-tip [role='status'] {
+  color: #554ab5;
+}
+.qh-pick-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.qh-pick-wrap section {
+  min-width: 0;
+}
+.qh-pick-wrap h3 {
+  font-size: 14px;
+  font-weight: 610;
+  margin: 0 0 9px;
+}
+.qh-pick-wrap label input {
+  height: 40px;
+  font-size: 13px;
+}
+.qh-chosen {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.qh-chosen li {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 1px solid #eff1f6;
+  font-size: 13px;
+}
+.qh-chosen li span,
+.qh-options button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.qh-chosen li span {
+  margin-right: auto;
+}
+.qh-chosen small {
+  font-size: 12px;
+  width: 19px;
+  flex: none;
+  color: #6f7790;
+}
+.qh-chosen button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 32px;
+  color: #656e86;
+  flex: none;
+  border-radius: 7px;
+}
+.qh-chosen button:disabled {
+  background: none;
+  color: #bdc1cb;
+  -webkit-text-fill-color: currentColor;
+}
+.qh-chosen button:not(:disabled):hover {
+  color: #483bb8;
+  background: #f2f1ff;
+}
+.qh-chosen button:last-child:hover {
+  color: #b9374b;
+  background: #fff2f5;
+}
+.qh-pick-tabs {
+  display: flex;
+  gap: 8px;
+  margin: 9px 0 10px;
+  align-items: center;
+}
+.qh-pick-tabs button {
+  padding: 4px 12px;
+  font-size: 13px;
+  border-radius: 7px;
+  color: #5e6880;
+}
+.qh-pick-tabs button[aria-pressed='true'] {
+  color: #5745c9;
+  background: #efedff;
+}
+.qh-options {
+  overflow: auto;
+  max-height: 264px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding-right: 5px;
+  scrollbar-width: thin;
+}
+.qh-options button {
+  border: 1px solid #e2e4ec;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  padding: 9px 10px;
+  min-height: 42px;
+  color: #555e77;
+  font-size: 13px;
+  text-align: left;
+}
+.qh-options button svg {
+  flex: none;
+}
+.qh-options button[aria-pressed='true'] {
+  border-color: #c7c1fa;
+  background: #f8f7ff;
+  color: #4f43c0;
+}
+.qh-options button:hover {
+  border-color: #998ff9;
+}
+.qh-choose-none {
+  font-size: 13px;
+  text-align: center;
+  color: #6d758c;
+  grid-column: 1/-1;
+  padding: 16px;
+}
+.qh-picker .qh-restore {
+  margin-right: auto;
+  order: -1;
+  color: #564ab3;
+}
+@media (max-width: 640px) {
+  .qh-pick-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .qh-options {
+    max-height: 210px;
+  }
+  .qh-chosen li {
+    min-height: 42px;
+  }
+  .qh-chosen button {
+    width: 34px;
+    height: 38px;
+  }
+  .qh-pick-tabs {
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .qh-pick-tabs button {
+    min-height: 37px;
+    padding-inline: 10px;
+  }
+  .qh-pick-wrap label input {
+    font-size: 16px;
+  }
+  .qh-picker .fields {
+    padding: 15px;
+  }
+  .qh-picker footer {
+    padding: 12px;
+    gap: 7px;
+  }
+  .qh-picker .act {
+    padding-inline: 10px;
+  }
+}
+.qh-picker-mode {
+  display: none;
+}
+.qh-picker .fields :is(button, input):focus-visible {
+  outline: 2px solid #7564dc;
+  outline-offset: -2px;
+}
+@media (max-width: 640px) {
+  .qh-picker .fields {
+    grid-template-rows: auto 1fr;
+    gap: 10px;
+    scroll-padding-top: 115px;
+  }
+  .qh-picker-intro {
+    position: sticky;
+    top: -15px;
+    background: white;
+    padding-top: 8px;
+    margin-top: -8px;
+    z-index: 1;
+  }
+  .qh-picker-tip {
+    display: grid;
+    gap: 2px;
+    line-height: 19px;
+  }
+  .qh-picker-tip [role='status'] {
+    min-height: 19px;
+    overflow-wrap: anywhere;
+  }
+  .qh-picker-mode {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    background: #f1f2f9;
+    padding: 4px;
+    border-radius: 10px;
+    margin-top: 8px;
+  }
+  .qh-picker-mode button {
+    min-height: 36px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 550;
+    color: #5c647e;
+  }
+  .qh-picker-mode [aria-pressed='true'] {
+    background: white;
+    color: #483bb8;
+    box-shadow: 0 1px 3px #2523541c;
+  }
+  .qh-pick-wrap h3,
+  .qh-pick-wrap[data-mode='add'] section:first-child,
+  .qh-pick-wrap[data-mode='sort'] section:last-child {
+    display: none;
+  }
+  .qh-pick-wrap {
+    align-content: start;
+    min-height: min(344px, 47dvh);
+  }
+  .qh-options {
+    padding-inline: 0;
+    max-height: none;
+  }
+  .qh-options button {
+    min-height: 44px;
+  }
+}
+@media (max-height: 480px) {
+  .qh-picker-intro {
+    position: static;
+  }
+  .qh-picker .fields {
+    scroll-padding-top: 8px;
+  }
+}
+
+.qh-picker .qh-pick-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+}
+.qh-picker .qh-pick-tabs button {
+  padding-inline: 3px;
+  min-height: 36px;
+}
+.qh-picker .qh-picker-replace,
+.qh-picker .qh-picker-conflict {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: #454e66;
+  background: #f5f5fc;
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 9px;
+  margin-top: 6px;
+}
+.qh-picker-replace span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.qh-picker-replace b {
+  color: #463ab0;
+  overflow-wrap: anywhere;
+}
+.qh-picker .qh-picker-replace select {
+  min-width: 0;
+  flex: 1;
+  max-width: 100%;
+  height: 38px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+.qh-picker .qh-picker-replace button,
+.qh-picker .qh-picker-conflict button {
+  min-height: 38px;
+  padding: 0 6px;
+  color: #4f40b6;
+  font-weight: 600;
+}
+.qh-picker-conflict p {
+  margin: 0;
+}
+.qh-picker .qh-picker-conflict {
+  background: #fff5e7;
+  color: #7e4719;
+}
+.qh-picker .qh-options button span,
+.qh-picker .qh-chosen li span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+  min-width: 0;
+}
+.qh-picker .qh-chosen small {
+  color: #616984;
+}
+@media (max-width: 640px) {
+  .qh-picker-replace span,
+  .qh-picker-conflict p {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .qh-picker .qh-picker-replace select {
+    font-size: 14px;
+    flex-basis: 125px;
+  }
+  .qh-picker .fields:has(:is(.qh-picker-replace, .qh-picker-conflict)) {
+    scroll-padding-top: 208px;
+  }
+  .qh-picker .qh-pick-tabs button {
+    min-height: 40px;
+  }
+  .qh-picker .qh-chosen li {
+    min-height: 44px;
+  }
+  .qh-picker .qh-chosen button {
+    width: 39px;
+    height: 40px;
+  }
+}
+@media (max-height: 550px) {
+  .qh-picker .qh-picker-intro {
+    position: static;
+  }
+  .qh-picker .fields:has(:is(.qh-picker-replace, .qh-picker-conflict)) {
+    scroll-padding-top: 8px;
+  }
+}

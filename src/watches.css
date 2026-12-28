@@ -1,0 +1,14 @@
+.watch-caption{font-size:14px;margin:14px 0;font-weight:600}
+.watch-templates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.watch-templates button{padding:17px;display:grid;grid-template-columns:25px auto 20px;gap:10px;align-items:center;text-align:left}
+.watch-templates svg{width:20px;color:#6250d7}
+.watch-templates svg+ b+svg{width:16px;color:var(--dim)}
+.watch-templates button:hover{background:#f9f8ff;border-color:#c2bbff}
+.watch-templates span{grid-column:1/-1;font-size:13px;color:var(--dim);line-height:1.6}
+.watch-name small,.watch-preview section span{display:block;font-size:12px;color:var(--dim);margin-top:5px}
+.watch-preview{border-radius:12px;padding:14px 18px;background:#f5f7ff;font-size:14px;color:#2f3861}
+.watch-history,.watch-preview section{padding:13px 0;font-size:13px;line-height:1.7;border-bottom:1px solid #dde3f1;overflow-wrap:anywhere}
+.watch-preview p,.watch-history p{font-size:13px;color:#515e77;line-height:1.65;margin:6px 0}
+.watch-rules .qh-row-list .rowActions{flex-wrap:wrap}
+@media(max-width:1100px){.watch-templates{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:570px){.watch-templates{gap:9px}.watch-templates button{padding:13px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px}.watch-templates svg+ b+svg{display:none}.watch-templates b{font-size:14px}.watch-templates span{width:100%}.watch-editor footer{flex-wrap:wrap}}

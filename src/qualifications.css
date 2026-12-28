@@ -1,0 +1,140 @@
+.eq-preview {
+  display: grid;
+  gap: 5px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff5e6;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #815018;
+  overflow-wrap: anywhere;
+  margin: 10px 0;
+}
+.eq-preview details {
+  min-width: 0;
+}
+.eq-preview summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.eq-preview p {
+  border-top: 1px solid #e6d7c0;
+  padding: 9px 0;
+  color: #5d431e;
+}
+.eq-board {
+  font-size: 14px;
+}
+.eq-toolbar,
+.eq-scope {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  margin: 18px 20px;
+}
+.eq-toolbar label {
+  display: grid;
+  gap: 6px;
+  color: #4c576f;
+  font-size: 13px;
+}
+.eq-toolbar input,
+.eq-toolbar select {
+  min-width: 0;
+}
+.eq-search input {
+  width: min(290px, 100%);
+}
+.eq-search {
+  align-items: center;
+}
+.eq-scope {
+  color: #59647b;
+  line-height: 1.65;
+  font-size: 13px;
+  align-items: center;
+}
+.eq-scope p {
+  flex: 1 1 430px;
+  margin: 0;
+}
+.eq-scope button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.eq-dashboard {
+  margin: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f9faff;
+  padding: 15px;
+  gap: 12px;
+}
+.eq-dashboard div,
+.eq-identity {
+  display: grid;
+  gap: 5px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.eq-identity small,
+.eq-identity span,
+.eq-dashboard span,
+.eq-caption {
+  color: #5b657e;
+  font-size: 13px;
+}
+.eq-caption {
+  padding: 12px 20px;
+  margin: 0;
+  line-height: 1.6;
+}
+.eq-dashboard strong {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.eq-dashboard div:nth-child(n + 3) strong {
+  color: #8e4a15;
+}
+.eq-note {
+  display: grid;
+  gap: 8px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+.eq-note p {
+  margin: 0;
+}
+@media (max-width: 770px) {
+  .eq-dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0 12px;
+    padding: 12px;
+  }
+  .eq-dashboard strong {
+    font-size: 15px;
+  }
+  .eq-toolbar,
+  .eq-scope {
+    margin: 14px 12px;
+  }
+  .eq-toolbar label {
+    flex: 1 1 125px;
+    min-width: 0;
+  }
+  .eq-toolbar input {
+    width: 100%;
+  }
+  .eq-toolbar .act {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .eq-caption {
+    padding: 12px;
+  }
+}

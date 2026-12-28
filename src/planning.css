@@ -1,0 +1,189 @@
+.hp-page .hp-overview,
+.hp-cap {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.hp-page .hp-overview {
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.hp-page .hp-overview button {
+  font-size: 13px;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: left;
+  color: var(--dim);
+  overflow-wrap: anywhere;
+}
+.hp-page .hp-overview button:hover,
+.hp-page .hp-overview button[aria-pressed='true'] {
+  background: #efedff;
+  color: #5541be;
+}
+.hp-page .hp-overview b,
+.hp-cap b {
+  display: block;
+  font-size: 22px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.hp-page .hp-overview small,
+.hp-title small {
+  display: block;
+  color: var(--dim);
+  font-size: 12px;
+  font-weight: 400;
+}
+.hp-page .hp-title {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 240px;
+}
+.hp-page .hp-note {
+  padding: 0 18px 14px;
+  font-size: 13px;
+  color: var(--dim);
+}
+.hp-risk,
+.hp-page .hp-risk,
+.hp-dialog .hp-risk {
+  color: #9d4b14;
+}
+.hp-dialog .hp-risk,
+.hp-page .hp-banner {
+  background: #fff3e4;
+  padding: 10px 14px;
+  border-radius: 9px;
+}
+.hp-page .hp-banner {
+  margin: 0 0 14px;
+  font-size: 13px;
+}
+.hp-dialog .hp-cap,
+.hp-page .hp-cap {
+  background: #f6f7fc;
+  padding: 12px;
+  border-radius: 10px;
+  color: var(--dim);
+  font-size: 12px;
+  gap: 8px;
+}
+.hp-page .hp-cap {
+  margin: 0 18px 12px;
+}
+.hp-cap b {
+  font-size: 17px;
+}
+.hp-dialog .hp-cap span:last-child b,
+.hp-page .hp-cap span:last-child b {
+  color: #5348bd;
+}
+.hp-dialog .hp-info,
+.hp-dialog .hp-section {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 14px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.hp-dialog .hp-caption,
+.hp-dialog .hp-info p,
+.hp-dialog .hp-section p {
+  white-space: pre-wrap;
+  font-size: 13px;
+  color: #4f5d74;
+  margin: 6px 0;
+}
+.hp-dialog .hp-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.hp-dialog .hp-bar b {
+  font-size: 16px;
+}
+.hp-dialog summary {
+  cursor: pointer;
+  color: #5348bd;
+}
+.hp-dialog progress {
+  accent-color: #5c50d4;
+  display: block;
+  width: 100%;
+  height: 9px;
+  margin: 10px 0;
+}
+.hp-dialog .hp-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.hp-dialog .hp-section section {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  margin-top: 8px;
+}
+.editor.hp-dialog {
+  width: min(620px, 94vw);
+}
+.hp-dialog .fields select,
+.hp-dialog .fields input:not([type='checkbox']) {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 740px) {
+  .hp-page .hp-overview {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 8px;
+  }
+  .hp-page .hp-overview button {
+    padding: 9px;
+    font-size: 12px;
+  }
+  .hp-page .hp-overview b {
+    font-size: 18px;
+  }
+  .hp-page .hp-overview button:first-child {
+    grid-column: span 2;
+  }
+  .hp-page .tools select {
+    flex: 1;
+    min-width: 100px;
+  }
+  .hp-page .hp-title {
+    max-width: none;
+  }
+  .hp-page .hp-cap,
+  .hp-dialog .hp-cap {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hp-page .hp-cap {
+    margin: 0 12px 10px;
+  }
+  .hp-dialog .hp-actions .act,
+  .hp-dialog footer .act {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .hp-dialog .fields {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px;
+  }
+  .hp-dialog footer {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+  }
+  .hp-page .buttons {
+    gap: 6px;
+  }
+  .hp-page .buttons .act {
+    font-size: 13px;
+    padding-inline: 8px;
+  }
+}

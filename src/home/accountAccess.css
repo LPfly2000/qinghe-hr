@@ -1,0 +1,104 @@
+.qh-account-guide .fields {
+  gap: 12px;
+}
+.qh-account-guide .fields > p {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 0;
+}
+.qh-account-scope {
+  color: #465470;
+  border: 1px solid #e3e7f3;
+  background: #f7f9fd;
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.qh-account-scope strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #323e56;
+}
+.qh-account-scope strong svg {
+  flex: none;
+}
+.qh-account-scope p {
+  margin: 4px 0 0;
+}
+.qh-account-scope.is-admin {
+  background: #fff7ec;
+  border-color: #f3e0c2;
+  color: #744215;
+}
+.qh-account-scope.is-admin strong {
+  color: #80420b;
+}
+.qh-account-scope .qh-account-impact {
+  border-top: 1px solid currentColor;
+  margin-top: 9px;
+  padding-top: 7px;
+}
+.qh-account-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.qh-account-title .qh-account-help {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 13px;
+  gap: 4px;
+}
+@media (max-width: 760px) {
+  .qh-account-editor .fields {
+    gap: 13px;
+  }
+  .qh-account-scope {
+    padding: 11px 12px;
+  }
+  .qh-account-title .qh-account-help {
+    min-height: 42px;
+  }
+}
+@media (max-width: 390px) {
+  .editor.qh-account-editor footer {
+    padding-inline: 10px;
+    gap: 6px;
+  }
+  .editor.qh-account-editor footer .act {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+}
+
+.qh-account-empty {
+  color: #465470;
+  font-size: 13px;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.qh-account-empty strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+}
+.qh-account-empty p {
+  margin: 6px 0;
+}
+.qh-account-empty .buttons {
+  margin-top: 16px;
+  gap: 8px;
+}
+.enroll-body .qh-account-empty {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+.enroll-body .qh-account-empty .link {
+  min-height: 38px;
+}

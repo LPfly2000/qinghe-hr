@@ -1,0 +1,253 @@
+.af :is(.af-body, .af-filters, .af-results) {
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #344058;
+}
+.af .af-results {
+  padding-block: 8px 16px;
+  font-size: 13px;
+  color: #626f87;
+}
+.af .af-results b {
+  color: #5343bd;
+}
+.af .af-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+.af fieldset {
+  padding: 0;
+  border: none;
+  min-inline-size: 0;
+  margin: 0;
+}
+.af label {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  font-size: 13px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.af :is(input, select, textarea) {
+  background: white;
+  border: 1px solid #dce0eb;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  min-height: 40px;
+  color: #26364d;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.af .af-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  min-height: 32px;
+}
+.af .af-check input {
+  width: 16px;
+  min-height: 16px;
+  accent-color: var(--violet);
+}
+.af .af-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.af .af-line .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+}
+.af .af-line .link svg {
+  width: 17px;
+  height: 17px;
+}
+.af-grow {
+  flex: 1;
+}
+.af .af-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.af .af-wide {
+  grid-column: 1/-1;
+}
+.af .af-muted,
+.af small,
+.af .af-error {
+  font-size: 13px;
+  color: #5e6d83;
+  display: block;
+  margin: 0;
+}
+.af .af-muted,
+.af .af-error {
+  margin: 12px 0;
+}
+.af small {
+  font-size: 12px;
+  margin-top: 3px;
+}
+.af .af-error,
+.af-summary.af-error {
+  color: #aa3443;
+}
+.af .af-warn,
+.af label em {
+  color: #97510b;
+  font-style: normal;
+}
+.af label em {
+  padding-left: 8px;
+}
+.af .af-value {
+  max-width: 210px;
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.af h2,
+.af h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.af .af-rule {
+  padding: 12px 4px;
+}
+.af .af-rule > div {
+  width: min(30%, 300px);
+}
+.af .af-rule + .af-rule {
+  border-top: 1px solid #ebedf4;
+}
+.af-section {
+  margin: 18px 0 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.af h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+.af h3 span {
+  display: inline-block;
+  margin-left: 12px;
+  font-size: 12px;
+  font-weight: 400;
+  color: #5e6d83;
+}
+.af .act[aria-pressed='true'] {
+  color: #5140c1;
+  background: #f2efff;
+  border-color: #9284ef;
+}
+.af-empty {
+  text-align: center;
+  padding: 46px 14px;
+  font-size: 14px;
+  color: #5f6e86;
+}
+.af-empty > svg {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 10px;
+  color: var(--violet);
+}
+.af-empty p {
+  margin: 10px 0 20px;
+}
+.af-definition {
+  max-width: 770px;
+}
+.af .af-save {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.af-history {
+  padding: 10px 0;
+  font-size: 13px;
+  margin-top: 14px;
+}
+.af-history div {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  overflow-wrap: anywhere;
+}
+.af-history summary,
+.af-summary summary {
+  cursor: pointer;
+  color: #5343bd;
+  padding-block: 8px;
+}
+.af-summary {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.af-summary h4 {
+  margin: 6px 0 0;
+}
+.af-summary dl {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) minmax(0, 1.6fr);
+  gap: 10px;
+  margin: 8px 0;
+  font-size: 13px;
+}
+.af-summary dd {
+  margin: 0;
+}
+@media (max-width: 650px) {
+  .af :is(.af-body, .af-filters, .af-results) {
+    padding: 12px;
+  }
+  .af .af-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .af-section {
+    padding: 12px;
+  }
+  .af .af-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .af .af-line {
+    gap: 7px;
+  }
+  .af .af-filters .af-line {
+    grid-column: 1/-1;
+  }
+  .af .af-rule > div {
+    width: 100%;
+  }
+  .af .af-rule {
+    padding-inline: 0;
+  }
+  .af .af-value {
+    max-width: 100%;
+  }
+  .af .act {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+}
+
+.af-empty .af-line {
+  justify-content: center;
+}

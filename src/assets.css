@@ -1,0 +1,446 @@
+.as-page,
+.as-dialog {
+  --as-ink: #4940b6;
+  --as-paper: #f5f5ff;
+  --as-danger: #ae3344;
+  --as-muted: #606a83;
+}
+.as-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.as-stats button {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: white;
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  padding: 17px 19px;
+  min-width: 0;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.as-stats button:hover,
+.as-switch button:hover {
+  background: #fafaff;
+}
+.as-stats button[aria-pressed='true'],
+.as-switch button[aria-pressed='true'] {
+  background: var(--as-paper);
+  border-color: #9286ed;
+  color: var(--as-ink);
+}
+.as-stats span,
+.as-caption,
+.as-buttons,
+.as-holder,
+.as-holder span,
+.as-timeline h3,
+.as-switch,
+.as-caption button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.as-stats span {
+  font-size: 13px;
+  color: var(--as-muted);
+  font-weight: 500;
+}
+.as-stats svg {
+  color: var(--as-ink);
+}
+.as-stats button:nth-child(3) svg,
+.as-page .as-danger,
+.as-dialog .as-danger {
+  color: var(--as-danger);
+}
+.as-stats button:nth-child(4) svg,
+.as-page .as-ok,
+.as-dialog .as-ok {
+  color: #11745d;
+}
+.as-stats strong {
+  font-size: 25px;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.as-switch {
+  padding: 15px 18px 0;
+  flex-wrap: wrap;
+}
+.as-switch button {
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  color: var(--as-muted);
+  border: 1px solid transparent;
+}
+.as-switch button[aria-pressed='true'] {
+  font-weight: 600;
+}
+.as-switch .as-danger {
+  margin-left: auto;
+}
+.as-page .tools {
+  flex-wrap: wrap;
+}
+.as-caption {
+  font-size: 12px;
+  color: var(--as-muted);
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.6;
+}
+.as-caption button {
+  flex-shrink: 0;
+}
+.as-page .as-more {
+  font-size: 13px;
+  color: var(--as-muted);
+}
+.as-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  align-items: flex-start;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 1.45;
+}
+.as-page td .as-stack {
+  max-width: 225px;
+}
+.as-stack b {
+  font-weight: 600;
+}
+.as-stack small,
+.as-timeline small,
+.as-timeline p {
+  color: var(--as-muted);
+  font-size: 12px;
+}
+.as-code {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12px;
+}
+.as-stack .as-warn {
+  color: #8d5a05;
+}
+.as-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+  background: #eef0f5;
+  color: #515973;
+}
+.as-badge.violet {
+  background: #eeebff;
+  color: var(--as-ink);
+}
+.as-badge.yellow {
+  background: #fff1d9;
+  color: #875500;
+}
+.as-badge.red {
+  background: #ffe9ee;
+  color: var(--as-danger);
+}
+.as-page .as-row {
+  gap: 10px;
+}
+.as-page .as-row button {
+  min-height: 36px;
+  white-space: nowrap;
+}
+.as-dialog.editor {
+  width: min(660px, 94vw);
+}
+.as-dialog :is(.fields > *, .fields select, .fields input, .fields textarea, .as-id span) {
+  min-width: 0;
+  max-width: 100%;
+}
+.as-dialog .fields {
+  gap: 15px;
+  overscroll-behavior: contain;
+}
+.as-id {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  background: var(--as-paper);
+  border-radius: 13px;
+  padding: 17px;
+  align-items: center;
+}
+.as-id > svg {
+  color: var(--as-ink);
+}
+.as-id .as-stack b {
+  font-size: 16px;
+}
+.as-holder,
+.as-buttons {
+  flex-wrap: wrap;
+}
+.as-holder {
+  font-size: 13px;
+  color: var(--as-muted);
+  gap: 8px 14px;
+  overflow-wrap: anywhere;
+}
+.as-holder span {
+  gap: 4px;
+  min-width: 0;
+}
+.as-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin: 0;
+}
+.as-facts dt {
+  font-size: 12px;
+  color: var(--as-muted);
+}
+.as-facts dd {
+  margin: 3px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.as-dialog .fields .as-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+  padding: 13px;
+  border-radius: 10px;
+  background: #f5f7fc;
+  line-height: 1.6;
+}
+.as-dialog .as-confirm input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  margin: 2px 0 0;
+}
+.as-timeline {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  overflow-wrap: anywhere;
+}
+.as-timeline h3 {
+  font-size: 14px;
+  margin: 0 0 10px;
+}
+.as-timeline ol {
+  margin: 0;
+  padding: 4px 0 0 8px;
+  list-style: none;
+}
+.as-timeline li {
+  position: relative;
+  border-left: 1px solid #dadcf0;
+  padding: 0 0 16px 17px;
+}
+.as-timeline li:last-child {
+  border-color: transparent;
+  padding-bottom: 0;
+}
+.as-timeline li::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #9189cb;
+  box-shadow: 0 0 0 3px #f4f2ff;
+}
+.as-timeline li:first-child::before {
+  background: var(--violet);
+}
+.as-timeline li > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 3px 10px;
+}
+.as-timeline b {
+  font-size: 13px;
+}
+.as-timeline time {
+  font-size: 12px;
+  color: var(--as-muted);
+  font-variant-numeric: tabular-nums;
+}
+.as-timeline p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+.as-timeline .as-note {
+  background: #f6f7fa;
+  padding: 8px 11px;
+  color: var(--ink);
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+.as-dialog .editor footer {
+  flex-wrap: wrap;
+}
+@media (max-width: 1000px) {
+  .as-stats {
+    gap: 8px;
+  }
+  .as-stats button {
+    padding: 12px;
+  }
+  .as-stats span {
+    font-size: 12px;
+    gap: 5px;
+  }
+}
+@media (max-width: 760px) {
+  .as-stats {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .as-stats button {
+    grid-column: span 2;
+    padding: 11px 8px;
+    gap: 4px;
+    border-radius: 12px;
+  }
+  .as-stats button:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+  .as-stats strong {
+    font-size: 21px;
+  }
+  .as-stats span {
+    gap: 4px;
+  }
+  .as-stats svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+  .as-switch {
+    padding: 12px 12px 0;
+    gap: 4px;
+  }
+  .as-switch button {
+    min-height: 40px;
+    font-size: 12px;
+    padding: 7px 8px;
+  }
+  .as-switch .as-danger {
+    margin-left: 0;
+  }
+  .as-page .tools,
+  .as-caption {
+    padding: 12px;
+  }
+  .as-page .tools select {
+    flex: 1 1 40%;
+    min-width: 0;
+  }
+  .as-page .tools .query {
+    flex: 1 0 100%;
+    min-width: 0;
+  }
+  .as-page .tools .datepick {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .as-page .tools .datepick input {
+    min-width: 0;
+    flex: 1 1 40%;
+    width: 0;
+  }
+  .as-page .as-row button,
+  .as-buttons button {
+    min-height: 42px;
+  }
+  .as-page .as-row {
+    grid-column: 1/-1;
+  }
+  .as-dialog .fields {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+    gap: 13px;
+  }
+  .as-id {
+    padding: 13px;
+    gap: 10px;
+  }
+  .as-id .as-stack b {
+    font-size: 15px;
+  }
+  .as-id > svg {
+    width: 21px;
+  }
+  .as-dialog .as-buttons .act {
+    padding: 8px 12px;
+  }
+  .as-dialog.editor footer {
+    padding: 12px;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .as-dialog.editor footer .act {
+    padding: 8px 10px;
+    font-size: 13px;
+    min-height: 42px;
+  }
+  .as-dialog .as-confirm {
+    font-size: 13px;
+  }
+  .as-facts {
+    gap: 10px;
+  }
+  .as-timeline time {
+    font-size: 11px;
+  }
+}
+.as-batch-title {
+  font-size: 14px;
+  margin: 15px 0 4px;
+}
+.as-dialog .qh-row-list table {
+  min-width: 0;
+}
+.as-dialog .qh-row-list td .as-stack {
+  max-width: 138px;
+}
+.as-dialog .qh-row-list :is(td, th) {
+  padding: 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.as-page .as-caption .act {
+  font-size: 13px;
+}
+@media (min-width: 761px) {
+  .as-page .tools .query input {
+    width: 228px;
+  }
+}
+.as-help {
+  font-size: 13px;
+  color: var(--as-muted);
+  line-height: 1.65;
+}

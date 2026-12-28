@@ -1,0 +1,6 @@
+{"mode":"legacy","rows":19000,"totals":0,"bytes":2402081,"gzip":511525,"p50":98.69,"p95":104.78}
+{"mode":"day","rows":500,"totals":0,"bytes":195602,"gzip":21061,"p50":4.85,"p95":5.4}
+{"mode":"week","rows":3500,"totals":0,"bytes":390314,"gzip":97631,"p50":9.47,"p95":10.1}
+{"mode":"month","rows":0,"totals":500,"bytes":228626,"gzip":8806,"p50":56.71,"p95":61.62}
+{"mode":"detail","rows":31,"totals":0,"bytes":140380,"gzip":7730,"p50":1.95,"p95":2.26}
+{"mode":"swap","rows":31,"totals":0,"bytes":140343,"gzip":7716,"p50":2.01,"p95":2.86}

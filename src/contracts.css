@@ -1,0 +1,160 @@
+.ct-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 6px;
+  padding: 9px;
+  margin-bottom: 16px;
+}
+.ct-tabs button {
+  font-size: 13px;
+  border-radius: 10px;
+  color: var(--dim);
+  text-align: left;
+  padding: 10px 16px;
+}
+.ct-tabs button b {
+  display: block;
+  font-size: 23px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ct-tabs button:hover,
+.ct-tabs button[aria-pressed='true'] {
+  color: #5143ba;
+  background: #f2f0ff;
+}
+.ct-tabs button[aria-pressed='true'] b {
+  color: #5143ba;
+}
+.ct-sub {
+  font-size: 12px;
+  color: var(--dim);
+  padding: 0 20px 16px;
+}
+.ct-primary {
+  font-size: 13px;
+  max-width: 180px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ct-primary small,
+.ct-log small {
+  display: block;
+  font-size: 12px;
+  color: var(--dim);
+}
+.ct-primary .ct-soon {
+  color: #985312;
+}
+.ct-intro,
+.ct-links,
+.ct-log,
+.ct-note {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.ct-intro {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.ct-intro > div,
+.ct-links,
+.ct-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ct-intro p,
+.ct-log p,
+.ct-note {
+  margin: 6px 0 0;
+  color: #505873;
+  font-size: 13px;
+}
+.ct-intro .ct-note,
+.ct-log section {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.ct-log summary,
+.ct-links button {
+  color: #5546c4;
+  cursor: pointer;
+}
+.ct-links button {
+  text-align: left;
+  min-height: 32px;
+}
+.ct-links svg {
+  vertical-align: middle;
+}
+.ct-editor .ct-danger {
+  color: #b12a40;
+}
+.ct-editor button.act.primary.ct-confirm {
+  background: #b12a40;
+  border-color: #b12a40;
+}
+.ct-editor .fields input:not([type='checkbox']),
+.ct-editor .fields select {
+  min-width: 0;
+  max-width: 100%;
+}
+.ct-editor .fields textarea {
+  resize: vertical;
+}
+@media (max-width: 740px) {
+  .ct-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ct-tabs button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .ct-tabs button b {
+    font-size: 19px;
+  }
+  .ct-editor .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ct-ledger .tools select,
+  .ct-ledger .tools .act {
+    flex: 1;
+  }
+  .ct-editor .ct-links button {
+    min-height: 44px;
+  }
+  .ct-ledger .tools .query {
+    flex-basis: 100%;
+  }
+  .ct-primary {
+    max-width: none;
+  }
+}
+.ct-ledger .buttons .act:has(.ct-export) {
+  gap: 0;
+}
+.ct-ledger .buttons .act:has(.ct-export) svg {
+  margin-right: 6px;
+}
+@media (max-width: 740px) {
+  .ct-ledger .ct-export {
+    display: none;
+  }
+  .ct-ledger .buttons {
+    gap: 6px;
+  }
+  .ct-ledger .buttons .act {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .ct-ledger .ct-admin-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ct-ledger .ct-admin-tabs button {
+    padding-inline: 5px;
+  }
+}

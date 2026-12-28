@@ -1,0 +1,10 @@
+.metricrow.dir-metrics{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1090px){.metricrow.dir-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:530px){.metricrow.dir-metrics{gap:8px}.metricrow.dir-metrics button{padding:12px 10px;font-size:12px}.metricrow.dir-metrics button b{font-size:19px}}
+
+.directory-presets{display:flex;gap:8px;flex-wrap:wrap}
+.directory-check{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px;border:1px solid var(--line);border-radius:12px;padding:12px 15px}
+.directory-check legend{padding:0 6px 0 4px;color:var(--dim)}
+.fields .directory-check label{display:flex;flex-direction:row;align-items:center;gap:8px;min-height:36px;font-size:13px}
+.fields .directory-check input[type="checkbox"]{width:16px;height:16px;margin:0}
+@media(max-width:600px){.directory-check{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:6px}}

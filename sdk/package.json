@@ -1,0 +1,31 @@
+{
+  "name": "@qinghe/hr-sdk",
+  "version": "1.6.0",
+  "description": "青禾人事开放接口 v1 的服务端 JavaScript 客户端，含 TypeScript 类型",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "example.ts",
+    "example.mjs",
+    "erp.mjs",
+    "transfer.mjs",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test client.test.mjs",
+    "smoke": "node smoke.mjs"
+  },
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,251 @@
+.sv-page .sv-note {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  background: #f6f6ff;
+  border: 1px solid #e4e1ff;
+}
+.sv-note svg {
+  color: #5944c8;
+  flex: none;
+}
+.sv-page .sv-note b {
+  font-size: 15px;
+}
+.sv-page .sv-note p,
+.sv-modal .sv-muted,
+.sv-modal .sv-info p,
+.sv-modal .sv-summary p,
+.sv-modal .sv-results p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #586179;
+  margin: 5px 0 0;
+}
+.sv-title {
+  display: grid;
+  gap: 4px;
+  white-space: normal;
+  max-width: 300px;
+  overflow-wrap: anywhere;
+}
+.sv-title small {
+  color: var(--dim);
+}
+.sv-modal.editor {
+  width: min(650px, 94vw);
+}
+.sv-modal .fields > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.sv-modal .sv-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.sv-modal .sv-pair label,
+.sv-modal .sv-pair select {
+  min-width: 0;
+}
+.sv-modal .sv-summary {
+  padding: 12px 14px;
+  background: #f4f4ff;
+  border-radius: 12px;
+  color: #3d3590;
+}
+.sv-pair + .sv-summary {
+  margin-top: 14px;
+}
+.sv-summary.sv-warn {
+  background: #fff7e8;
+  color: #884605;
+}
+.sv-summary b,
+.sv-results > b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.sv-summary p:first-child {
+  margin-top: 0;
+}
+.sv-actions,
+.sv-presets {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px 0;
+}
+.sv-presets button {
+  background: #f4f6fa;
+  color: #48536a;
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 8px;
+}
+.sv-presets button[aria-pressed='true'] {
+  background: #e9e6ff;
+  color: #4c36b5;
+  font-weight: 600;
+}
+.sv-bank label.check {
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  gap: 12px;
+}
+.sv-bank label.check input {
+  flex: none;
+  accent-color: #6046d9;
+}
+.sv-modal .sv-info > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.sv-info b {
+  font-size: 17px;
+}
+.sv-info .pill {
+  flex: none;
+}
+.sv-progress {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0;
+  color: #493bb5;
+}
+.sv-progress progress {
+  flex: 1;
+  min-width: 0;
+  height: 9px;
+  accent-color: #6046d9;
+}
+.sv-question {
+  border: none;
+  margin: 0 0 20px;
+  padding: 0;
+  min-width: 0;
+}
+.sv-question legend {
+  font-weight: 600;
+  margin-bottom: 9px;
+}
+.sv-question > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.sv-modal .sv-question label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 9px 4px;
+  border-radius: 9px;
+  border: 1px solid #d8deea;
+  color: #404964;
+  min-height: 42px;
+}
+.sv-modal .sv-question label.chosen {
+  border-color: #6046d9;
+  background: #f2efff;
+  color: #4736a4;
+}
+.sv-modal .sv-question input[type='radio'] {
+  width: 15px;
+  height: 15px;
+  min-height: 0;
+  margin: 0;
+  accent-color: #6046d9;
+  padding: 0;
+}
+.sv-question label:focus-within {
+  outline: 2px solid #493caf;
+  outline-offset: 1px;
+}
+.sv-summary + .sv-results {
+  margin-top: 16px;
+}
+.sv-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+  padding: 14px 0;
+}
+.sv-item:first-of-type {
+  margin-top: 14px;
+}
+.sv-item > span:first-child {
+  flex: 1;
+}
+.sv-item strong {
+  color: #433699;
+  text-align: right;
+  min-width: 42px;
+}
+.sv-item small {
+  color: #646e83;
+  font-size: 12px;
+}
+.sv-track {
+  width: 28%;
+  height: 8px;
+  background: #eeeefa;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.sv-track i {
+  display: block;
+  height: 100%;
+  background: #7062da;
+  border-radius: 4px;
+}
+.sv-modal footer {
+  flex-wrap: wrap;
+}
+@media (max-width: 650px) {
+  .sv-modal .sv-pair {
+    grid-template-columns: 1fr;
+  }
+  .sv-question > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sv-modal.editor footer {
+    gap: 6px;
+  }
+  .sv-modal.editor footer button.act {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+  .sv-modal .sv-question label {
+    justify-content: flex-start;
+    padding-left: 10px;
+  }
+  .sv-presets button {
+    flex: 1 0 40%;
+  }
+  .sv-page .sv-note {
+    padding: 14px;
+  }
+  .sv-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px;
+  }
+  .sv-item > span:first-child {
+    grid-column: 1/-1;
+  }
+  .sv-track {
+    width: 100%;
+  }
+}

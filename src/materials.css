@@ -1,0 +1,266 @@
+.mt-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(234px, 25%);
+  align-items: center;
+  gap: 24px;
+  padding: 19px 22px;
+  margin-bottom: 18px;
+}
+.mt-intro > div:first-child {
+  display: flex;
+  gap: 10px;
+  font-size: 15px;
+}
+.mt-intro svg,
+.mt-files svg {
+  color: #5e48cb;
+  flex: none;
+}
+.mt-intro p,
+.mt-dialog p,
+.mt-dialog small,
+.mt-cap small,
+.mt-title small {
+  color: #5d647b;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 4px 0 0;
+}
+.mt-title {
+  display: grid;
+  max-width: 260px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.mt-cap {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+.mt-cap progress {
+  width: 100%;
+  height: 8px;
+  accent-color: #6550cd;
+}
+.mt-cap small {
+  margin: 0;
+  font-size: 12px;
+}
+.mt-dialog.editor {
+  width: min(620px, 94vw);
+}
+.mt-dialog .fields > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.mt-dialog .mt-tip,
+.mt-dialog .mt-identity {
+  border-radius: 11px;
+  padding: 12px 14px;
+  background: #f3f5fa;
+}
+.mt-dialog .mt-tip {
+  font-size: 13px;
+  background: #fff6e8;
+  color: #80470a;
+}
+.mt-dialog .mt-identity b {
+  font-size: 16px;
+  margin-right: 6px;
+}
+.mt-identity .mt-cap {
+  margin-top: 10px;
+}
+.mt-dialog label > input[type='file'] {
+  height: auto;
+  padding: 10px;
+  background: #f9f9ff;
+}
+.mt-dialog input[type='file']::file-selector-button {
+  background: #eae6ff;
+  color: #473699;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+.mt-dialog .fields label input,
+.mt-dialog .fields select,
+.mt-dialog .fields textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+.mt-files > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.mt-files > div > div {
+  flex: 1;
+  min-width: 0;
+}
+.mt-dialog small {
+  display: block;
+}
+.mt-files .act {
+  flex: none;
+}
+.mt-history > div {
+  margin-top: 11px;
+  padding-left: 14px;
+  border-left: 3px solid #d5cef8;
+}
+.mt-history > div b {
+  font-size: 13px;
+}
+.mt-history p {
+  color: #393f56;
+  white-space: pre-wrap;
+}
+.mt-dialog .mt-maintain summary {
+  cursor: pointer;
+  min-height: 34px;
+  font-size: 13px;
+  color: #9a3045;
+}
+.mt-maintain button {
+  margin-top: 8px;
+  color: #9a3045;
+}
+.mt-dialog .mt-danger {
+  background: #ad3243;
+  color: white;
+}
+.mt-dialog footer {
+  flex-wrap: wrap;
+}
+@media (max-width: 720px) {
+  .mt-intro {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px;
+  }
+  .mt-page .tools select {
+    min-width: 0;
+    flex: 1;
+  }
+  .mt-dialog.editor footer {
+    gap: 6px;
+  }
+  .mt-dialog.editor footer button.act {
+    padding-inline: 10px;
+    font-size: 13px;
+  }
+  .mt-files > div {
+    gap: 6px;
+  }
+  .mt-files .act {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .mt-files small {
+    font-size: 12px;
+  }
+  .mt-title {
+    text-align: right;
+  }
+}
+
+.mt-cap-footer,
+.mt-cap-footer button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.mt-cap-footer {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.mt-cap-footer button {
+  min-height: 32px;
+  color: #513bbe;
+  font-weight: 600;
+}
+.mt-cap-footer button:hover {
+  text-decoration: underline;
+}
+.mt-cap-footer button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.mt-estimate {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  margin-top: -10px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.mt-inputs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.mt-inputs label {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  font-size: 13px;
+}
+.mt-inputs input {
+  width: 100%;
+  font-size: 15px;
+}
+.mt-inputs span {
+  color: #9a3045;
+}
+.mt-forecast {
+  padding: 12px 14px;
+  margin: 12px 0 8px;
+  border-radius: 9px;
+  color: #09604b;
+  background: #eaf8f4;
+  line-height: 1.6;
+}
+.mt-forecast.mt-short {
+  color: #7a4104;
+  background: #fff6e8;
+}
+.mt-forecast p {
+  color: #454d63;
+  margin: 2px 0 0;
+  text-wrap: pretty;
+}
+.mt-forecast .mt-advice {
+  color: inherit;
+  font-weight: 600;
+}
+@media (max-width: 720px) {
+  .mt-estimate {
+    margin-top: 0;
+  }
+  .mt-cap-footer button {
+    min-height: 40px;
+  }
+  .mt-inputs {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .mt-inputs label {
+    grid-template-columns: minmax(0, 1fr) 38%;
+    align-items: center;
+  }
+  .mt-inputs input {
+    font-size: 16px;
+    height: 42px;
+  }
+  .mt-inputs span {
+    grid-column: 1 / -1;
+  }
+}

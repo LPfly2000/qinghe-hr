@@ -1,0 +1,260 @@
+.ld {
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.ld h2 {
+  font-size: 16px;
+  margin: 0;
+}
+.ld .workhead p,
+.ld p,
+.ld small,
+.ld-cell small {
+  color: #586580;
+}
+.ld p {
+  margin: 7px 0;
+}
+.ld-flex,
+.ld-tabs,
+.ld-pick,
+.ld-choice,
+.ld-pick label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ld-flex,
+.ld-tabs,
+.ld-pick {
+  flex-wrap: wrap;
+}
+.ld-flex {
+  justify-content: space-between;
+}
+.ld-block {
+  margin-bottom: 16px;
+  padding: 18px 20px;
+}
+.ld-block > .buttons,
+.ld-block > .ld-figures {
+  margin: 10px 0;
+}
+.ld summary {
+  cursor: pointer;
+  min-height: 24px;
+  font-weight: 550;
+  color: #5746b1;
+}
+.ld-tabs {
+  background: #e8ebf6;
+  padding: 4px;
+  gap: 4px;
+  border-radius: 11px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 14px;
+}
+.ld-tabs .act {
+  border: 0;
+  color: #46506f;
+  background: none;
+  transition: none;
+}
+.ld-tabs .act[aria-pressed='true'] {
+  background: #fff;
+  box-shadow: 0 2px 5px #27306d16;
+  color: #5541be;
+}
+.ld-alert,
+.ld-ready,
+.ld-context {
+  background: #f1efff;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  color: #5040a6;
+}
+.ld .ld-ready {
+  color: #126640;
+  background: #e3f6ed;
+}
+.ld-ready summary {
+  color: inherit;
+}
+.ld .ld-warn {
+  color: #854c0a;
+}
+.ld .ld-error {
+  color: #ab2633;
+}
+.ld-alert.ld-error {
+  background: #feeef1;
+}
+.ld-figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 12px;
+  padding: 14px 20px;
+  background: #f5f7fc;
+  color: #4c5976;
+}
+.ld-block .ld-figures {
+  border-radius: 10px;
+}
+.ld-figures strong {
+  display: block;
+  color: #293653;
+  font-size: 18px;
+}
+.ld-figures div:first-child strong {
+  color: #5a44bc;
+}
+.ld .ld-foot,
+.ld .ld-intro,
+.ld-pick {
+  padding: 13px 20px;
+  margin: 0;
+}
+.ld .ld-foot {
+  font-size: 12px;
+}
+.ld-pick {
+  gap: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.ld-pick button {
+  margin-left: auto;
+}
+.ld input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  vertical-align: middle;
+  cursor: pointer;
+}
+.ld .ld-cell {
+  display: block;
+  min-width: 76px;
+  max-width: 200px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.ld-cell small {
+  display: block;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.ld-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+.ld-fields input,
+.ld-confirm textarea {
+  display: block;
+  font-size: 14px;
+  width: 100%;
+  min-width: 0;
+  margin-top: 4px;
+}
+.ld select {
+  font-size: 13px;
+  max-width: 100%;
+  min-height: 36px;
+}
+.ld-confirm textarea {
+  resize: vertical;
+}
+.ld-confirm label {
+  margin: 12px 0;
+}
+.ld-import {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+.ld-import input[type='file'] {
+  font-size: 13px;
+  max-width: 100%;
+}
+.ld input.ld-days {
+  font-size: 13px;
+  width: 100px;
+  max-width: 100%;
+  height: 36px;
+}
+@media (max-width: 760px) {
+  .ld .ld-top {
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+  .ld-top:not(.ld-detail-heading) p {
+    display: none;
+  }
+  .ld-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
+  .ld .ld-tabs .act {
+    padding-inline: 5px;
+    min-width: 0;
+  }
+  .ld .ld-filters,
+  .ld-pick {
+    gap: 8px;
+    padding: 10px;
+  }
+  .ld-filters select,
+  .ld-filters .act {
+    flex: 1 0 29%;
+    padding-inline: 6px;
+    min-width: 0;
+  }
+  .ld .ld-foot,
+  .ld .ld-intro,
+  .ld-block {
+    padding: 12px;
+  }
+  .ld-figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    padding: 10px 13px;
+  }
+  .ld-figures strong {
+    font-size: 16px;
+  }
+  .ld .ld-cell {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .ld input[type='checkbox'] {
+    height: 24px;
+    width: 24px;
+  }
+  .ld .ld-days,
+  .ld select,
+  .ld-fields input {
+    min-height: 42px;
+  }
+  .ld .ld-ready,
+  .ld-alert,
+  .ld-context {
+    padding: 8px 12px;
+  }
+  .ld .buttons {
+    gap: 7px;
+  }
+  .ld .act {
+    padding-inline: 10px;
+  }
+  .ld .buttons .link {
+    white-space: normal;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+}

@@ -1,0 +1,19 @@
+.editor.designer{width:min(700px,calc(100vw - 30px))}
+.designer-start,.designer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.designer-start select{flex:1;min-width:0}
+.designer-start .act{flex-shrink:0}
+.designer-start input[hidden]{display:none}
+.designer-field{display:grid;grid-template-columns:minmax(120px,2fr) minmax(100px,1fr) 70px 48px;gap:11px;align-items:center;background:#f6f7fc;border-radius:11px;padding:12px}
+.designer-field input,.designer-field select{min-width:0}
+.designer .fields .designer-required{display:flex;flex-direction:row;align-items:center;gap:6px}
+.designer .fields .designer-required input[type=checkbox]{margin:0;height:17px;width:17px}
+.designer-versions summary{display:flex;align-items:center;gap:7px;color:var(--focus);cursor:pointer;padding:6px 0}
+.designer-preview{background:#f6f7fc;color:var(--dim);padding:14px;border-radius:12px;margin-top:10px;overflow-wrap:anywhere}
+.designer-preview p{margin:6px 0}
+.designer-preview ul{padding-left:16px}
+@media(max-width:560px){
+ .designer-field{grid-template-columns:1fr 1fr;padding:12px;gap:8px}
+ .designer-field>.link{text-align:right;min-height:36px}
+ .designer .fields .designer-required{min-height:36px}
+ .designer .fields{gap:13px}
+}

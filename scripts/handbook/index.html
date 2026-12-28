@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="../icon.svg" />
+    <link rel="stylesheet" href="reader.css" />
+    <title>青禾人事 · 使用手册</title>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a href="#首次启用" class="brand"><img src="../icon.svg" alt="" /> 青禾人事 <span>使用手册</span></a>
+        <button id="menu" aria-controls="sidebar" aria-expanded="false">目录与搜索</button>
+        <button id="print">打印本章</button>
+      </div>
+    </header>
+    <div class="layout">
+      <nav id="sidebar" aria-label="手册目录">
+        <div class="finder">
+          <input
+            type="search"
+            id="search"
+            placeholder="搜索操作或问题"
+            aria-label="搜索手册"
+            maxlength="64"
+          /><span id="results" role="status"></span>
+        </div>
+        <div id="chapters"></div>
+      </nav>
+      <main>
+        <div id="crumb"></div>
+        <article id="article" tabindex="-1"></article>
+        <footer><a id="prev"></a><a id="next"></a></footer>
+        <div class="footnote">
+          青禾人事 2.0　·　手册只检索本地说明。示例使用虚构资料，实际办理以当前企业配置和账号权限为准。
+        </div>
+      </main>
+      <aside id="aside" aria-label="章节索引">
+        <div>本章内容</div>
+        <nav id="toc" aria-label="本章内容"></nav>
+      </aside>
+    </div>
+    <dialog aria-labelledby="picture-title">
+      <div class="picture-bar">
+        <strong id="picture-title">查看界面</strong><a href="#" target="_blank" rel="noopener noreferrer" id="original">看原图</a><button id="dismiss">关闭</button>
+      </div>
+      <img alt="" id="picture" />
+    </dialog>
+    <!-- PAGES -->
+    <script src="reader.js"></script>
+  </body>
+</html>

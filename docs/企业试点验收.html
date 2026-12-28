@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>青禾人事 · 企业试点验收册</title>
+    <style>
+      :root {
+        --ink: #1c2742;
+        --sub: #506079;
+        --line: #dce3ee;
+        --violet: #5144ca;
+        --slate: #f3f6fc;
+        --done: #096145;
+        --warn: #98440b;
+        font:
+          15px/1.7 system-ui,
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif;
+        color: var(--ink);
+        background: var(--slate);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body,
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      button,
+      select,
+      input {
+        font: inherit;
+        color: inherit;
+        max-width: 100%;
+        min-height: 42px;
+        background: white;
+        border: 1px solid #9ba8bb;
+        border-radius: 9px;
+        padding: 6px 14px;
+      }
+      button,
+      select {
+        cursor: pointer;
+      }
+      button:hover {
+        background: #ebeaff;
+      }
+      select {
+        padding-right: 8px;
+      }
+      button:focus-visible,
+      select:focus-visible,
+      input:focus-visible,
+      a:focus-visible {
+        outline: 3px solid #5144ca;
+        outline-offset: 3px;
+      }
+      a {
+        color: var(--violet);
+        font-weight: 600;
+        text-underline-offset: 4px;
+      }
+      .primary {
+        background: var(--violet);
+        color: white;
+        border-color: var(--violet);
+      }
+      .primary:hover {
+        background: #372da1;
+      }
+      .nav {
+        border-bottom: 1px solid var(--line);
+        background: white;
+      }
+      .bar,
+      main {
+        width: min(1170px, 94%);
+        margin: auto;
+      }
+      .bar,
+      .actions,
+      .filters,
+      .meter,
+      .section-title,
+      .caption {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .bar {
+        padding: 13px 0;
+        justify-content: space-between;
+      }
+      .brand {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .mark {
+        height: 31px;
+        width: 31px;
+        background: var(--violet);
+        border-radius: 10px;
+        color: #fff;
+        text-align: center;
+        font-size: 17px;
+        line-height: 31px;
+      }
+      .brand small {
+        padding-left: 14px;
+        border-left: 1px solid var(--line);
+        font-weight: 500;
+      }
+      .actions > * {
+        font-size: 14px;
+      }
+      main {
+        padding: 36px 0 60px;
+      }
+      h1 {
+        line-height: 1.38;
+        font-size: clamp(25px, 3vw, 32px);
+        letter-spacing: -0.025em;
+      }
+      p,
+      small {
+        color: var(--sub);
+      }
+      .intro {
+        max-width: 840px;
+        margin: 10px 0 19px;
+      }
+      .summary {
+        padding: 20px 24px;
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        display: grid;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 30px;
+        align-items: center;
+      }
+      .meter {
+        justify-content: space-between;
+      }
+      .meter b {
+        color: var(--violet);
+        font-size: 20px;
+      }
+      progress {
+        width: 100%;
+        height: 10px;
+        display: block;
+        background: #e2e6f6;
+        border: none;
+        margin: 11px 0 9px;
+        border-radius: 4px;
+        accent-color: var(--violet);
+      }
+      progress::-webkit-progress-bar {
+        background: #e2e6f6;
+        border-radius: 4px;
+      }
+      progress::-webkit-progress-value {
+        background: var(--violet);
+        border-radius: 4px;
+      }
+      .counts {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        font-size: 14px;
+      }
+      .counts span {
+        white-space: nowrap;
+      }
+      .ok {
+        color: var(--done);
+      }
+      .bad {
+        color: var(--warn);
+      }
+      #advice {
+        font-size: 14px;
+      }
+      .filters {
+        margin: 24px 0 14px;
+      }
+      .filters label {
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .filters input {
+        min-width: 100px;
+        width: 230px;
+      }
+      #match {
+        margin-left: auto;
+      }
+      .section-title {
+        justify-content: space-between;
+        margin: 22px 2px 9px;
+      }
+      h2 {
+        font-size: 19px;
+      }
+      .panel {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        overflow: hidden;
+      }
+      article {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 282px;
+        gap: 26px;
+        align-items: center;
+        padding: 21px 24px;
+        border-bottom: 1px solid var(--line);
+        border-left: 4px solid transparent;
+      }
+      article:last-child {
+        border-bottom: none;
+      }
+      article[data-status='1'] {
+        border-left-color: #188366;
+      }
+      article[data-status='2'] {
+        border-left-color: #b05915;
+      }
+      article[data-status='3'] {
+        background: #fafafa;
+      }
+      h3 {
+        font-size: 17px;
+        line-height: 1.55;
+      }
+      .tag,
+      .info {
+        font-size: 12px;
+        font-weight: 650;
+        padding: 1px 8px;
+        border-radius: 6px;
+        background: #edf1fc;
+        color: #334568;
+      }
+      .tag {
+        background: #fcf0e5;
+        color: #883d0e;
+      }
+      .caption {
+        gap: 8px;
+      }
+      .caption small {
+        font-size: 13px;
+      }
+      .case p {
+        margin-top: 7px;
+        font-size: 14px;
+      }
+      .case strong {
+        color: var(--ink);
+        font-weight: 640;
+      }
+      .controls {
+        display: grid;
+        gap: 8px;
+        min-width: 0;
+      }
+      .controls > * {
+        font-size: 14px;
+        width: 100%;
+      }
+      .controls input::placeholder {
+        color: #68748b;
+      }
+      .controls select {
+        font-weight: 640;
+      }
+      .controls input:invalid {
+        border-color: #b9452d;
+      }
+      #notice {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+      #notice:not(:empty) {
+        padding: 10px 14px;
+        background: #e5f4ef;
+        color: #115339;
+        border-radius: 9px;
+        margin-top: 12px;
+      }
+      #notice[data-error='true'] {
+        background: #fff2e7;
+        color: #903707;
+      }
+      footer {
+        margin-top: 24px;
+        font-size: 14px;
+        display: grid;
+        gap: 9px;
+      }
+      .print {
+        display: none;
+      }
+      .empty {
+        padding: 45px 16px;
+        text-align: center;
+        background: white;
+        border-radius: 16px;
+      }
+      .case a {
+        font-size: 13px;
+      }
+      .screen {
+        position: absolute;
+        clip: rect(0 0 0 0);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      @media (max-width: 820px) {
+        main {
+          padding-top: 23px;
+        }
+        .summary {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          padding: 18px;
+        }
+        .counts {
+          gap: 12px;
+        }
+        article {
+          grid-template-columns: 1fr;
+          gap: 12px;
+          padding: 16px;
+        }
+        #match {
+          margin-left: 0;
+        }
+        .filters {
+          align-items: stretch;
+        }
+        .filters label {
+          flex: 1 0 46%;
+          display: grid;
+          gap: 3px;
+        }
+        .filters input,
+        .filters select {
+          width: 100%;
+        }
+        .filters label:nth-child(3) {
+          flex-basis: 100%;
+        }
+        .actions {
+          gap: 7px;
+        }
+        .actions button {
+          padding: 6px 11px;
+        }
+        .brand {
+          gap: 7px;
+        }
+        .brand small {
+          padding-left: 9px;
+        }
+        .controls input,
+        .controls select {
+          font-size: 16px;
+        }
+      }
+      @media print {
+        body,
+        html {
+          background: white;
+          font-size: 11px;
+        }
+        .actions,
+        .filters,
+        #notice,
+        .controls,
+        .case a,
+        footer a {
+          display: none;
+        }
+        .summary {
+          grid-template-columns: 1.3fr 1fr;
+        }
+        .print {
+          display: block;
+          overflow-wrap: anywhere;
+        }
+        .bar,
+        main {
+          width: 100%;
+        }
+        main {
+          padding-top: 14px;
+        }
+        article {
+          grid-template-columns: 3fr 1fr;
+          break-inside: avoid;
+          padding: 10px 6px;
+        }
+        .case p {
+          font-size: 11px;
+        }
+        h3 {
+          font-size: 13px;
+        }
+        .section-title {
+          break-after: avoid;
+        }
+        .panel {
+          overflow: visible;
+        }
+        .summary,
+        .counts,
+        .caption {
+          break-inside: avoid;
+        }
+        .intro {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="bar">
+        <div class="brand">
+          <span aria-hidden="true" class="mark">禾</span>青禾人事 <small>试点验收 · 2.0</small>
+        </div>
+        <div class="actions">
+          <button id="restore">导入记录</button
+          ><input
+            type="file"
+            accept="application/json,.json"
+            hidden
+            id="picker"
+            aria-label="选择记录文件"
+          /><button id="print">打印全部</button><button id="save" class="primary">保存进度</button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <h1>这个部门可以开始试用了吗？</h1>
+      <p class="intro">
+        用虚构资料跑一轮，记录每个场景的结果。关键项需逐一核实，暂不使用的可选模块可以留到下一期。浏览器不会自动保存，关闭前请下载进度。不要填姓名、工资、密码或令牌。
+      </p>
+      <div class="summary">
+        <div>
+          <div class="meter"><strong>试点核验进度</strong><b id="counter"></b></div>
+          <progress max="100" value="0" aria-label="本期通过比例"></progress>
+          <p class="counts" id="counts"></p>
+        </div>
+        <div aria-live="polite">
+          <strong id="gate"></strong>
+          <p id="advice"></p>
+        </div>
+      </div>
+      <p id="notice" role="status"></p>
+      <section class="filters" aria-label="查找验收项">
+        <label
+          >工作范围<select id="section">
+            <option value="">全部范围</option>
+          </select></label
+        >
+        <label
+          >验收状态<select id="state">
+            <option value="">全部状态</option>
+            <option value="key">关键项未通过</option>
+          </select></label
+        >
+        <label>检索<input id="search" type="search" placeholder="如 月结、离职、备份" /></label>
+        <button id="clear">清除筛选</button><small id="match" aria-live="polite"></small>
+      </section>
+      <div id="groups"></div>
+      <footer>
+        <p>
+          所有结论都由试点人员登记。此页仅在本机处理记录，无法代替独立的制度、权限、数据保护和运维审查。页面不会把结果写入青禾业务库。每份记录仅适用于当次配置与验证范围。
+        </p>
+        <p>
+          <a href="../dist/handbook/index.html" target="_blank" rel="noopener">打开随包手册</a>　<a
+            href="迭代总审查.md"
+            >查看开发与审查记录</a
+          >
+        </p>
+      </footer>
+    </main>
+    <script>
+      const data = [
+        [
+          'A',
+          '身份与权限',
+          [
+            [
+              1,
+              '从空白企业启用',
+              '人事',
+              '首次设置独立管理员密码。重启后以同一密码登录，检查模拟账号入口和人员清单。',
+              '只有初始管理员，无演示人员。演示库与企业库互不影响。',
+              '首次启用',
+            ],
+            [
+              1,
+              '换账号后旧窗口不能继续操作',
+              '员工、主管',
+              '在同一浏览器开两页。甲打开工资单和打卡窗口，乙退出并换成另一员工，再切回甲。',
+              '旧窗口的工资、弹窗和编辑状态清空。不能将甲的打卡记到乙名下。',
+              '账号与邀请',
+            ],
+            [
+              1,
+              '审批人回避与接手',
+              '人事、主管',
+              '主管代员工提交后尝试自行审批。另测只有一位审核人的情况。',
+              '提交人与申请对象均回避。有资格的其他人可接手，无人可审时有明确的处理安排。',
+              '审批和假期',
+            ],
+            [
+              1,
+              '授权范围与实际读取',
+              '人事、运维',
+              '拿模拟人员核对员工、同部门主管、其他部门主管和管理员可见的数据。再回查资料读取记录。',
+              '普通账号不能越权。能解释名册、工资、材料和集成密钥的范围。若招聘、财务和运维必须分权，现有管理员范围过大，应记需整改。',
+              '访问核查',
+            ],
+            [
+              1,
+              '共享电脑与离职停用',
+              '人事、运维',
+              '核对退出和空闲超时，测试在另一设备撤销登录，再停用一名有活动令牌的账号。',
+              '旧会话失效。恢复账号后旧密钥仍不能用。共用设备上无前一用户遗留的下载文件。',
+              '账号与邀请',
+            ],
+          ],
+        ],
+        [
+          'B',
+          '招聘与人员流转',
+          [
+            [
+              1,
+              '导入人员和工号核对',
+              '人事',
+              '在同一份名单放入同名不同工号、重复工号、错误日期及现有部门。先预检，修正后导入。',
+              '逐行可定位错误。失败时没有部分写入，成功后按工号核对人数与部门。',
+              '员工导入',
+            ],
+            [
+              0,
+              '最后一个招聘名额',
+              '招聘',
+              '给关联职位留一个名额，使用两个经办窗口尝试分别录用。另查脱离职位的直接建档。',
+              '同一名额不能占用两次。直接建档等路径另行控制，接受该边界后再启用。',
+              '招聘计划',
+            ],
+            [
+              0,
+              '员工补正与审核冲突',
+              '人事、员工',
+              '开放一个自助更正字段。员工提报后修改原档案或撤回，再从审核人的旧页面确认。',
+              '旧申请不会覆盖新值。私有字段不出现在员工的自助或外部查询中。',
+              '档案扩展字段',
+            ],
+            [
+              0,
+              '合同、材料与容量',
+              '人事',
+              '按预计人数、每人份数和补交版本估算。以虚构样件演练退回、补交、归档及查阅。',
+              '确认企业剩余容量和个人配额，主管不能读取同事材料。正式证件存储需另审安全方案。',
+              '人事材料',
+            ],
+            [
+              1,
+              '离职与待处理业务',
+              '人事、主管',
+              '先申请离职日之后的换班、假期或工资，再审批离职。交换提交顺序重测。',
+              '矛盾记录需要先处理或及时失效。离职生效后账号不可登录，原交接有人负责。',
+              '人事协作',
+            ],
+          ],
+        ],
+        [
+          'C',
+          '排班与考勤',
+          [
+            [
+              0,
+              '排班与上岗资格',
+              '主管',
+              '按周期编排白夜班，加入一名资格将在夜班中途到期的人。检查手工换班。',
+              '能看到资格和冲突提示。现场规定要求强制拦截时须另有受控措施。',
+              '考勤迭代',
+            ],
+            [
+              0,
+              '跨月夜班和设备重放',
+              '考勤员',
+              '安排月末夜班，导入次月凌晨的签退。打乱文件顺序并重复导入，另试缺方向的卡。',
+              '按开班日归集，时长与人工复算一致。缺少必要方向时交人工核对。',
+              '考勤迭代',
+            ],
+            [
+              0,
+              '一人同日多段工作',
+              '主管',
+              '取同一天上午在甲线、下午在乙线的真实规则，使用虚构班次核对计时和成本范围。',
+              '只需一个主班可按日核对。若必须逐段分厂、分岗或分摊成本，保留原工时系统并登记差距。',
+              '考勤迭代',
+            ],
+            [
+              0,
+              '半班假与销假',
+              '考勤员、员工',
+              '安排含休息段的班次。员工先请半天假，核对占用、批准、实际打卡，再整单销假。',
+              '余额、已占、已用、实际扣休和工资参考能逐项对上。销假不抹掉实际打卡。',
+              '假期余额',
+            ],
+            [
+              0,
+              '批量审批内容过期',
+              '主管',
+              '选择同类同阶段申请，到另一个窗口先处理其中一项，再提交旧预检。',
+              '整批需重新核对。不得只成功一部分，也不能重复批准。',
+              '审批和假期',
+            ],
+          ],
+        ],
+        [
+          'D',
+          '工资与财务',
+          [
+            [
+              0,
+              '导入变量与计件',
+              '薪酬、人事',
+              '用同一批次编号重试，另测同一工单重复提交、冒用旧单价、退回重报和金额相同但依据变化。',
+              '逐项核到分，重复请求不会重复入薪。计件数量由生产系统或复核人确认。',
+              '计件报工',
+            ],
+            [
+              0,
+              '制单与复核分开',
+              '薪酬、复核人',
+              '启用双人核薪。制单人自行发布，再由另一人复核。期间改动一项薪酬依据。',
+              '制单人不能自审。依据变化后旧预览失效，核对说明与制单人员记录正确。',
+              '薪酬与月结',
+            ],
+            [
+              0,
+              '连续两个月平行核算',
+              '财务',
+              '和原系统分别计算同两个月，比较人头、逐人逐项金额、补发、离职、社保及计件。',
+              '每份差额有可复核的依据。总金额相同也要核组成项目。未解释的差额须先查清。',
+              '工资变量导入',
+            ],
+            [
+              0,
+              '发布、反馈、锁月和重开',
+              '薪酬、员工',
+              '对未发布与已发布工资分别测试查看、提出疑问、回应和更正。锁月后再补录。',
+              '员工仅看到本人已发内容。旧记录可追溯，锁月后不能直接改写，重开有依据。',
+              '薪酬与月结',
+            ],
+            [
+              0,
+              '实际支付与外部回执',
+              '财务',
+              '用模拟银行退回记录及一笔已审批报销核对财务系统。明确银行代发、税费和社保的经办方。',
+              '工资单发布与款项到账分开记录。申报和付款由外部系统负责，有人核对结果。',
+              '费用报销',
+            ],
+          ],
+        ],
+        [
+          'E',
+          '人才与员工体验',
+          [
+            [
+              0,
+              '目标、自评和成绩复核',
+              '员工、主管',
+              '考核权重先设为 90%，再补齐。员工自评、主管评分发布、员工提出异议，主管改分。',
+              '未完整评分不误报最终分数。成绩变化后重新确认，员工不能读未发布的周期草稿。',
+              '绩效复核与验收',
+            ],
+            [
+              0,
+              '晋升材料和生效日',
+              '主管、人事',
+              '引用考核材料提名，换部门或解冻材料后再尝试用旧表单评审。确认生效前后的职级。',
+              '过期依据需复核。推荐与批准分开，档案、职级、生效日与历史可核对。',
+              '晋升推荐',
+            ],
+            [
+              0,
+              '规则助手的权限',
+              '员工、主管',
+              '询问个人排班、假期、工资状态和制度。改用员工账号查询团队信息，核对自建规则。',
+              '结果能回到来源，超出权限的资料不返回，助手不会代替人作决定或提交审批。',
+              '智能助手',
+            ],
+            [
+              0,
+              '小样本员工调研',
+              '人事',
+              '选择最小展示门槛。让部分模拟员工跳过同一题，再结束调研并查看各题结果。',
+              '样本不足的题目不显示精确结果。管理方不索取个人回答，也不借重复分组推断身份。',
+              '员工调研',
+            ],
+            [
+              1,
+              '首次使用与移动设备',
+              '员工、主管',
+              '让实际试点人员用单位常用设备独立完成激活、查询、申请与退出，记录卡住的位置。',
+              '真机上看得清、点得到，网络中断后可检查是否已提交。低端机和共享设备单独确认。',
+              '员工服务',
+            ],
+          ],
+        ],
+        [
+          'F',
+          '集成与恢复',
+          [
+            [
+              0,
+              '只读数据交接',
+              '开发、数据接收人',
+              '用专用只读令牌预览，修改一行后尝试导出，再重新预览并将新包离线核验。',
+              '旧预览失效。交接数据限于授权范围，接收方不需要密钥。核验值单独传递。',
+              '开放接口',
+            ],
+            [
+              0,
+              '事件断点与重试',
+              '开发',
+              '模拟处理成功但回执丢失、密钥撤销和超出留存窗口。核对业务侧去重。',
+              '消费端能重放和去重。超出窗口有全量核对方案，密钥失效不会继续读。',
+              '开放接口',
+            ],
+            [
+              1,
+              '备份、恢复和回退',
+              '运维、人事',
+              '在线备份后校验，在另一环境恢复。核对名册、考勤、工资和材料。再用未校验副本演练拒绝上线。',
+              '记录实际恢复耗时和可接受数据差距。旧会话、接口密钥和邀请不可沿用。原库和备份仍可用。',
+              '存储运维',
+            ],
+            [
+              1,
+              '数据保护与保留责任',
+              '负责人、运维',
+              '核对独立持久路径、磁盘与离线备份保护、下载目录、HTTPS、离职账号、保留期限和销毁记录。',
+              '每项有明确责任人。默认本机明文库不能直接作对外生产部署。',
+              '存储运维',
+            ],
+            [
+              1,
+              '交班峰值与故障处置',
+              '运维、业务负责人',
+              '模拟预计同时登录人数和高峰读写。演练重复提交、网络中断、磁盘不足与恢复，核对停用和回退安排。',
+              '以企业接受的响应时间、错误率和恢复时间验收。500 人样本不能替代实际并发压测。',
+              '存储运维',
+            ],
+          ],
+        ],
+      ]
+      const $ = (id) => document.getElementById(id),
+        all = [],
+        labels = ['待验证', '通过', '需整改', '本期不启用'],
+        format = 'qinghe-pilot-2.0.0/v1'
+      function make(tag, text, cls) {
+        const e = document.createElement(tag)
+        if (text !== undefined) e.textContent = text
+        if (cls) e.className = cls
+        return e
+      }
+      function option(e, label, value) {
+        const x = make('option', label)
+        x.value = value
+        e.append(x)
+      }
+      labels.forEach((s, i) => option($('state'), s, i))
+      let dirty = false,
+        groups = []
+      function note(text, bad = false) {
+        $('notice').dataset.error = String(bad)
+        $('notice').textContent = text
+      }
+      function edited(row) {
+        dirty = true
+        note('更改只保留在本页。保存进度可下载一份可继续填写的记录。')
+        update(false)
+      }
+      for (const [key, title, items] of data) {
+        option($('section'), title, key)
+        const group = make('section'),
+          heading = make('div', undefined, 'section-title'),
+          size = make('small'),
+          panel = make('div', undefined, 'panel')
+        heading.append(make('h2', title), size)
+        group.append(heading, panel)
+        $('groups').append(group)
+        groups.push({ key, group, size })
+        items.forEach(([required, name, owner, action, expect, chapter], i) => {
+          const id = key + (i + 1),
+            row = make('article'),
+            desc = make('div', undefined, 'case'),
+            caption = make('div', undefined, 'caption')
+          caption.append(
+            make('span', id + (required ? ' · 关键项' : ''), required ? 'tag' : 'info'),
+            make('h3', name),
+            make('small', owner),
+          )
+          const a = make('p', action),
+            goal = make('p'),
+            help = make('a', '查阅手册 ↗')
+          goal.append(make('strong', '核对结果　'), document.createTextNode(expect))
+          help.href = '../dist/handbook/index.html#' + encodeURIComponent(chapter)
+          help.target = '_blank'
+          help.rel = 'noopener'
+          help.setAttribute('aria-label', name + '的操作说明（新窗口）')
+          desc.append(caption, a, goal, help)
+          const controls = make('div', undefined, 'controls'),
+            status = make('select'),
+            memo = make('input'),
+            print = make('div', undefined, 'print')
+          labels.slice(0, required ? 3 : 4).forEach((s, i) => option(status, s, i))
+          status.setAttribute('aria-label', id + ' ' + name + ' 验收状态')
+          memo.maxLength = 140
+          memo.placeholder = '记录差距或核验单号（可选）'
+          memo.autocomplete = 'off'
+          memo.setAttribute('aria-label', id + ' ' + name + ' 备注')
+          status.addEventListener('change', () => {
+            edited(row)
+            if ($('state').value) {
+              update()
+              if (row.hidden) $('state').focus({ preventScroll: true })
+            }
+          })
+          memo.addEventListener('input', () => edited(row))
+          controls.append(status, memo)
+          row.append(desc, controls, print)
+          panel.append(row)
+          all.push({
+            id,
+            key,
+            required,
+            name,
+            query: [id, owner, name, action, expect].join(' ').toLowerCase(),
+            row,
+            status,
+            memo,
+            print,
+          })
+        })
+      }
+      const none = make('p', '未找到符合条件的项目。请清除筛选。', 'empty')
+      $('groups').append(none)
+      function update(filter = true) {
+        const q = $('search').value.trim().toLowerCase(),
+          k = $('section').value,
+          s = $('state').value
+        const counts = [0, 0, 0, 0]
+        let critical = 0,
+          matched = 0
+        for (const x of all) {
+          const st = Number(x.status.value)
+          counts[st]++
+          const pending = x.required && st !== 1
+          if (pending) critical++
+          x.row.dataset.status = String(st)
+          x.print.textContent = labels[st] + (x.memo.value ? ' · ' + x.memo.value : '')
+          if (filter)
+            x.row.hidden = !(
+              (!k || k === x.key) &&
+              (!s || (s === 'key' ? pending : s === String(st))) &&
+              (!q || (x.query + ' ' + x.memo.value.toLowerCase()).includes(q))
+            )
+          if (!x.row.hidden) matched++
+        }
+        for (const g of groups) {
+          const rows = all.filter((x) => x.key === g.key && !x.row.hidden)
+          g.group.hidden = !rows.length
+          g.size.textContent =
+            rows.filter((x) => x.status.value === '1').length + ' / ' + rows.length + ' 项已通过'
+        }
+        none.hidden = matched > 0
+        $('match').textContent = '显示 ' + matched + ' / ' + all.length + ' 项'
+        const active = all.length - counts[3]
+        $('counter').textContent = counts[1] + ' / ' + active + ' 通过'
+        const bar = document.querySelector('progress')
+        bar.max = active
+        bar.value = counts[1]
+        $('counts').replaceChildren(
+          ...counts.map((c, i) => make('span', labels[i] + ' ' + c, i === 1 ? 'ok' : i === 2 ? 'bad' : '')),
+        )
+        const gate = $('gate')
+        gate.className = critical || counts[2] ? 'bad' : 'ok'
+        gate.textContent = critical
+          ? '还有 ' + critical + ' 个关键项未通过'
+          : counts[2]
+            ? '本期仍有整改事项'
+            : counts[0]
+              ? '关键项已通过，继续核对其余范围'
+              : '本期选定项目已核对'
+        $('advice').textContent = critical
+          ? '优先核对关键项。真实数据试点还需企业负责人审查。'
+          : counts[2] || counts[0]
+            ? '请处理需整改或待验证的事项，核对本期不启用的模块。'
+            : '请保存本次记录并交负责人复审。此结果不代表获准正式上线。'
+      }
+      for (const id of ['section', 'state', 'search']) $(id).addEventListener('input', () => update())
+      function clearFilter() {
+        for (const id of ['section', 'state', 'search']) $(id).value = ''
+        update()
+      }
+      $('clear').onclick = clearFilter
+      $('save').onclick = () => {
+        const time = new Date().toISOString()
+        const cases = all.map((x) => ({ id: x.id, status: Number(x.status.value), note: x.memo.value }))
+        const url = URL.createObjectURL(
+          new Blob([JSON.stringify({ format, time, cases }, null, 2)], { type: 'application/json' }),
+        )
+        const a = make('a')
+        a.href = url
+        a.download = '青禾试点验收-' + time.replace(/[-:]/g, '').slice(0, 15) + 'Z.json'
+        document.body.append(a)
+        a.click()
+        a.remove()
+        setTimeout(() => URL.revokeObjectURL(url), 3000)
+        dirty = false
+        note('已请求下载全部 ' + cases.length + ' 项。请确认文件已保存在受保护目录，重新打开本页可导入继续。')
+      }
+      $('restore').onclick = () => $('picker').click()
+      $('picker').onchange = async () => {
+        const f = $('picker').files[0]
+        $('picker').value = ''
+        if (!f) return
+        try {
+          if (f.size > 65536) throw Error()
+          const v = JSON.parse(await f.text())
+          if (v.format !== format || !Array.isArray(v.cases) || v.cases.length !== all.length) throw Error()
+          const rows = v.cases.map((r, i) => {
+            if (
+              !r ||
+              r.id !== all[i].id ||
+              !Number.isInteger(r.status) ||
+              r.status < 0 ||
+              r.status > (all[i].required ? 2 : 3) ||
+              typeof r.note !== 'string' ||
+              r.note.length > 140 ||
+              /[\x00-\x1f\x7f]/.test(r.note)
+            )
+              throw Error()
+            return r
+          })
+          if (dirty && !confirm('导入将覆盖本页尚未保存的更改。继续导入吗？')) return
+          rows.forEach((r, i) => {
+            all[i].status.value = String(r.status)
+            all[i].memo.value = r.note
+          })
+          dirty = false
+          clearFilter()
+          note('已载入全部 ' + rows.length + ' 项。请核实来源和验收范围。')
+        } catch {
+          note('未导入。请选择本版本保存的完整 JSON 记录，原有结果已保留。', true)
+        }
+      }
+      let savedFilters = null
+      function showAll() {
+        if (!savedFilters) savedFilters = ['section', 'state', 'search'].map((k) => $(k).value)
+        clearFilter()
+      }
+      function endPrint() {
+        if (savedFilters) ['section', 'state', 'search'].forEach((k, i) => ($(k).value = savedFilters[i]))
+        savedFilters = null
+        update()
+      }
+      window.addEventListener('beforeprint', showAll)
+      window.addEventListener('afterprint', endPrint)
+      $('print').onclick = () => {
+        showAll()
+        try {
+          window.print()
+        } finally {
+          endPrint()
+        }
+      }
+      window.addEventListener('beforeunload', (e) => {
+        if (dirty) {
+          e.preventDefault()
+          e.returnValue = ''
+        }
+      })
+      update()
+    </script>
+  </body>
+</html>

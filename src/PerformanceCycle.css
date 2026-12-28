@@ -1,0 +1,175 @@
+.pc-material,
+.pc-box {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.pc-material p,
+.pc-proof small,
+.pc-box p {
+  display: block;
+  font-size: 13px;
+  margin: 6px 0;
+  color: var(--dim);
+  white-space: pre-wrap;
+  line-height: 1.65;
+}
+.pc-material p.pc-warn {
+  color: #965210;
+}
+.pc-proof {
+  min-width: 0;
+  flex: 1;
+}
+.pc-proof summary {
+  cursor: pointer;
+  color: #5546bd;
+  line-height: 1.65;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.pc-proof section {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  font-size: 13px;
+}
+.pc-prior {
+  margin: 0 0 15px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.pc-choice {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.pc-choice input[type='checkbox'] {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 8px 1px;
+}
+.pc-scroll {
+  max-height: 270px;
+  overflow: auto;
+  padding: 2px;
+}
+.editor.pc-modal {
+  width: min(690px, 96vw);
+}
+.pc-modal .fields input:not([type='checkbox']),
+.pc-modal .fields textarea,
+.pc-modal .fields select {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.pc-line,
+.pc-template,
+.pc-goal {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 13px;
+}
+.pc-line {
+  justify-content: space-between;
+}
+.pc-line b {
+  font-size: 14px;
+  margin-right: auto;
+}
+.pc-line button {
+  min-height: 30px;
+}
+.pc-goal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 82px auto 32px;
+  gap: 6px;
+  margin: 9px 0;
+}
+.pc-goal button {
+  height: 36px;
+  color: var(--dim);
+}
+.pc-goal button:hover {
+  color: #ae243a;
+}
+.pc-template input {
+  flex: 1 1 170px;
+}
+.pc-template select {
+  flex: 1 1 105px;
+}
+.pc-template {
+  margin: 8px 0;
+}
+.pc-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-height: 180px;
+  overflow: auto;
+  gap: 4px 8px;
+}
+.pc-people label.check {
+  min-height: 32px;
+}
+.pc-people small {
+  color: var(--dim);
+}
+.pc-rating {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  margin-top: 7px;
+}
+.pc-modal .pc-warn {
+  color: #965210;
+}
+.pc-modal .check {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px) {
+  .pc-modal .fields,
+  .pc-people,
+  .pc-rating {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pc-goal {
+    grid-template-columns: minmax(0, 1fr) 65px auto 26px;
+    gap: 4px;
+  }
+  .pc-goal input {
+    padding: 0 6px;
+    min-height: 42px;
+  }
+  .pc-modal .fields {
+    padding: 14px;
+    gap: 12px;
+  }
+  .pc-modal .pc-box {
+    padding: 11px;
+  }
+  .pc-modal footer {
+    padding: 12px 10px;
+    gap: 6px;
+  }
+  .pc-modal footer .act {
+    padding-inline: 10px;
+  }
+  .pc-modal .pc-people label.check,
+  .pc-modal .pc-line button,
+  .pc-modal .pc-goal button {
+    min-height: 42px;
+  }
+  .pc-proof summary {
+    padding: 10px 0;
+  }
+  .pc-choice input[type='checkbox'] {
+    margin-top: 12px;
+  }
+}

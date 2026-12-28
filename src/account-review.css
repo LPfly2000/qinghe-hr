@@ -1,0 +1,123 @@
+.az-layout,
+.az-cell {
+  display: grid;
+  gap: 11px;
+  line-height: 1.6;
+  color: #34405f;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.az-cell {
+  gap: 3px;
+  max-width: 210px;
+  white-space: normal;
+  font-size: 13px;
+  justify-items: start;
+}
+.az-cell small,
+.az-note,
+.az-explain {
+  color: #596681;
+  font-size: 13px;
+}
+.az-pair {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.az-pair strong {
+  font-size: 16px;
+}
+.az-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.az-layout details {
+  padding: 9px 13px;
+  border-radius: 10px;
+  border: 1px solid #e1e4ef;
+}
+.az-layout summary {
+  cursor: pointer;
+  color: #4433ac;
+  font-weight: 600;
+}
+.az-layout details p {
+  font-size: 13px;
+  color: #53607d;
+  margin: 8px 0;
+}
+.az-layout details input[type='search'] {
+  width: 100%;
+  margin-bottom: 10px;
+}
+.az-layout ul {
+  margin: 8px 0;
+  font-size: 13px;
+  line-height: 1.8;
+  padding-inline-start: 20px;
+}
+.az-focus {
+  background: #fff7e9;
+  padding: 10px 14px;
+  border-radius: 9px;
+  color: #88400c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.az-layout .az-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.az-layout .az-check input {
+  margin: 0;
+  min-height: 18px;
+  width: 17px;
+  height: 17px;
+}
+.az-explain {
+  display: flex;
+  align-items: start;
+  line-height: 1.7;
+  margin: 14px 3px;
+  gap: 7px;
+}
+.az-explain svg {
+  flex-shrink: 0;
+}
+.az-review .az-metric {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+@media (max-width: 700px) {
+  .az-review .az-metric {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .az-cell {
+    justify-items: end;
+    max-width: 100%;
+    text-align: right;
+  }
+  .az-review .buttons {
+    gap: 6px;
+  }
+  .az-review .buttons .act {
+    font-size: 13px;
+    padding-inline: 10px;
+  }
+  .az-layout details {
+    padding: 8px;
+  }
+  .az-layout {
+    min-width: 0;
+  }
+  .az-dialog .wide,
+  .az-layout > * {
+    min-width: 0;
+  }
+}

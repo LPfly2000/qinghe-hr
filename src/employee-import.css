@@ -1,0 +1,359 @@
+.editor.ei-dialog {
+  width: min(880px, 95vw);
+}
+.ei-dialog .ei-scroll {
+  overflow: auto;
+  padding: 20px 26px;
+  overscroll-behavior: contain;
+}
+.ei-scroll fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+  font-size: 13px;
+}
+.ei-scroll strong {
+  font-weight: 600;
+}
+.ei-steps,
+.ei-mode,
+.ei-actions,
+.ei-heading,
+.ei-read,
+.ei-check,
+.ei-results article > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ei-steps {
+  padding: 14px 26px;
+  background: #f8f9fd;
+  gap: 30px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+.ei-steps div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--dim);
+}
+.ei-steps span {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  background: #ebecf5;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+}
+.ei-steps div[aria-current='step'] {
+  color: var(--violet);
+  font-weight: 600;
+}
+.ei-steps div[aria-current='step'] span {
+  background: var(--violet);
+  color: #fff;
+}
+.ei-mode {
+  padding: 4px;
+  background: #f4f5fb;
+  border-radius: 10px;
+  gap: 4px;
+}
+.ei-mode button {
+  flex: 1;
+  padding: 9px;
+  border-radius: 7px;
+  color: #4e5975;
+}
+.ei-mode button[aria-pressed='true'] {
+  color: var(--violet);
+  background: white;
+  box-shadow: 0 1px 4px #26252d14;
+  font-weight: 600;
+}
+.ei-file {
+  border: 1px dashed #c5bfec;
+  padding: 29px 18px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 9px;
+  border-radius: 12px;
+  background: #fbfaff;
+  text-align: center;
+}
+.ei-file > svg {
+  color: var(--violet);
+}
+.ei-file strong {
+  font-size: 16px;
+}
+.ei-file .ei-actions {
+  margin-top: 8px;
+  justify-content: center;
+}
+.ei-dialog small,
+.ei-muted,
+.ei-actions > span {
+  color: #646e87;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.ei-info,
+.ei-ack {
+  padding: 12px 14px;
+  background: #f3f2ff;
+  color: #4d4586;
+  border-radius: 9px;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.ei-read > div {
+  flex: 1 1 25%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ei-read > div small {
+  display: block;
+}
+.ei-read label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.ei-read select {
+  max-width: 145px;
+}
+.ei-defaults {
+  display: grid;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  background: #fafbfd;
+  border-radius: 10px;
+}
+.ei-columns,
+.ei-map,
+.ei-edit,
+.ei-stats {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.ei-edit {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ei-columns label,
+.ei-map label,
+.ei-edit label {
+  display: block;
+  min-width: 0;
+  color: #4f5971;
+}
+.ei-columns select,
+.ei-columns input,
+.ei-map select,
+.ei-edit input {
+  width: 100%;
+  margin-top: 5px;
+}
+.ei-map em {
+  color: #b74445;
+}
+.ei-map small {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.ei-check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.ei-check {
+  cursor: pointer;
+  gap: 7px;
+}
+.ei-heading {
+  justify-content: space-between;
+}
+.ei-stats button {
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: #555e75;
+  border: 1px solid var(--line);
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.ei-stats strong {
+  font-size: 18px;
+  color: var(--ink);
+}
+.ei-stats button[aria-pressed='true'] {
+  border-color: #bdb4f7;
+  background: #f4f3ff;
+  color: var(--violet);
+}
+.ei-stats button:nth-child(2) strong,
+.ei-danger {
+  color: #b63449;
+}
+.ei-stats button:nth-child(3) strong,
+.ei-warn {
+  color: #9b5b15;
+}
+.ei-stats button:last-child strong {
+  color: #12715d;
+}
+.ei-actions > span,
+.ei-actions input[type='search'] {
+  margin-right: auto;
+}
+.ei-results {
+  display: grid;
+  gap: 9px;
+}
+.ei-results article {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: #49526b;
+}
+.ei-results article.ei-invalid {
+  background: #fffafb;
+  border-color: #f4d6df;
+}
+.ei-results article strong {
+  color: var(--ink);
+  margin-right: auto;
+}
+.ei-results article p {
+  margin-top: 6px;
+  font-size: 12px;
+}
+.ei-dialog .err {
+  max-height: 90px;
+  overflow: auto;
+}
+@media (max-width: 740px) {
+  .ei-columns,
+  .ei-map,
+  .ei-edit,
+  .ei-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .ei-dialog .ei-scroll {
+    padding: 14px;
+  }
+  .ei-steps {
+    padding: 12px 14px;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .ei-steps div {
+    gap: 4px;
+    font-size: 12px;
+  }
+  .ei-steps span {
+    width: 18px;
+    height: 18px;
+  }
+  .ei-read > div {
+    flex-basis: 100%;
+  }
+  .ei-read label {
+    display: grid;
+    flex: 1;
+  }
+  .ei-read select {
+    width: 100%;
+    max-width: 100%;
+  }
+  .ei-dialog footer,
+  .ei-dialog header {
+    padding: 12px;
+    gap: 6px;
+  }
+  .ei-dialog footer .act {
+    padding: 0 9px;
+  }
+  .ei-dialog footer svg {
+    display: none;
+  }
+  .ei-check {
+    flex-wrap: nowrap;
+    align-items: flex-start;
+  }
+  .ei-check input {
+    flex: none;
+    margin-top: 2px;
+  }
+  .ei-mode button {
+    padding: 8px 3px;
+  }
+  .ei-actions input[type='search'] {
+    width: 100%;
+  }
+  .ei-actions .act {
+    flex: 1;
+  }
+}
+.ei-quality-link {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+  color: #575f75;
+}
+.ei-quality-link span {
+  margin-right: auto;
+}
+.ei-quality-link > svg {
+  color: var(--violet);
+}
+.ei-stats > div {
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  color: #555e75;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.ei-quality .ei-actions select,
+.ei-quality .ei-actions input {
+  max-width: 100%;
+}
+@media (max-width: 650px) {
+  .ei-quality .ei-actions input {
+    width: 100%;
+  }
+  .ei-quality .ei-actions select {
+    flex: 1 1 45%;
+  }
+  .ei-stats > div,
+  .ei-stats > button {
+    padding: 9px 10px;
+  }
+}

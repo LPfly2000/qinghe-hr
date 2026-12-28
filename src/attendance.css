@@ -1,0 +1,467 @@
+.attendance .metricrow button {
+  color: #606c86;
+}
+.attendance .metricrow .chosen {
+  color: #5343c9;
+}
+.attendance .metricrow b {
+  font-variant-numeric: tabular-nums;
+}
+.attendance .tabs button {
+  min-width: 62px;
+}
+.attendance .scrolltable {
+  max-height: min(67dvh, 850px);
+}
+.attendance th,
+.attendance td {
+  padding-inline: 13px;
+}
+.attendance th:first-child,
+.attendance td:first-child {
+  padding-left: 20px;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  box-shadow: 5px 0 9px -9px #53669680;
+}
+.attendance th:first-child {
+  z-index: 4;
+}
+.attendance tr .rowActions {
+  gap: 13px;
+}
+.attendance tr .rowActions button,
+.attendance .link {
+  min-height: 32px;
+}
+.attendance tr:has(.rowActions) td:last-child {
+  z-index: 1;
+}
+.attendance .at-name {
+  display: block;
+  font-weight: 600;
+  color: var(--ink);
+  max-width: 175px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.at-name small {
+  display: block;
+  color: #626f87;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.at-flags .pill + .pill {
+  margin-left: 5px;
+}
+.attendance .gray {
+  color: #535f78;
+}
+.attendance .orange {
+  color: #914f0f;
+}
+.attendance .red {
+  color: #ae3845;
+}
+.attendance .green {
+  color: #11684c;
+}
+.at-week td:not(:first-child),
+.at-week th:not(:first-child) {
+  padding: 6px;
+  text-align: center;
+}
+.at-week .at-today {
+  background: #f5f4ff;
+}
+.at-slot {
+  width: 100%;
+  min-width: 94px;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  border-radius: 8px;
+  padding: 6px;
+  background: #ebf7f4;
+  color: #196755;
+}
+.at-slot b {
+  font-size: 13px;
+  font-weight: 550;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 148px;
+}
+.at-slot small {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.at-slot.night {
+  background: #eeecff;
+  color: #5445be;
+}
+.at-slot.leave {
+  background: #fff2dc;
+  color: #885017;
+}
+.at-slot.off {
+  background: #f4f6fa;
+  color: #646e84;
+}
+.at-slot:not(:disabled):hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.at-slot:disabled {
+  opacity: 1;
+  color: #686e7f;
+}
+.at-foot,
+.at-sub {
+  font-size: 13px;
+  color: #626f87;
+  margin: 12px 6px;
+}
+.at-sub {
+  margin: 0 20px 12px;
+}
+.at-editor .fields {
+  align-items: end;
+}
+.at-editor .fields label input,
+.at-editor .fields label select {
+  min-height: 42px;
+}
+.at-editor .fields .check input {
+  flex: 0 0 16px;
+  min-height: 16px;
+}
+.at-editor .fields .check {
+  min-height: 30px;
+  overflow-wrap: anywhere;
+}
+.at-editor .pick {
+  grid-auto-rows: min-content;
+}
+.at-editor .at-pickbar,
+.at-editor .at-status,
+.at-editor .at-history h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #54617b;
+  min-height: 32px;
+}
+.at-pickbar span {
+  margin-left: auto;
+}
+.at-preview,
+.at-history {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #505873;
+  overflow-wrap: anywhere;
+}
+.at-preview {
+  padding: 14px;
+  background: #f4f3ff;
+  border-radius: 10px;
+  color: #4b4384;
+}
+.at-preview summary,
+.at-history summary {
+  cursor: pointer;
+  min-height: 36px;
+  padding-block: 7px;
+}
+.at-history details {
+  border-top: 1px solid #ececf3;
+}
+.at-history details[open] {
+  padding-bottom: 10px;
+}
+.at-history h3 {
+  margin-bottom: 8px;
+}
+.at-clock {
+  text-align: center;
+  padding: 22px 10px;
+  border-radius: 14px;
+  background: linear-gradient(115deg, #f0eefd, #f6f7ff);
+  color: #5447be;
+  font-size: 13px;
+}
+.at-clock svg {
+  vertical-align: middle;
+  margin-right: 7px;
+}
+.at-clock b {
+  display: block;
+  font-size: 40px;
+  line-height: 1.7;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.at-clock small {
+  font-size: 12px;
+  color: #5c6084;
+}
+.at-punch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  background: #f7f8fb;
+  padding: 14px;
+  border-radius: 11px;
+}
+.at-editor footer .link:first-child {
+  margin-right: auto;
+}
+.at-editor .at-status svg {
+  flex-shrink: 0;
+}
+@media (max-width: 760px) {
+  .attendance .metricrow button:last-child {
+    grid-column: auto;
+  }
+  .attendance .metricrow button:nth-child(4) {
+    border-left: none;
+  }
+  .attendance .metricrow button {
+    min-height: 50px;
+  }
+  .attendance .tools .query input {
+    width: 100%;
+  }
+  .attendance .tools .datepick button,
+  .attendance .pager button,
+  .attendance .link,
+  .attendance .rowActions button,
+  .at-editor footer button {
+    min-height: 40px;
+    min-width: 40px;
+  }
+  .attendance .tools .datepick,
+  .attendance .tools .query,
+  .attendance .tools select {
+    height: 42px;
+  }
+  .attendance .scrolltable:is(.at-day, .at-week, .at-month) {
+    max-height: none;
+  }
+  .attendance .scrolltable:is(.at-day, .at-week, .at-month) table,
+  .attendance .scrolltable:is(.at-day, .at-week, .at-month) tbody {
+    display: block;
+  }
+  .attendance .scrolltable:is(.at-day, .at-week, .at-month) thead {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  .attendance .scrolltable:is(.at-day, .at-week, .at-month) tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+    padding: 11px 14px;
+    gap: 7px 9px;
+    align-items: center;
+  }
+  .attendance .scrolltable:is(.at-day, .at-week, .at-month) tr td {
+    padding: 0;
+    height: auto;
+    border: 0;
+    white-space: normal;
+    box-shadow: none;
+    position: static;
+    background: transparent;
+    overflow-wrap: anywhere;
+  }
+  .attendance .at-day tr td:first-child,
+  .attendance .at-month tr td:first-child {
+    grid-column: 1/3;
+  }
+  .attendance .at-day tr td:nth-child(2) {
+    text-align: right;
+  }
+  .attendance .at-day tr td:nth-child(2)::before {
+    display: none;
+  }
+  .attendance [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    color: #66718a;
+    font-size: 12px;
+    margin-bottom: 2px;
+  }
+  .attendance .at-day .at-flags {
+    grid-column: 1/3;
+  }
+  .attendance .at-day tr .rowActions {
+    gap: 0;
+    justify-content: flex-end;
+  }
+  .attendance .at-name {
+    max-width: none;
+  }
+  .attendance .at-month tr td:last-child {
+    order: -1;
+    grid-column: 3;
+    grid-row: 1;
+    text-align: right;
+  }
+  .attendance .at-month tr td:first-child {
+    grid-row: 1;
+  }
+  .attendance .scrolltable.at-week tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .attendance .at-week tr td:first-child {
+    grid-column: 1/-1;
+  }
+  .attendance .at-week td[data-day] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .attendance .at-week td[data-day]::before {
+    content: attr(data-day);
+    font-size: 12px;
+    color: #54617b;
+  }
+  .attendance .at-week td.at-today::before {
+    color: #594bd6;
+    font-weight: 650;
+  }
+  .at-slot {
+    min-width: 0;
+    min-height: 46px;
+  }
+  .at-editor .fields {
+    gap: 12px;
+  }
+  .at-editor .pick {
+    grid-template-columns: 1fr;
+  }
+  .at-editor .at-status {
+    flex-wrap: nowrap;
+  }
+  .at-editor .fields .check {
+    min-height: 36px;
+  }
+  .at-editor .fields .check input {
+    flex-basis: 19px;
+    height: 19px;
+  }
+  .at-clock b {
+    font-size: 34px;
+  }
+}
+.attendance .at-lock {
+  padding: 10px 14px;
+  background: #fff5e6;
+  color: #80500f;
+  border-radius: 8px;
+  margin: 0 18px 14px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.at-record-date {
+  display: block;
+  color: #5a6580;
+  font-size: 12px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.at-shift-name {
+  display: block;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 220px;
+}
+@media (max-width: 400px) {
+  .attendance .scrolltable.at-day tr {
+    padding: 12px;
+    gap: 8px 4px;
+  }
+  .attendance .at-day tr .rowActions {
+    justify-content: flex-end;
+  }
+  .attendance .at-day td:nth-child(2) {
+    min-width: 82px;
+  }
+  .attendance .at-day [data-label] {
+    line-height: 1.6;
+  }
+  .attendance .at-day .pill {
+    margin-block: 2px;
+  }
+  .attendance .tools select {
+    max-width: 130px;
+  }
+  .attendance .at-day .at-name {
+    font-size: 14px;
+  }
+  .attendance .datepick input {
+    min-width: 104px;
+  }
+}
+@media (max-width: 430px) {
+  .attendance .workhead .buttons:has(> button:nth-child(4)) {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Shared row lists already switch to a label/value layout at this breakpoint. */
+@media (max-width: 760px) {
+  .attendance .scrolltable.qh-row-list {
+    max-height: none;
+  }
+  .attendance .qh-row-list tr td {
+    padding-inline: 0;
+  }
+  .attendance .qh-row-list td:first-child {
+    box-shadow: none;
+    position: static;
+  }
+}
+@media (max-width: 545px) {
+  .attendance .paper > .tabs:has(> button:nth-child(5)) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    padding: 8px;
+    overflow: visible;
+  }
+  .attendance .paper > .tabs:has(> button:nth-child(5)) > button {
+    min-height: 42px;
+    min-width: 0;
+    padding: 6px 2px;
+    font-size: 13px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+  }
+  .attendance .paper > .tabs:has(> button:nth-child(5)) > .selected {
+    background: #f1efff;
+    border-color: #dcd6ff;
+    color: #4b3dbb;
+  }
+}
+@media (forced-colors: active) {
+  .attendance .paper > .tabs:has(> button:nth-child(5)) > .selected {
+    outline: 2px solid Highlight;
+    outline-offset: -3px;
+  }
+}

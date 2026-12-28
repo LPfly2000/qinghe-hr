@@ -1,0 +1,96 @@
+.aq-head,
+.aq-person {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.aq-head h2 {
+  margin: 0 0 4px;
+  font-size: 17px;
+}
+.aq-head p {
+  margin: 0;
+}
+.aq-fields {
+  display: grid;
+  gap: 14px;
+  color: #374265;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.aq-person strong {
+  font-size: 16px;
+}
+.aq-before {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.aq-base,
+.aq-before div,
+.aq-info {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f5f7fb;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #53607e;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.aq-info {
+  background: #f3f4ff;
+  color: #4c4a84;
+}
+.aq-base strong,
+.aq-before strong {
+  display: block;
+  margin-top: 4px;
+  color: #232b49;
+  font-size: 15px;
+}
+.aq-before div:nth-child(2) {
+  background: #f2f0ff;
+}
+.aq-note {
+  font-size: 13px;
+  color: #576583;
+  line-height: 1.7;
+  margin: 0;
+}
+.aq-tip {
+  margin: 0 18px;
+}
+.af .aq-tabs {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.af .aq-tabs button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@media (max-width: 600px) {
+  .aq-before {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .aq-detail footer .act {
+    font-size: 13px;
+    padding: 0 10px;
+  }
+  .af .aq-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+  }
+  .af .aq-tabs button {
+    justify-content: center;
+    padding: 10px 2px;
+  }
+  .aq-tip {
+    margin: 0 12px;
+  }
+}
